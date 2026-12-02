@@ -566,7 +566,7 @@ const PROJECTS_FR = {
               T("J'ai aussi limité les cinématiques CGI à deux séquences de 90 secondes, confiées à un prestataire, et l'enregistrement des voix à l'anglais. Les textes sont traduits en dix langues.")
             ],[ FICHE("Le cadre",["Un exercice de gestion de production, mené seul","Un plan prévisionnel : aucun sprint n'a été joué","Un projet étudiant, sans lien avec Blizzard Entertainment"]), CHIFFRES([["2","Factions jouables : Hauts-Elfes et Nagas"],["12","Missions de campagne, six par faction"],["2","Cinématiques CGI de 90 secondes"],["2 250","Répliques enregistrées en anglais"]]) ]),
             LIGNE([
-              CAROUSEL([["images/woth-couverture.jpg","La couverture de la présentation éditeur"],["images/woth-perimetre.jpg","Le périmètre présenté à l'éditeur : contenu inédit d'un côté, réutilisation de l'autre"],["images/woth-prototype.jpg","Le prototype Unity de la première mission des Hauts-Elfes"]])
+              CAROUSEL([["images/woth-accueil.jpg","La page d'accueil du classeur : navigation par catégorie et accès à Jira"],["images/woth-perimetre.jpg","Le périmètre présenté à l'éditeur : contenu inédit d'un côté, réutilisation de l'autre"],["images/woth-prototype.jpg","Le prototype Unity de la première mission des Hauts-Elfes"]])
             ])
           ]),
           BANDE("II","Planifier douze mois et dimensionner l'équipe",[
@@ -581,9 +581,9 @@ const PROJECTS_FR = {
           ]),
           BANDE("III","Le budget et son pilotage dans Excel",[
             LIGNE([
-              T("Le classeur réunit une trentaine d'onglets : salaires, logiciels, équipements, localisation, sous-traitance et marketing. Chaque paramètre est saisi une seule fois. **Changer la séniorité d'un poste dans la liste des employés recalcule le budget salarial**, puis le Gantt et le dashboard."),
+              T("Le classeur réunit une trentaine d'onglets : salaires, logiciels, équipements, localisation, sous-traitance et marketing. Chaque paramètre est saisi une seule fois. **Changer la séniorité d'un poste dans la liste des employés, puis actualiser les données, recalcule le budget salarial**, le Gantt et le dashboard."),
               T("Un Hub de navigation et des fenêtres d'explication permettent de lire la synthèse ou de remonter à l'hypothèse d'un calcul.")
-            ],[ IMG("images/woth-budget-demo.gif","Démonstration : trois changements de séniorité, et le budget salarial se recalcule") ]),
+            ],[ IMG("images/woth-budget-demo.gif","Démonstration : un Chara Artist passe de Mid à Senior, et le budget salarial augmente de 18 933 €") ]),
             LIGNE([
               T("Le budget atteint 3,92 M€. Le développement en représente 2,74 M€, dont 1,83 M€ de salaires comptés en coût employeur, soit le brut plus 42 % de charges. J'ai fixé le marketing à 30 % du développement, et la réserve à 10 % de l'ensemble."),
               T("La sous-traitance couvre les cinématiques, la musique, dix props 3D et un renfort de six testeurs d'août à novembre, en appui des deux personnes de la QA interne."),
@@ -594,7 +594,7 @@ const PROJECTS_FR = {
             LIGNE([
               T("Dans Jira, j'ai traduit le Gantt en travail assignable. Les jalons deviennent des versions, chacune avec ses critères de sortie. Treize Epics portent les grands livrables et 130 Stories décrivent les fonctionnalités."),
               T("Quatre squads se partagent le backlog : High Elves, Naga, Campaign et Transverse. Elles suivent la même cadence de sprints de deux semaines.")
-            ],[ IMG("images/woth-jira-epics.png","Les treize Epics placées sur l'année, sous la ligne des versions") ]),
+            ],[ CAROUSEL([["images/woth-jira-epics.png","Les treize Epics placées sur l'année, sous la ligne des versions"],["images/woth-jira-versions.png","Les versions et leurs critères de sortie (image d'une version antérieure)"]]) ]),
             LIGNE([
               T("Pour montrer le détail, j'ai préparé le sprint S08, du 12 au 23 avril 2027. Celui de la squad Naga a un objectif vérifiable en démo : la faction est jouable en escarmouche jusqu'au tier 2, avec sa première unité inédite."),
               T("**Les estimations suivent le choix de réutilisation** : importer une unité ou un bâtiment de la campagne vaut 1 ou 2 points, un héros inédit et ses quatre sorts en valent 8. Ces points mesurent la charge d'une Story par rapport aux autres."),
@@ -1115,7 +1115,7 @@ const PROJECTS_EN = {
               T("I also limited the CGI cinematics to two 90-second sequences, handed to a vendor, and voice recording to English. The text is translated into ten languages.")
             ],[ FICHE("The brief",["A production management exercise, done on my own","A forecast plan: no sprint was actually run","A student project, not affiliated with Blizzard Entertainment"]), CHIFFRES([["2","Playable factions: High Elves and Naga"],["12","Campaign missions, six per faction"],["2","90-second CGI cinematics"],["2,250","Lines recorded in English"]]) ]),
             LIGNE([
-              CAROUSEL([["images/woth-couverture.jpg","The cover of the publisher presentation"],["images/woth-perimetre.jpg","The scope presented to the publisher: new content on one side, reuse on the other"],["images/woth-prototype.jpg","The Unity prototype of the first High Elf mission"]])
+              CAROUSEL([["images/woth-accueil.jpg","The workbook's home page: navigation by category and access to Jira"],["images/woth-perimetre.jpg","The scope presented to the publisher: new content on one side, reuse on the other"],["images/woth-prototype.jpg","The Unity prototype of the first High Elf mission"]])
             ])
           ]),
           BANDE("II","Planning twelve months and sizing the team",[
@@ -1130,9 +1130,9 @@ const PROJECTS_EN = {
           ]),
           BANDE("III","The budget and how I steer it in Excel",[
             LIGNE([
-              T("The workbook holds about thirty tabs: salaries, software, equipment, localisation, outsourcing and marketing. Each parameter is entered once. **Changing a role's seniority in the employee list recalculates the salary budget**, then the Gantt and the dashboard."),
+              T("The workbook holds about thirty tabs: salaries, software, equipment, localisation, outsourcing and marketing. Each parameter is entered once. **Changing a role's seniority in the employee list, then refreshing the data, recalculates the salary budget**, the Gantt and the dashboard."),
               T("A navigation Hub and explanation panels let a reader stay on the summary or trace a calculation back to its assumption.")
-            ],[ IMG("images/woth-budget-demo.gif","Demonstration: three seniority changes, and the salary budget recalculates") ]),
+            ],[ IMG("images/woth-budget-demo.gif","Demonstration: a Chara Artist moves from Mid to Senior, and the salary budget rises by €18,933") ]),
             LIGNE([
               T("The budget comes to €3.92M. Development accounts for €2.74M, including €1.83M of salaries counted at employer cost, meaning gross pay plus 42% in charges. I set marketing at 30% of development, and the reserve at 10% of the whole."),
               T("Outsourcing covers the cinematics, the music, ten 3D props and six extra testers from August to November, backing up the two people in internal QA."),
@@ -1143,7 +1143,7 @@ const PROJECTS_EN = {
             LIGNE([
               T("In Jira, I turned the Gantt into work that can be assigned. The milestones become versions, each with its exit criteria. Thirteen Epics carry the main deliverables and 130 Stories describe the features."),
               T("Four squads share the backlog: High Elves, Naga, Campaign and Transverse. They follow the same two-week sprint cadence.")
-            ],[ IMG("images/woth-jira-epics.png","The thirteen Epics laid out over the year, under the line of versions") ]),
+            ],[ CAROUSEL([["images/woth-jira-epics.png","The thirteen Epics laid out over the year, under the line of versions"],["images/woth-jira-versions.png","The versions and their exit criteria (image from an earlier version)"]]) ]),
             LIGNE([
               T("To show the detail, I prepared sprint S08, from 12 to 23 April 2027. The Naga squad's sprint has a goal that can be checked in a demo: the faction is playable in skirmish up to tier 2, with its first new unit."),
               T("**The estimates follow the reuse decision**: importing a unit or a building from the campaign is worth 1 or 2 points, while a new hero and its four spells are worth 8. These points measure one Story's load against the others."),

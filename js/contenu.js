@@ -553,11 +553,11 @@ const PROJECTS_FR = {
   perso: [
     P({ date:"Novembre 2026", survol:{ items:["Producer","Extension RTS · 36 personnes","12 mois de production","Excel · Jira"] }, cat:"Gestion de production", title:"Wrath of the Highborns", large:true, nocover:true,
         desc:"Le plan de production d'une extension fictive de Warcraft III: Reforged : périmètre, équipe, budget, backlog Jira, risques et seuil de rentabilité.",
-        carte:"Douze mois, 36 personnes et environ 3,9 M€ pour une extension fictive de Warcraft III, planifiée dans Excel et Jira.",
+        carte:"Douze mois, 36 personnes et 3,92 M€ pour une extension fictive de Warcraft III, planifiée dans Excel et Jira.",
         img:"images/woth-vignette.jpg", etiq:"exo",
         infos:{ "Rôle":"Producer", "Cadre":"Gestion de production · Game Sup, 3e année", "Date":"Novembre 2026", "Projet":"Extension fictive de Warcraft III: Reforged · 36 personnes", "Outils":"Excel · Jira", "Livrables":"Planning · Équipe · Budget · Backlog Jira · Registre des risques · Estimation des ventes" },
-        cle:["Planifier et chiffrer une extension de Warcraft III: Reforged, avec deux factions jouables et deux campagnes, sur douze mois","Producer d'un studio fictif de 36 personnes, seul auteur du planning, du budget et du backlog","Réutiliser le moteur, les mécaniques et une partie des assets de Reforged, pour mettre l'équipe et le budget sur le contenu inédit","Un budget d'environ 3,9 M€ dont 10 % de réserve, 130 Stories dans Jira et un seuil de rentabilité vers 269 000 ventes"],
-        apercu:"J'ai conçu seul le plan de production de Wrath of the Highborns, une extension fictive de Warcraft III: Reforged : deux factions, deux campagnes, douze mois et 36 personnes. Résultat : **un budget d'environ 3,9 M€**, 130 Stories dans Jira, quinze risques suivis et un seuil de rentabilité vers 269 000 ventes.",
+        cle:["Planifier et chiffrer une extension de Warcraft III: Reforged, avec deux factions jouables et deux campagnes, sur douze mois","Producer d'un studio fictif de 36 personnes, seul auteur du planning, du budget et du backlog","Réutiliser le moteur, les mécaniques et une partie des assets de Reforged, pour mettre l'équipe et le budget sur le contenu inédit","Un budget de 3,92 M€ dont 10 % de réserve, 130 Stories dans Jira et un seuil de rentabilité à 269 000 ventes"],
+        apercu:"J'ai conçu seul le plan de production de Wrath of the Highborns, une extension fictive de Warcraft III: Reforged : deux factions, deux campagnes, douze mois et 36 personnes. Résultat : **un budget de 3,92 M€**, 130 Stories dans Jira, quinze risques suivis et un seuil de rentabilité à 269 000 ventes.",
         contenu:[
           BANDE("I","Le cadre et le périmètre",[
             LIGNE([
@@ -566,14 +566,14 @@ const PROJECTS_FR = {
               T("J'ai aussi limité les cinématiques CGI à deux séquences de 90 secondes, confiées à un prestataire, et l'enregistrement des voix à l'anglais. Les textes sont traduits en dix langues.")
             ],[ FICHE("Le cadre",["Un exercice de gestion de production, mené seul","Un plan prévisionnel : aucun sprint n'a été joué","Un projet étudiant, sans lien avec Blizzard Entertainment"]), CHIFFRES([["2","Factions jouables : Hauts-Elfes et Nagas"],["12","Missions de campagne, six par faction"],["2","Cinématiques CGI de 90 secondes"],["2 250","Répliques enregistrées en anglais"]]) ]),
             LIGNE([
-              CAROUSEL([["images/woth-perimetre.jpg","Le périmètre présenté à l'éditeur : contenu inédit d'un côté, réutilisation de l'autre"],["images/woth-prototype.jpg","Le prototype Unity de la première mission des Hauts-Elfes"]])
+              CAROUSEL([["images/woth-couverture.jpg","La couverture de la présentation éditeur"],["images/woth-perimetre.jpg","Le périmètre présenté à l'éditeur : contenu inédit d'un côté, réutilisation de l'autre"],["images/woth-prototype.jpg","Le prototype Unity de la première mission des Hauts-Elfes"]])
             ])
           ]),
           BANDE("II","Planifier douze mois et dimensionner l'équipe",[
             LIGNE([
               T("Le planning va du 4 janvier au 14 décembre 2027, en quatre phases : préproduction, production, finalisation et lancement. Cinq jalons de livraison rythment l'année : Vertical Slice, Alpha, Content Complete, Beta et Gold Master."),
               T("Dans Excel, le Gantt relie chaque ligne à son coût mensuel, ce qui montre les mois où les dépenses se cumulent. Il porte aussi les dépendances : **les textes sont verrouillés le 2 juillet, avant la traduction et l'enregistrement des voix**, qui courent de juillet à novembre.")
-            ],[ IMG("images/woth-planning.png","Le Gantt du classeur : phases, jalons, prestataires, localisation et marketing") ]),
+            ],[ IMG("images/woth-planning.jpg","Le Gantt du classeur et, dessous, les coûts mensuels, l'effectif et les deux contrôles d'écart") ]),
             LIGNE([
               T("L'équipe compte 36 profils dans neuf spécialités. Chacun a un niveau de séniorité, un mois d'arrivée et une durée d'affectation, si bien que l'effectif suit les phases : 19 personnes en janvier, 32 à 33 de mars à septembre, 20 en décembre."),
               T("Pour chiffrer une unité jouable, je l'ai suivie d'un métier à l'autre : design, modèle, animation, effets visuels, programmation, son, puis QA. Ce calcul a montré que **l'animation limitait la cadence plus que la modélisation**. J'ai donc prévu deux Gameplay Animators, un par faction.")
@@ -585,10 +585,10 @@ const PROJECTS_FR = {
               T("Un Hub de navigation et des fenêtres d'explication permettent de lire la synthèse ou de remonter à l'hypothèse d'un calcul.")
             ],[ IMG("images/woth-budget-demo.gif","Démonstration : trois changements de séniorité, et le budget salarial se recalcule") ]),
             LIGNE([
-              T("Le budget atteint environ 3,9 M€. Le développement en représente 2,7 M€, dont 1,8 M€ de salaires comptés en coût employeur, soit le brut plus 42 % de charges. J'ai fixé le marketing à 30 % du développement, et la réserve à 10 % de l'ensemble."),
+              T("Le budget atteint 3,92 M€. Le développement en représente 2,74 M€, dont 1,83 M€ de salaires comptés en coût employeur, soit le brut plus 42 % de charges. J'ai fixé le marketing à 30 % du développement, et la réserve à 10 % de l'ensemble."),
               T("La sous-traitance couvre les cinématiques, la musique, dix props 3D et un renfort de six testeurs d'août à novembre, en appui des deux personnes de la QA interne."),
               T("Deux contrôles comparent les coûts du Gantt aux budgets détaillés. Dans la dernière version, l'écart est nul sur le total comme sur la masse salariale.")
-            ],[ IMG("images/woth-dashboard.png","Le Financial Dashboard : développement, marketing et réserve"), CHIFFRES([["≈ 3,9 M€","Budget total"],["2,7 M€","Développement"],["30 %","Marketing, en part du développement"],["10 %","Réserve"]]) ])
+            ],[ IMG("images/woth-dashboard.jpg","Le Financial Dashboard : développement, marketing et réserve"), CHIFFRES([["3,92 M€","Budget total"],["2,74 M€","Développement"],["30 %","Marketing, en part du développement"],["10 %","Réserve"]]) ])
           ]),
           BANDE("IV","Du planning aux sprints dans Jira",[
             LIGNE([
@@ -597,7 +597,7 @@ const PROJECTS_FR = {
             ],[ IMG("images/woth-jira-epics.png","Les treize Epics placées sur l'année, sous la ligne des versions") ]),
             LIGNE([
               T("Pour montrer le détail, j'ai préparé le sprint S08, du 12 au 23 avril 2027. Celui de la squad Naga a un objectif vérifiable en démo : la faction est jouable en escarmouche jusqu'au tier 2, avec sa première unité inédite."),
-              T("**Les estimations suivent le choix de réutilisation** : importer une unité ou un bâtiment de la campagne vaut 1 ou 2 points, un héros inédit et ses quatre sorts en valent 8. Ces points comparent les Stories entre elles et ne se lisent pas en jours."),
+              T("**Les estimations suivent le choix de réutilisation** : importer une unité ou un bâtiment de la campagne vaut 1 ou 2 points, un héros inédit et ses quatre sorts en valent 8. Ces points mesurent la charge d'une Story par rapport aux autres."),
               T("Chaque Story précise son contexte, ses critères d'acceptation et ce qui reste hors périmètre. Ses sous-tâches suivent l'ordre des métiers, ce qui rend les dépendances visibles avant le début du sprint.")
             ],[ CAROUSEL([["images/woth-jira-sprint.png","Le sprint S08 des squads Naga et High Elves : 21 et 23 points"],["images/woth-jira-story.png","Une Story de la squad Naga et ses sept sous-tâches, du design à la QA"]]) ])
           ]),
@@ -605,22 +605,21 @@ const PROJECTS_FR = {
             LIGNE([
               T("Le registre compte quinze risques, notés en probabilité et en impact. Chacun a un responsable, une action d'atténuation, un plan de repli, un jalon cible et son ticket Jira."),
               T("Trois sont critiques : l'équilibrage des factions, la dérive du périmètre et des ventes inférieures aux prévisions. Sept autres sont élevés, comme le retard des cinématiques : le storyboard et l'animatique sont validés en amont, et le repli consiste à simplifier la CGI ou à passer par des scènes dans le moteur.")
-            ],[ CAROUSEL([["images/woth-risques.png","Le Risk Register : score, plans, responsable, jalon et référence Jira"],["images/woth-jira-risque.png","Le même risque dans Jira, avec son propre type de ticket"],["images/woth-jira-auto.png","La règle Jira qui calcule le score à partir de la probabilité et de l'impact"]]) ]),
+            ],[ CAROUSEL([["images/woth-risques.jpg","Le Risk Register : score, plans, responsable, jalon et référence Jira"],["images/woth-jira-risque.png","Le même risque dans Jira, avec son propre type de ticket"],["images/woth-jira-auto.png","La règle Jira qui calcule le score à partir de la probabilité et de l'impact"]]) ]),
             LIGNE([
-              T("Pour les douze risques que j'ai pu chiffrer, j'ai calculé l'Expected Monetary Value (EMV), le coût possible multiplié par la probabilité. Le total atteint 200 000 €, un peu plus de la moitié de la réserve."),
-              T("Le risque le mieux noté, des ventes trop faibles, n'a pas de coût chiffré et reste hors de ce calcul. La réserve ne le couvre donc pas.")
+              T("Pour les douze risques que j'ai pu chiffrer, j'ai calculé l'Expected Monetary Value (EMV), le coût possible multiplié par la probabilité. Le total atteint 200 000 €, soit 56 % de la réserve de 356 000 €."),
+              T("Le risque le mieux noté, des ventes trop faibles, n'a pas de coût chiffré : il reste hors de ce calcul, donc hors de la réserve.")
             ],[ CHIFFRES([["15","Risques suivis"],["3 et 7","Risques critiques et élevés"],["415 000 €","Coût possible des risques chiffrés"],["200 000 €","Exposition estimée (EMV)"]]) ])
           ]),
           BANDE("VI","Les ventes et le seuil de rentabilité",[
             LIGNE([
-              T("À 29,99 €, une vente rapporte environ 14,50 € après les remboursements, la part de Steam et les taxes. Le budget est couvert vers **269 000 ventes**."),
+              T("À 29,99 €, une vente rapporte environ 14,50 € après les remboursements, la part de Steam et les taxes. Le budget est couvert à **269 302 ventes**."),
               T("J'ai estimé les ventes de deux façons. La première part des avis Steam de dix DLC de RTS concurrents. La seconde applique un taux d'attache à une base supposée de quatre millions de propriétaires du jeu."),
               T("Les deux méthodes se contredisent : moins de 25 000 ventes pour la première, 560 000 dans le scénario central de la seconde. **Le projet n'est rentable que si la base de propriétaires et le taux d'attache se confirment.** Les valider est l'action inscrite au registre pour ce risque.")
-            ],[ TABLEAU("Ventes et ROI selon la méthode · Prix : 29,99 €",["Scénario","Ventes estimées","Bénéfice net (ROI)"],["Avis Steam des DLC concurrents : 294 avis en moyenne", ["Haut", "23 512", "− 3 567 993 € (− 91,1 %)"], ["Moyen", "14 695", "− 3 703 289 € (− 94,5 %)"], ["Bas", "8 817", "− 3 791 429 € (− 96,8 %)"], "Taux d'attache sur 4 millions de propriétaires", ["Optimiste : 20 %", "800 000", "+ 7 959 010 € (+ 203,2 %)"], ["Central : 14 %", "560 000", "+ 4 228 254 € (+ 107,9 %)"], ["Pessimiste : 6 %", "240 000", "− 498 170 € (− 12,7 %)"]]) ])
+            ],[ TABLEAU("Ventes et ROI selon la méthode · Prix : 29,99 €",["Scénario","Ventes estimées","Bénéfice net (ROI)"],["Avis Steam des DLC concurrents : 294 avis en moyenne", ["Haut", "23 512", "− 3 567 993 € (− 91,1 %)"], ["Moyen", "14 695", "− 3 703 289 € (− 94,5 %)"], ["Bas", "8 817", "− 3 791 429 € (− 96,8 %)"], "Taux d'attache sur 4 millions de propriétaires", ["Optimiste : 20 %", "800 000", "+ 7 959 010 € (+ 203,2 %)"], ["Central : 14 %", "560 000", "+ 4 228 254 € (+ 107,9 %)"], ["Pessimiste : 6 %", "240 000", "− 498 170 € (− 12,7 %)"]]), CAROUSEL([["images/woth-ventes.jpg","Le modèle par taux d'attache dans le classeur : hypothèses, ventes, revenus et ROI"],["images/woth-budget-ventes.jpg","La synthèse budget et ventes présentée à l'éditeur"]]) ])
           ]),
           BANDE("VII","Ce que j'en retiens",[
             LIGNE([
-              T("Tout le plan repose sur une hypothèse commerciale que je n'ai pas pu vérifier : la base de quatre millions de propriétaires. Avant tout engagement financier, c'est la première donnée à faire valider."),
               T("Ce travail m'a appris à **relier une décision de design à son coût**. Une unité inédite mobilise sept métiers, alors qu'une unité reprise de la campagne se limite à l'import, au réglage de ses stats et au test. C'est ce lien que je veux travailler en studio, comme Associate Producer.")
             ])
           ])
@@ -1104,10 +1103,10 @@ const PROJECTS_EN = {
   perso: [
     P({ date:"November 2026", survol:{ items:["Producer","RTS expansion · 36 people","12-month production","Excel · Jira"] }, cat:"Production management", title:"Wrath of the Highborns",
         desc:"The production plan for a fictional Warcraft III: Reforged expansion: scope, team, budget, Jira backlog, risks and break-even point.",
-        carte:"Twelve months, 36 people and about €3.9M for a fictional Warcraft III expansion, planned in Excel and Jira.",
+        carte:"Twelve months, 36 people and €3.92M for a fictional Warcraft III expansion, planned in Excel and Jira.",
         infos:{ "Role":"Producer", "Context":"Production management · Game Sup, 3rd year", "Date":"November 2026", "Project":"Fictional Warcraft III: Reforged expansion · 36 people", "Tools":"Excel · Jira", "Deliverables":"Schedule · Team · Budget · Jira backlog · Risk register · Sales estimate" },
-        cle:["Planning and costing a Warcraft III: Reforged expansion, with two playable factions and two campaigns, over twelve months","Producer of a fictional 36-person studio, sole author of the schedule, the budget and the backlog","Reusing the engine, the mechanics and part of the Reforged assets, to put the team and the budget on new content","A budget of about €3.9M including a 10% reserve, 130 Stories in Jira and break-even at around 269,000 sales"],
-        apercu:"I built the production plan for Wrath of the Highborns on my own. It is a fictional Warcraft III: Reforged expansion: two factions, two campaigns, twelve months and 36 people. The result: **a budget of about €3.9M**, 130 Stories in Jira, fifteen tracked risks and break-even at around 269,000 sales.",
+        cle:["Planning and costing a Warcraft III: Reforged expansion, with two playable factions and two campaigns, over twelve months","Producer of a fictional 36-person studio, sole author of the schedule, the budget and the backlog","Reusing the engine, the mechanics and part of the Reforged assets, to put the team and the budget on new content","A €3.92M budget including a 10% reserve, 130 Stories in Jira and break-even at 269,000 sales"],
+        apercu:"I built the production plan for Wrath of the Highborns on my own. It is a fictional Warcraft III: Reforged expansion: two factions, two campaigns, twelve months and 36 people. The result: **a €3.92M budget**, 130 Stories in Jira, fifteen tracked risks and break-even at 269,000 sales.",
         contenu:[
           BANDE("I","The brief and the scope",[
             LIGNE([
@@ -1116,14 +1115,14 @@ const PROJECTS_EN = {
               T("I also limited the CGI cinematics to two 90-second sequences, handed to a vendor, and voice recording to English. The text is translated into ten languages.")
             ],[ FICHE("The brief",["A production management exercise, done on my own","A forecast plan: no sprint was actually run","A student project, not affiliated with Blizzard Entertainment"]), CHIFFRES([["2","Playable factions: High Elves and Naga"],["12","Campaign missions, six per faction"],["2","90-second CGI cinematics"],["2,250","Lines recorded in English"]]) ]),
             LIGNE([
-              CAROUSEL([["images/woth-perimetre.jpg","The scope presented to the publisher: new content on one side, reuse on the other"],["images/woth-prototype.jpg","The Unity prototype of the first High Elf mission"]])
+              CAROUSEL([["images/woth-couverture.jpg","The cover of the publisher presentation"],["images/woth-perimetre.jpg","The scope presented to the publisher: new content on one side, reuse on the other"],["images/woth-prototype.jpg","The Unity prototype of the first High Elf mission"]])
             ])
           ]),
           BANDE("II","Planning twelve months and sizing the team",[
             LIGNE([
               T("The schedule runs from 4 January to 14 December 2027, in four phases: pre-production, production, polish and launch. Five delivery milestones pace the year: Vertical Slice, Alpha, Content Complete, Beta and Gold Master."),
               T("In Excel, the Gantt ties each line to its monthly cost, which shows the months where spending piles up. It also carries the dependencies: **the text is locked on 2 July, before translation and voice recording**, which run from July to November.")
-            ],[ IMG("images/woth-planning.png","The workbook's Gantt: phases, milestones, vendors, localisation and marketing") ]),
+            ],[ IMG("images/woth-planning.jpg","The workbook's Gantt and, below it, monthly costs, headcount and the two gap checks") ]),
             LIGNE([
               T("The team has 36 profiles across nine specialities. Each one has a seniority level, an arrival month and a length of assignment, so headcount follows the phases: 19 people in January, 32 to 33 from March to September, 20 in December."),
               T("To cost a playable unit, I followed it from one discipline to the next: design, model, animation, visual effects, programming, sound, then QA. That calculation showed that **animation limited the pace more than modelling did**. So I planned two Gameplay Animators, one per faction.")
@@ -1135,10 +1134,10 @@ const PROJECTS_EN = {
               T("A navigation Hub and explanation panels let a reader stay on the summary or trace a calculation back to its assumption.")
             ],[ IMG("images/woth-budget-demo.gif","Demonstration: three seniority changes, and the salary budget recalculates") ]),
             LIGNE([
-              T("The budget comes to about €3.9M. Development accounts for €2.7M, including €1.8M of salaries counted at employer cost, meaning gross pay plus 42% in charges. I set marketing at 30% of development, and the reserve at 10% of the whole."),
+              T("The budget comes to €3.92M. Development accounts for €2.74M, including €1.83M of salaries counted at employer cost, meaning gross pay plus 42% in charges. I set marketing at 30% of development, and the reserve at 10% of the whole."),
               T("Outsourcing covers the cinematics, the music, ten 3D props and six extra testers from August to November, backing up the two people in internal QA."),
               T("Two checks compare the Gantt's costs with the detailed budgets. In the latest version, the gap is zero on the total and on payroll.")
-            ],[ IMG("images/woth-dashboard.png","The Financial Dashboard: development, marketing and reserve"), CHIFFRES([["≈ €3.9M","Total budget"],["€2.7M","Development"],["30%","Marketing, as a share of development"],["10%","Reserve"]]) ])
+            ],[ IMG("images/woth-dashboard.jpg","The Financial Dashboard: development, marketing and reserve"), CHIFFRES([["€3.92M","Total budget"],["€2.74M","Development"],["30%","Marketing, as a share of development"],["10%","Reserve"]]) ])
           ]),
           BANDE("IV","From the schedule to sprints in Jira",[
             LIGNE([
@@ -1147,7 +1146,7 @@ const PROJECTS_EN = {
             ],[ IMG("images/woth-jira-epics.png","The thirteen Epics laid out over the year, under the line of versions") ]),
             LIGNE([
               T("To show the detail, I prepared sprint S08, from 12 to 23 April 2027. The Naga squad's sprint has a goal that can be checked in a demo: the faction is playable in skirmish up to tier 2, with its first new unit."),
-              T("**The estimates follow the reuse decision**: importing a unit or a building from the campaign is worth 1 or 2 points, while a new hero and its four spells are worth 8. These points compare Stories with each other and do not read as days."),
+              T("**The estimates follow the reuse decision**: importing a unit or a building from the campaign is worth 1 or 2 points, while a new hero and its four spells are worth 8. These points measure one Story's load against the others."),
               T("Each Story states its context, its acceptance criteria and what stays out of scope. Its sub-tasks follow the order of the disciplines, which makes the dependencies visible before the sprint starts.")
             ],[ CAROUSEL([["images/woth-jira-sprint.png","Sprint S08 for the Naga and High Elves squads: 21 and 23 points"],["images/woth-jira-story.png","A Naga squad Story and its seven sub-tasks, from design to QA"]]) ])
           ]),
@@ -1155,22 +1154,21 @@ const PROJECTS_EN = {
             LIGNE([
               T("The register lists fifteen risks, scored on probability and impact. Each has an owner, a mitigation action, a contingency plan, a target milestone and its Jira ticket."),
               T("Three are critical: faction balancing, scope creep and lower-than-expected sales. Seven more are high, such as late cinematics: the storyboard and animatic are approved early, and the fallback is to simplify the CGI or switch to in-engine scenes.")
-            ],[ CAROUSEL([["images/woth-risques.png","The Risk Register: score, plans, owner, milestone and Jira reference"],["images/woth-jira-risque.png","The same risk in Jira, with its own work type"],["images/woth-jira-auto.png","The Jira rule that calculates the score from probability and impact"]]) ]),
+            ],[ CAROUSEL([["images/woth-risques.jpg","The Risk Register: score, plans, owner, milestone and Jira reference"],["images/woth-jira-risque.png","The same risk in Jira, with its own work type"],["images/woth-jira-auto.png","The Jira rule that calculates the score from probability and impact"]]) ]),
             LIGNE([
-              T("For the twelve risks I could put a cost on, I calculated the Expected Monetary Value (EMV), the possible cost multiplied by the probability. The total comes to €200,000, a little over half the reserve."),
-              T("The highest-scored risk, weak sales, has no cost attached and stays outside this calculation. So the reserve does not cover it.")
+              T("For the twelve risks I could put a cost on, I calculated the Expected Monetary Value (EMV), the possible cost multiplied by the probability. The total comes to €200,000, or 56% of the €356,000 reserve."),
+              T("The highest-scored risk, weak sales, has no cost attached: it stays outside this calculation, and so outside the reserve.")
             ],[ CHIFFRES([["15","Tracked risks"],["3 and 7","Critical and high risks"],["€415,000","Possible cost of the costed risks"],["€200,000","Estimated exposure (EMV)"]]) ])
           ]),
           BANDE("VI","Sales and the break-even point",[
             LIGNE([
-              T("At €29.99, one sale brings in about €14.50 after refunds, Steam's share and taxes. The budget is covered at around **269,000 sales**."),
+              T("At €29.99, one sale brings in about €14.50 after refunds, Steam's share and taxes. The budget is covered at **269,302 sales**."),
               T("I estimated sales in two ways. The first starts from the Steam reviews of ten competing RTS DLCs. The second applies an attach rate to an assumed base of four million owners of the game."),
               T("The two methods contradict each other: fewer than 25,000 sales for the first, 560,000 in the central scenario of the second. **The project is only profitable if the owner base and the attach rate hold up.** Validating them is the action the register lists for this risk.")
-            ],[ TABLEAU("Sales and ROI by method · Price: €29.99",["Scenario","Estimated sales","Net profit (ROI)"],["Steam reviews of competing DLCs: 294 reviews on average", ["High", "23,512", "− €3,567,993 (− 91.1%)"], ["Average", "14,695", "− €3,703,289 (− 94.5%)"], ["Low", "8,817", "− €3,791,429 (− 96.8%)"], "Attach rate on 4 million owners", ["Optimistic: 20%", "800,000", "+ €7,959,010 (+ 203.2%)"], ["Central: 14%", "560,000", "+ €4,228,254 (+ 107.9%)"], ["Pessimistic: 6%", "240,000", "− €498,170 (− 12.7%)"]]) ])
+            ],[ TABLEAU("Sales and ROI by method · Price: €29.99",["Scenario","Estimated sales","Net profit (ROI)"],["Steam reviews of competing DLCs: 294 reviews on average", ["High", "23,512", "− €3,567,993 (− 91.1%)"], ["Average", "14,695", "− €3,703,289 (− 94.5%)"], ["Low", "8,817", "− €3,791,429 (− 96.8%)"], "Attach rate on 4 million owners", ["Optimistic: 20%", "800,000", "+ €7,959,010 (+ 203.2%)"], ["Central: 14%", "560,000", "+ €4,228,254 (+ 107.9%)"], ["Pessimistic: 6%", "240,000", "− €498,170 (− 12.7%)"]]), CAROUSEL([["images/woth-ventes.jpg","The attach-rate model in the workbook: assumptions, sales, revenue and ROI"],["images/woth-budget-ventes.jpg","The budget and sales summary presented to the publisher"]]) ])
           ]),
           BANDE("VII","What I take away",[
             LIGNE([
-              T("The whole plan rests on a commercial assumption I could not check: the base of four million owners. Before any financial commitment, it is the first figure to get validated."),
               T("This work taught me to **tie a design decision to its cost**. A new unit involves seven disciplines, while a unit taken from the campaign only needs importing, stat tuning and testing. That link is what I want to work on in a studio, as an Associate Producer.")
             ])
           ])

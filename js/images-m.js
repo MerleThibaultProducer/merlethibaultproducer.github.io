@@ -41,6 +41,8 @@ const IMG_M = {
 "images/rogue-vh-keyart.jpg": 2000,
 "images/rogue-vh-ruines.jpg": 1600,
 "images/rogue-vh-salle-rouge.jpg": 1395,
+"images/woth-perimetre.jpg": 1332,
+"images/woth-prototype.jpg": 1480,
 "images/wyrdfall-budget.jpg": 1286,
 "images/wyrdfall-market.jpg": 1727,
 "images/wyrdfall-nav.jpg": 1385,

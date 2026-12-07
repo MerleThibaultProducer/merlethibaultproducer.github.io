@@ -2677,18 +2677,14 @@ html body.page-home main { padding-bottom: 0; }
 /* ---------- Page Infos allégée : trois familles de compétences, chaque ligne suivie du projet qui la prouve ---------- */
 .infos-page .sk-group:nth-of-type(1) .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(2rem, 5vw, 5rem); row-gap: 2.4rem; }
 .infos-page .skill h3 { margin-bottom: 1rem; }
-.infos-page .skill li { margin-bottom: .85rem; line-height: 1.4; }
+.infos-page .sk-group:nth-of-type(1) .skill li { margin-bottom: .85rem; line-height: 1.4; }
 .infos-page .skill .sk-go { display: block; text-decoration: none; }
 .infos-page .skill .sk-t { display: block; font-weight: 500; }
 .infos-page .skill .sk-p { display: block; margin-top: .15rem; font-size: .86rem; color: var(--muted); }
 .infos-page .skill .sk-go:hover .sk-t { color: var(--gold-text); }
 .infos-page .skill .sk-go:hover .sk-p { text-decoration: underline; text-underline-offset: .2em; }
-/* Outils : deux rangées d'étiquettes, sans cartes */
-.infos-page .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 5rem); }
-.infos-page .tool-grp, :root[data-theme="dark"] .infos-page .tool-grp { background: none; border: 0; border-radius: 0; padding: 0; }
-.infos-page .tool-grp h3 { margin: 0 0 .9rem; }
 /* Loisirs : une phrase */
 .infos-page .sk-texte { max-width: 44rem; margin: 0; line-height: 1.65; }
 @media (max-width: 860px) {
-  .infos-page .sk-group:nth-of-type(1) .skills, .infos-page .tools { grid-template-columns: minmax(0, 1fr); max-width: none; }
+  .infos-page .sk-group:nth-of-type(1) .skills { grid-template-columns: minmax(0, 1fr); max-width: none; }
 }

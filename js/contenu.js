@@ -1416,7 +1416,7 @@ let SECTIONS = SECTIONS_FR;
    PAGE INFOS : compétences, outils, puis langues, diplômes et loisirs.
    Outils : écrivez "Nom" ou "Nom|images/logo.png" pour afficher un logo.
    Chaque bloc : catégorie, liste (icône facultative, voir ICONES dans app.js).
-   Loisirs : une phrase dans loisirsTexte.
+   Loisirs : des blocs dans loisirs, ou une phrase dans loisirsTexte.
    =================================================================== */
 /* Compétences de la page Infos : ["compétence","clé"] ajoute un lien vers la page qui la prouve */
 const PREUVES = {
@@ -1438,17 +1438,24 @@ const INFOS_FR = {
     { titre:"Équipes et Game Design", items:[["Coordination de plusieurs équipes","fda"],["Communication adaptée à chaque interlocuteur","rogue"],["Game Design Document et gameplay loop","castalie"]] }
   ],
   outilsTitre: "Outils",
+  outilsIntro: "Les outils que j'utilise pour planifier, suivre et faire circuler l'information.",
   outils: [
-    { titre:"Planification et suivi", items:["Jira","Excel","Coda","ClickUp","Miro"] },
-    { titre:"Moteurs utilisés par mes équipes", items:["Unreal Engine|images/unreal-engine.png","Unity|images/unity.svg"] }
+    { icone:"planning", titre:"Planification et suivi", items:["Jira","Excel","Coda","ClickUp","Miro"] },
+    { icone:"equipe", titre:"Documentation et communication", items:["PowerPoint","OneDrive","Discord"] },
+    { icone:"outils", titre:"Moteurs utilisés par mes équipes", items:["Unreal Engine|images/unreal-engine.png","Unity|images/unity.svg"] }
   ],
   autresTitre: "Langues, diplômes et certifications",
   autres: [
-    { titre:"Langues", items:["Français : langue maternelle","Anglais : courant"] },
+    { titre:"Langues", items:["Français : langue maternelle","Anglais : courant","Espagnol : notions","Grec moderne : en apprentissage"] },
     { titre:"Diplômes et certifications", items:["Certification Conception et Game Design, Game Sup (2023‑2027, en cours)","Certificat Agile with Atlassian Jira, Atlassian via Coursera (2026)","Master d'anthropologie religieuse de la Méditerranée antique, École Pratique des Hautes Études (2018‑2020)"] }
   ],
   loisirsTitre: "Loisirs",
-  loisirsTexte: "Maître du jeu depuis cinq ans, sur D&D 5e et MythCraft, j'écris mes propres campagnes et univers. Je joue surtout aux jeux de stratégie : 4X, RTS et wargames."
+  loisirs: [
+    { titre:"Jeu de rôle sur table", items:["Maître du jeu depuis 5 ans","Campagnes et univers homebrew","D&D 5e, MythCraft"] },
+    { titre:"Jeux de stratégie", items:["4X","RTS","Wargames"] },
+    { titre:"Lecture", items:["Tolkien","Fantasy épique","LitRPG"] },
+    { titre:"Écriture créative", items:["Romans","Poésie"] }
+  ]
 };
 const INFOS_EN = {
   intro: "After a master's degree in religious anthropology at the École Pratique des Hautes Études, I looked for a job where I would work with people and move forward as a team. I found it in video game production, which I have been studying at Game Sup since 2023. From research, I have kept a taste for sources and writing.",
@@ -1459,17 +1466,24 @@ const INFOS_EN = {
     { titre:"Teams and Game Design", items:[["Multi-team coordination","fda"],["Communication tailored to each stakeholder","rogue"],["Game Design Document and gameplay loop","castalie"]] }
   ],
   outilsTitre: "Tools",
+  outilsIntro: "The tools I use to plan, track and keep information flowing.",
   outils: [
-    { titre:"Planning and tracking", items:["Jira","Excel","Coda","ClickUp","Miro"] },
-    { titre:"Engines used by my teams", items:["Unreal Engine|images/unreal-engine.png","Unity|images/unity.svg"] }
+    { icone:"planning", titre:"Planning and tracking", items:["Jira","Excel","Coda","ClickUp","Miro"] },
+    { icone:"equipe", titre:"Documentation and communication", items:["PowerPoint","OneDrive","Discord"] },
+    { icone:"outils", titre:"Engines used by my teams", items:["Unreal Engine|images/unreal-engine.png","Unity|images/unity.svg"] }
   ],
   autresTitre: "Languages, degrees and certificates",
   autres: [
-    { titre:"Languages", items:["French: native","English: fluent"] },
+    { titre:"Languages", items:["French: native","English: fluent","Spanish: basic","Modern Greek: learning"] },
     { titre:"Degrees and certificates", items:["Game Design and Concept Development certification, Game Sup (2023‑2027, in progress)","Agile with Atlassian Jira certificate, Atlassian via Coursera (2026)","Master's in Religious Anthropology of the Ancient Mediterranean, École Pratique des Hautes Études (2018‑2020)"] }
   ],
   loisirsTitre: "Hobbies",
-  loisirsTexte: "I have been a game master for five years, on D&D 5e and MythCraft, and I write my own campaigns and worlds. I mostly play strategy games: 4X, RTS and wargames."
+  loisirs: [
+    { titre:"Tabletop RPGs", items:["Game master for 5 years","Homebrew campaigns and worlds","D&D 5e, MythCraft"] },
+    { titre:"Strategy games", items:["4X","RTS","Wargames"] },
+    { titre:"Reading", items:["Tolkien","Epic fantasy","LitRPG"] },
+    { titre:"Creative writing", items:["Novels","Poetry"] }
+  ]
 };
 
 const CV_VISUAL = {

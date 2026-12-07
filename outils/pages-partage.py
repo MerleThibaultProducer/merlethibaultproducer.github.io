@@ -8,7 +8,7 @@ global.window = {}; const vm = require("vm"); const fs = require("fs");
 vm.runInThisContext(fs.readFileSync("js/contenu.js", "utf8"));
 const out = [];
 for (const [key, list] of Object.entries(PROJECTS_FR)) for (const p of list) if (!p.wip)
-  out.push({ key, id: p.id, title: p.title, desc: p.desc, img: p.img || (p.bandeau && p.bandeau[0][0]) || "images/apercu-partage.jpg" });
+  out.push({ key, id: p.id, title: p.title, desc: p.desc, img: p.img || (p.bandeau && p.bandeau[0][0]) || "images/apercu-partage-v2.jpg" });
 console.log(JSON.stringify(out));
 """], capture_output=True, text=True, check=True).stdout)
 os.makedirs("projets", exist_ok=True)

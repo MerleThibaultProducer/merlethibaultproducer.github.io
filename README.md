@@ -13,7 +13,7 @@ fonts/                         police des titres (Bricolage Grotesque, licence O
 js/contenu.js                  ✏️ TOUT LE CONTENU : textes FR/EN, projets, CV, mentions légales
 js/app.js                      fonctionnement (navigation, langues, affichage) – rien à modifier
 images/                        photos, vignettes et illustrations des projets
-images/apercu-partage.jpg      image affichée quand le lien est partagé (LinkedIn, Discord…)
+images/apercu-partage-v2.jpg      image affichée quand le lien est partagé (LinkedIn, Discord…)
 cv/MERLE_Thibault_CV_PROD_v9.pdf     CV couleur proposé au téléchargement
 cv/MERLE_Thibault_CV_PROD_v9_NB.pdf  CV noir et blanc, pour l'impression
 cv/cv-apercu-v9.jpg                  aperçu du CV affiché sur la page Infos

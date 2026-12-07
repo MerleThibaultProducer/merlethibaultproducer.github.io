@@ -2689,21 +2689,23 @@ html body.page-home main { padding-bottom: 0; }
   .infos-page .sk-group:nth-of-type(1) .skills { grid-template-columns: minmax(0, 1fr); max-width: none; }
 }
 
-/* ---------- Page Infos : Outils et Loisirs en lignes (catégorie à gauche, éléments à droite), sans cartes ni pastilles ---------- */
-.infos-page .tools, .infos-page .sk-wide .skills { display: block; max-width: none; margin: 0; }
-.infos-page .tool-grp, :root[data-theme="dark"] .infos-page .tool-grp,
-.infos-page .sk-wide .skill {
-  display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: baseline;
+/* ---------- Page Infos : Outils en lignes (icône et catégorie à gauche, outils à droite), sans cartes ni pastilles ---------- */
+.infos-page .tools { display: block; max-width: none; margin: 0; }
+.infos-page .tool-grp, :root[data-theme="dark"] .infos-page .tool-grp {
+  display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: center;
   background: none; border: 0; border-radius: 0; padding: .95rem 0; margin: 0;
 }
-.infos-page .tool-grp h3, .infos-page .sk-wide .skill h3 { margin: 0; font: 600 1rem/1.4 var(--sans); align-items: center; }
-.infos-page .tool-grp, :root[data-theme="dark"] .infos-page .tool-grp { align-items: center; }
-.infos-page .chips, .infos-page .sk-wide .skill ul { display: flex; flex-wrap: wrap; gap: .35rem 2.2rem; margin: 0; padding: 0; list-style: none; }
+.infos-page .tool-grp h3 { margin: 0; font: 600 1rem/1.4 var(--sans); align-items: center; }
+.infos-page .chips { display: flex; flex-wrap: wrap; gap: .35rem 2.2rem; margin: 0; padding: 0; list-style: none; }
 .infos-page .chips li { padding: 0; border: 0; border-radius: 0; font: 600 1.12rem/1.4 var(--sans); gap: .5rem; }
 .infos-page .chips img { width: 20px; height: 20px; }
-.infos-page .sk-wide .skill li { margin: 0; line-height: 1.5; }
 .infos-page .sk-tools .sk-intro { margin-bottom: 1.2rem; }
 @media (max-width: 760px) {
-  .infos-page .tool-grp, :root[data-theme="dark"] .infos-page .tool-grp, .infos-page .sk-wide .skill { grid-template-columns: minmax(0, 1fr); row-gap: .5rem; padding: .9rem 0; }
-  .infos-page .chips, .infos-page .sk-wide .skill ul { gap: .3rem 1.4rem; }
+  .infos-page .tool-grp, :root[data-theme="dark"] .infos-page .tool-grp { grid-template-columns: minmax(0, 1fr); row-gap: .5rem; padding: .9rem 0; }
+  .infos-page .chips { gap: .3rem 1.4rem; }
 }
+/* Loisirs : quatre colonnes sur toute la largeur, avec leurs icônes */
+.infos-page .sk-wide .skills { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 4rem); row-gap: 2.2rem; }
+.infos-page .sk-wide .skill h3 { display: block; margin-top: .2rem; }
+@media (max-width: 900px) { .infos-page .sk-wide .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .infos-page .sk-wide .skills { grid-template-columns: minmax(0, 1fr); } }

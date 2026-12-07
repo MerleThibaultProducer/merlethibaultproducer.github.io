@@ -273,8 +273,8 @@ const VITRINE = { video:"videos/accueil-montage.mp4", videoM:"videos/accueil-mon
 const PRINCIPES = {
   fr:{ titre:"Ma façon de produire", items:[
     ["Déléguer le suivi aux référents","Dès mon premier workshop, j'ai confié les dailies aux référents de chaque équipe : elles avançaient sans dépendre de ma présence. Je l'ai reconduit sur tous les projets suivants.","#/pro/workshop-fusion-novembre-2025","Workshop Fusion"],
-    ["Décider des coupes avant d'en avoir besoin","42 tâches sacrifiables listées dès le départ : quand le temps a manqué, on savait quoi laisser de côté.","#/pro/workshop-rogue-lite-fevrier-2026","Workshop Rogue-lite"],
-    ["Négocier le périmètre pour éviter le crunch","La génération procédurale simulée, validée par le jury, a écarté le risque de crunch.","#/pro/workshop-rogue-lite-fevrier-2026","Workshop Rogue-lite"],
+    ["Décider des cuts avant d'en avoir besoin","42 tâches sacrifiables listées dès le départ : quand le temps a manqué, on savait quoi laisser de côté.","#/pro/workshop-rogue-lite-fevrier-2026","Workshop Rogue-lite"],
+    ["Négocier le scope pour éviter le crunch","La génération procédurale simulée, validée par le jury, a écarté le risque de crunch.","#/pro/workshop-rogue-lite-fevrier-2026","Workshop Rogue-lite"],
     ["Tester tôt et changer le jeu selon les retours","Le playtest a montré que le castor manquait de gameplay : nous avons repensé le level design pour lui donner plus de place.","#/pro/projets-de-fin-d-annee-quatre-jeux-en-parallele-mai-juin-2026","Fin d'année 2026"] ] },
   en:{ titre:"How I produce", items:[
     ["Delegate tracking to the leads","From my first workshop, I handed the dailies to each team's leads: the teams moved forward without depending on my presence. I have done so on every project since.","#/pro/workshop-fusion-novembre-2025","Fusion Workshop"],
@@ -307,7 +307,7 @@ const PROJECTS_FR = {
             LIGNE([
               T("Le projet de fin d'année réunit les Game Designers et Game Artists de deuxième année autour de jeux entre le III et le AAA. Deux jurys de sélection ont retenu quatre projets."),
               T("Chaque équipe devait livrer une **vertical slice jouable sur PC**, sous Unreal ou Unity, avec sa documentation, une vidéo de gameplay et une présentation au jury.")
-            ],[ FICHE("Les contraintes",["Quatre jeux en quatre semaines, du 27 mai au 24 juin, pour un seul producer et plus de cinquante personnes","Cinq jalons : Intentions, Proof of Concept, Alpha, Bêta et Gold","5 à 15 minutes de jeu, avec un niveau habillé, les menus et les effets, sans bug bloquant","Le conseil de l'école : mieux vaut moins, mais de qualité et fini"]) ]),
+            ],[ FICHE("Les contraintes",["Quatre jeux en quatre semaines, du 27 mai au 24 juin, pour un seul producer et plus de cinquante personnes","Cinq milestones : Intentions, Proof of Concept, Alpha, Bêta et Gold","5 à 15 minutes de jeu, avec un niveau habillé, les menus et les effets, sans bug bloquant","Le conseil de l'école : mieux vaut moins, mais de qualité et fini"]) ]),
             LIGNE([ KEYART([
                       ["images/fda-castor.jpg","Le Castor et l'Écureuil","Un puzzle platformer où des animaux tentent de sauver leur environnement menacé en neutralisant les infrastructures humaines qui détruisent la nature de l'Anjou."],
                       ["images/fda-glow.jpg","Project GLOW","Un jeu d'action-aventure à la troisième personne, dans l'esprit d'Infamous Second Son, où un adolescent rebelle doté de pouvoirs de portail doit renverser la corporation qui corrompt les gangs et pollue la ville.",1],
@@ -323,22 +323,22 @@ const PROJECTS_FR = {
           ]),
           BANDE("III","Planifier et suivre la production",[
             LIGNE([
-              T("L'école fixait les jalons en Waterfall, et les équipes travaillaient en **Agile**, par sprints. Je devais relier les deux, avec un suivi assez homogène pour comparer les quatre groupes."),
-              T("J'ai construit ce suivi sur Excel, un outil que toute l'équipe connaissait : un macro-planning par groupe pour les sprints et les jalons, un micro-planning pour les 1 387 tâches (sprint, priorité, difficulté, statut).")
-            ],[ IMG(PRO1.macro,"Le macro-planning Excel de chaque groupe : ① les phases, ② les jalons de l'école, ③ les sprints, ④ les week-ends","pano") ]),
+              T("L'école fixait les milestones en Waterfall, et les équipes travaillaient en **Agile**, par sprints. Je devais relier les deux, avec un suivi assez homogène pour comparer les quatre groupes."),
+              T("J'ai construit ce suivi sur Excel, un outil que toute l'équipe connaissait : un macro-planning par groupe pour les sprints et les milestones, un micro-planning pour les 1 387 tâches (sprint, priorité, difficulté, statut).")
+            ],[ IMG(PRO1.macro,"Le macro-planning Excel de chaque groupe : ① les phases, ② les milestones de l'école, ③ les sprints, ④ les week-ends","pano") ]),
             LIGNE([
               T("Tenus à jour en continu, ces statuts rendaient les retards visibles sprint par sprint.")
-            ],[ IMG(PRO1.micro,"Extrait du micro-planning d'un des groupes : ① les compteurs, dont 21 tâches coupées et 7 en retard, ② le sprint de chaque tâche, ③ sa priorité et son statut","pano") ])
+            ],[ IMG(PRO1.micro,"Extrait du micro-planning d'un des groupes : ① les compteurs, dont 21 cuts et 7 tâches en retard, ② le sprint de chaque tâche, ③ sa priorité et son statut","pano") ])
           ]),
           BANDE("IV","Gérer la crise de direction artistique",[
             LIGNE([
               T("En deuxième semaine, le même problème est apparu dans les quatre groupes : **la direction artistique était confuse**. Les retards ont vite atteint deux à trois jours."),
               T("J'ai organisé des réunions d'urgence avec chaque groupe. Les références étaient trop vastes, et la recherche du démarrage trop courte. J'ai décidé avec les référents de suspendre la production le temps de recentrer la vision : environ une journée et demie, un peu plus ou un peu moins selon les groupes. Continuer à produire sur une direction floue n'aurait fait qu'accroître le retard."),
               T("Je devais faire repartir chaque groupe motivé, avec une direction claire.")
-            ],[ SCHEMA("planning","Calendrier de la production : sprints, jalons, crise de mi-parcours et playtests") ]),
+            ],[ SCHEMA("planning","Calendrier de la production : sprints, milestones, crise de mi-parcours et playtests") ]),
             LIGNE([
-              T("Pour Project GLOW, j'ai décidé avec les référents d'abandonner plusieurs assets hors cadre. Pour Le Castor et l'Écureuil, j'ai arbitré le rendu attendu et revu la planification du Level Art et du shader atmosphérique. J'ai demandé une scène de référence pour fixer la qualité visée.")
-            ],[ IMG(PRO1.kill,"Tâches supprimées (kills) dans le suivi de Project GLOW : ① 10 tâches coupées, ② leur statut Killed, ③ presque toutes au sprint 2","pano") ]),
+              T("Pour Project GLOW, j'ai décidé avec les référents de passer en cuts plusieurs assets hors cadre. Pour Le Castor et l'Écureuil, j'ai arbitré le rendu attendu et revu la planification du Level Art et du shader atmosphérique. J'ai demandé une scène de référence pour fixer la qualité visée.")
+            ],[ IMG(PRO1.kill,"Les cuts dans le suivi de Project GLOW : ① 10 tâches passées en cuts, ② leur statut Killed, ③ presque toutes au sprint 2","pano") ]),
             LIGNE([
               
             ],[ IMG("images/fda-castor-ld.webp","Le Castor et l'Écureuil : du blockout au Level Art et au shader atmosphérique revus après la crise") ])
@@ -351,7 +351,7 @@ const PROJECTS_FR = {
           ]),
           BANDE("VI","Les quatre jeux livrés",[
             LIGNE([
-              T("Les jalons de l'école n'ont pas bougé : avec la pause, les coupes et les nouvelles priorités, les quatre jeux ont été livrés à la date prévue, le 24 juin. Le jury a souligné leur qualité et le travail des équipes.")
+              T("Les milestones de l'école n'ont pas bougé : avec la pause, les cuts et les nouvelles priorités, les quatre jeux ont été livrés à la date prévue, le 24 juin. Le jury a souligné leur qualité et le travail des équipes.")
             ],[ CAROUSEL([["images/fda-castor-jeu.webp","Le Castor et l'Écureuil : le menu principal et la forêt en jeu"],["images/fda-insight-1.jpg","Insight : la bibliothèque du manoir"],["images/fda-insight-2.jpg","Insight : la grande salle et ses lustres"],["images/fda-insight-3.jpg","Insight : la lunette astronomique de la mezzanine"],["images/fda-flowering-1.jpg","The Flowering Dead : la ville envahie par les plantes"],["images/fda-flowering-2.jpg","The Flowering Dead : un passage sous les arcades"],["images/fda-flowering-3.jpg","The Flowering Dead : le beffroi et la tour"],["images/fda-glow-jeu.jpg","Project GLOW en jeu : une rue barrée par une grille"]]) ]),
             LIGNE([
               T("Pour Project GLOW, on voit la ville passer du plan au blockout, puis au Level Art et à la lumière.")
@@ -379,16 +379,16 @@ const PROJECTS_FR = {
         ] }),
     P({ title:"Workshop Rogue-lite – Février 2026", bandeau:[["images/rogue-vh-keyart.jpg","Vampire Hunter E-Cycle"],["images/rogue-mm-keyart.jpg","Mad Max Fury Rogue"]], video:{src:"videos/rogue-montage.mp4", srcM:"videos/rogue-montage-m.mp4",poster:"videos/rogue-montage-poster.jpg"}, large:true, nocover:true,
         desc:"Quinze jours pour livrer deux rogue-lites jouables sous Unity, chacun d'après une licence de film.",
-        carte:"Deux rogue-lites livrés en quinze jours, avec des coupes préparées à l'avance et une génération procédurale simulée pour tenir la date.",
+        carte:"Deux rogue-lites livrés en quinze jours, avec des cuts préparés à l'avance et une génération procédurale simulée pour tenir la date.",
         survol:{ moteur:"Unity", logo:"images/unity.svg", items:["Producer","2 équipes de 14","Rogue-lite","15 jours"] }, img:"images/rogue-thumb.jpg",
         infos:{ "Rôle":"Producer", "Équipe":"2 équipes de 14 personnes", "Durée":"2 – 20 février 2026 (15 jours ouvrés)", "Outils":"Excel · PowerPoint · Miro · Discord" },
         cle:["Deux rogue-lites jouables en 15 jours, avec une génération procédurale imposée","Seul producer des deux équipes (28 personnes), en lien avec les intervenants dans le rôle d'éditeurs","Simuler la génération procédurale de Mad Max Fury Rogue par des checkpoints, un compromis négocié avec les intervenants et validé par le jury","Deux jeux jouables de bout en bout, 94 % et 92 % des tâches terminées, sans crunch"],
-        apercu:"J'étais le producer des deux équipes de ce workshop de quinze jours, chacune chargée d'un rogue-lite en 2,5D sous Unity d'après une licence de film. Dès le premier sprint, la génération procédurale de Mad Max Fury Rogue a pris du retard : avec l'accord des intervenants, nous l'avons simulée. Grâce à des coupes préparées à l'avance, les deux jeux ont été livrés **jouables de bout en bout**.",
+        apercu:"J'étais le producer des deux équipes de ce workshop de quinze jours, chacune chargée d'un rogue-lite en 2,5D sous Unity d'après une licence de film. Dès le premier sprint, la génération procédurale de Mad Max Fury Rogue a pris du retard : avec l'accord des intervenants, nous l'avons simulée. Grâce à des cuts préparés à l'avance, les deux jeux ont été livrés **jouables de bout en bout**.",
         contenu:[
           BANDE("I","Le cadre du projet",[
             LIGNE([
               T("Le cahier des charges était dense pour quinze jours : une boucle « run, mort, amélioration », un HUB, cinq salles de combat et trois salles iconiques assemblées procéduralement, une économie de monnaies, un boss, un combat complet, les menus et toute la documentation.")
-            ],[ FICHE("Les contraintes",["Deux jeux à produire en même temps","Cinq jalons en quinze jours : Intentions, Proof of Concept, Alpha, Bêta, Gold","Une licence de film imposée à chaque équipe : Vampire Hunter D: Bloodlust et Mad Max: Fury Road","Le conseil de l'école : ne pas voir trop grand"]) ]),
+            ],[ FICHE("Les contraintes",["Deux jeux à produire en même temps","Cinq milestones en quinze jours : Intentions, Proof of Concept, Alpha, Bêta, Gold","Une licence de film imposée à chaque équipe : Vampire Hunter D: Bloodlust et Mad Max: Fury Road","Le conseil de l'école : ne pas voir trop grand"]) ]),
             LIGNE([ KEYART([
                       ["images/rogue-vh-keyart.jpg","Vampire Hunter E-Cycle","Le Groupe 3 a reçu Vampire Hunter D: Bloodlust et en a fait un rogue-lite gothique, dans les salles d'un château."],
                       ["images/rogue-mm-keyart.jpg","Mad Max Fury Rogue","Le Groupe 4 a reçu Mad Max: Fury Road et en a fait un rogue-lite post-apocalyptique, entre désert et cavernes."]
@@ -396,10 +396,10 @@ const PROJECTS_FR = {
           ]),
           BANDE("II","Planifier à deux niveaux",[
             LIGNE([
-              T("Les deux équipes suivaient **trois sprints d'une semaine**, calés sur les jalons de l'école : blocking et assets essentiels, puis rendu final et système d'attaque, puis équilibrage et polish.")
-            ],[ CHIFFRES([["573","tâches suivies"],["94 % et 92 %","tâches terminées (Vampire Hunter, Mad Max)"],["3","sprints d'une semaine"],["5","jalons en quinze jours"]]) ]),
+              T("Les deux équipes suivaient **trois sprints d'une semaine**, calés sur les milestones de l'école : blocking et assets essentiels, puis rendu final et système d'attaque, puis équilibrage et polish.")
+            ],[ CHIFFRES([["573","tâches suivies"],["94 % et 92 %","tâches terminées (Vampire Hunter, Mad Max)"],["3","sprints d'une semaine"],["5","milestones en quinze jours"]]) ]),
             LIGNE([
-              IMG("images/rogue-planning-annote.png","Le planning de production : ① les jalons de l'école, ② les sprints d'une semaine, ③ les week-ends","pano")
+              IMG("images/rogue-planning-annote.png","Le planning de production : ① les milestones de l'école, ② les sprints d'une semaine, ③ les week-ends","pano")
             ]),
             LIGNE([
               T("Chaque équipe avait son backlog Excel (336 tâches pour Vampire Hunter E-Cycle, 237 pour Mad Max Fury Rogue), avec pour chaque tâche une personne, un sprint, une difficulté, une priorité et un statut."),
@@ -409,10 +409,10 @@ const PROJECTS_FR = {
               IMG("images/rogue-mm-backlog-annote.png","Extrait du backlog de Mad Max Fury Rogue : ① les 237 tâches, ② le statut de chacune, ③ la répartition des statuts")
             ])
           ]),
-          BANDE("III","Préparer les coupes",[
+          BANDE("III","Préparer les cuts",[
             LIGNE([
-              T("Avec les référents, j'ai dressé une **liste de tâches sacrifiables** : tout ce qui sortait du chemin critique, à couper en premier si le temps manquait. 28 tâches pour Vampire Hunter E-Cycle, 14 pour Mad Max Fury Rogue ; la plupart ne sont jamais entrées en sprint."),
-              T("En production, nous avons coupé sept tâches par équipe sans toucher au cœur du jeu, comme le gestionnaire de musique de Vampire Hunter E-Cycle ou le second ennemi de Mad Max Fury Rogue.")
+              T("Avec les référents, j'ai dressé une **liste de tâches sacrifiables** : tout ce qui sortait du critical path, donc les premiers cuts si le temps manquait. 28 tâches pour Vampire Hunter E-Cycle, 14 pour Mad Max Fury Rogue ; la plupart ne sont jamais entrées en sprint."),
+              T("En production, nous avons fait sept cuts par équipe sans toucher au cœur du jeu, comme le gestionnaire de musique de Vampire Hunter E-Cycle ou le second ennemi de Mad Max Fury Rogue.")
             ],[ FICHE("Mis de côté chez Vampire Hunter E-Cycle",["Un double saut et un système de dialogue","Une salle maudite et un inventaire","Des VFX de décor : feu de cheminée, braises, flaques d'eau","42 tâches sacrifiables pour les deux jeux"]) ]),
             LIGNE([
               T("Le marché représentait cinq des quatorze tâches de Mad Max Fury Rogue, et il a été écarté d'un bloc.")
@@ -431,7 +431,7 @@ const PROJECTS_FR = {
               T("Dans chaque équipe, deux référents animaient les **dailies**. Je changeais de groupe un jour sur deux, et ils me faisaient un compte rendu."),
               T("Entre-temps, je passais dans les salles lever les blocages, et je faisais le point avec chaque équipe en revue de sprint."),
               T("Le shader d'outlines de Vampire Hunter E-Cycle, essentiel à la direction artistique, a pris du retard dès le premier sprint : j'ai revu le planning, et nous avons sacrifié des VFX de la liste pour le terminer."),
-              T("Je participais aux réunions des System Designers pour recadrer le périmètre, trancher si besoin et vérifier que chaque solution tenait dans le temps prévu.")
+              T("Je participais aux réunions des System Designers pour recadrer le scope, trancher si besoin et vérifier que chaque solution tenait dans le temps prévu.")
             ],[ IMG("images/rogue-vh-ld-la.webp","Une salle de Vampire Hunter E-Cycle, du blocking au level art") ])
           ]),
           BANDE("V","Simuler la génération procédurale",[
@@ -444,12 +444,12 @@ const PROJECTS_FR = {
           BANDE("VI","Tester et livrer",[
             LIGNE([
               T("Chez Vampire Hunter E-Cycle, la QA est restée interne (questionnaire, God Mode, playtests UX), faute de temps pour inviter des joueurs extérieurs. Chez Mad Max Fury Rogue, la conduite des véhicules et les collisions avec le décor posaient problème. J'ai décidé de repousser les playtests externes et de concentrer l'équipe sur des tests internes, pour repérer et corriger d'abord les bugs les plus urgents."),
-              T("Le jour du jury, les deux jeux étaient jouables de bout en bout. Les coupes, comme trois salles de combat sans level art final, n'ont pas compromis l'expérience.")
+              T("Le jour du jury, les deux jeux étaient jouables de bout en bout. Les cuts, comme trois salles de combat sans level art final, n'ont pas compromis l'expérience.")
             ],[ CAROUSEL([["images/rogue-vh-autel.jpg","Vampire Hunter E-Cycle en jeu"],["images/rogue-vh-ruines.jpg","Vampire Hunter E-Cycle : une salle en ruines"],["images/rogue-vh-galerie.jpg","Vampire Hunter E-Cycle : une galerie du château"],["images/rogue-vh-salle-rouge.jpg","Vampire Hunter E-Cycle : une salle du château"],["images/rogue-mm-jeu.jpg","Mad Max Fury Rogue en jeu, avec son interface"]]) ])
           ]),
           BANDE("VII","Ce que j'en retiens",[
             LIGNE([
-              T("Ce workshop m'a appris à **décider des coupes avant d'en avoir besoin** : avec une liste prête, on sait quoi laisser de côté quand le temps manque."),
+              T("Ce workshop m'a appris à **décider des cuts avant d'en avoir besoin** : avec une liste prête, on sait quoi laisser de côté quand le temps manque."),
               T("Avec le recul, j'aurais dû adapter en cours de route les objectifs de sprint communs aux deux équipes, au vu des difficultés de chacune."),
               T("J'ai aussi appris qu'un playtest externe n'a de sens que sur un jeu assez stable : quand ce n'est pas le cas, des tests internes ciblés sont plus utiles.")
             ])
@@ -472,13 +472,13 @@ const PROJECTS_FR = {
         carte:"Deux jeux de course nés de la fusion d'un gameplay et d'une licence, avec mes premiers dailies et des assets classés par priorité.",
         survol:{ moteur:"Unreal Engine", logo:"images/unreal-engine.png", items:["Producer","2 équipes de 14 et 15","Racing · Fusion","15 jours"] }, img:"images/fusion-thumb.jpg",
         infos:{ "Rôle":"Producer", "Équipe":"2 équipes de 14 et 15 personnes", "Durée":"3 – 28 novembre 2025 (15 jours de travail)", "Outils":"Excel · Discord · Miro · PowerPoint" },
-        cle:["Deux jeux de course en 15 jours, nés de la fusion d'un gameplay de référence et d'une licence imposée","Seul producer des deux équipes (29 personnes), premier workshop avec des dailies confiés aux référents","Garder le gameplay lisible : deux compétences et une ultime chez Wakfu Riders, matchmaking coupé chez HellStorm","Deux vertical slices livrées, 97 % et 98 % des tâches terminées"],
+        cle:["Deux jeux de course en 15 jours, nés de la fusion d'un gameplay de référence et d'une licence imposée","Seul producer des deux équipes (29 personnes), premier workshop avec des dailies confiés aux référents","Garder le gameplay lisible : deux compétences et une ultime chez Wakfu Riders, matchmaking cut chez HellStorm","Deux vertical slices livrées, 97 % et 98 % des tâches terminées"],
         apercu:"J'étais le producer des deux équipes de ce workshop : quinze jours pour livrer une vertical slice de jeu de course sous Unreal Engine 5, en fusionnant le gameplay d'un jeu de référence avec une licence imposée. HellStorm mêlait *Motorstorm* à *Doom*, Wakfu Riders *Street Racer* à *Wakfu*. Au jury, **97 % et 98 % des tâches** étaient terminées.",
         contenu:[
           BANDE("I","Le cadre du projet",[
             LIGNE([
               T("La consigne demandait quelques minutes de jeu compréhensibles sans explication, et une vraie fusion qui garde l'essence du jeu d'origine.\n\nToute la difficulté était là : obtenir deux jeux à l'identité marquée, qui ne se perdent pas entre gameplay de référence et licence. J'ai mis en place des réunions pour choisir la direction artistique et fixer les éléments de gameplay iconiques, puis, si nécessaire, des réunions en petits comités.\n\nChez Wakfu Riders, le débat portait sur les classes et le nombre de compétences par personnage. J'ai poussé pour n'en garder que deux, simples, et une ultime : le jeu devait rester compréhensible en quelques minutes, sans explication."),
-              T("J'avais pour tâche de tenir le document de gestion de production : planning macro et micro, burndown chart hebdomadaire, tableau de bord général et par personne.")
+              T("J'avais pour tâche de tenir le document de gestion de production : planning macro et micro, burndown chart hebdomadaire, dashboard général et par personne.")
             ],[ FICHE("Les contraintes",["Deux jeux en même temps, pour un seul producer et 29 personnes","Quinze jours de travail, du 3 au 28 novembre 2025","Un jeu de type III visant le AAA, en modèle premium","Trois revues de l'équipe pédagogique avant le jury"]) ]),
             LIGNE([ KEYART([
                       ["images/fusion-hs-keyart.jpg","HellStorm","Le Groupe 3 a reçu le gameplay de Motorstorm et la licence Doom, et en a fait une course tout-terrain en enfer."],
@@ -494,7 +494,7 @@ const PROJECTS_FR = {
               T("Chaque équipe avait son backlog Excel, rangé par epic et par story (220 tâches pour HellStorm, 348 pour Wakfu Riders), avec un onglet par sprint et un par membre."),
               T("L'environnement était le poste le plus lourd : 72 tâches chez HellStorm, 131 chez Wakfu Riders.")
             ],[ CAROUSEL([["images/fusion-wk-carte.jpg","La carte de Wakfu Riders en construction dans Unreal Engine"],["images/fusion-wk-village.jpg","Wakfu Riders : le village et ses vignes dans l'éditeur"]]) ]),
-            LIGNE([ CAROUSEL([["images/fusion-hs-backlog-annote.png","Extrait du backlog de HellStorm : ① les tâches rangées par epic et par story, ② leur statut, ③ leur priorité"],["images/fusion-wk-backlog-annote.png","Extrait du backlog de Wakfu Riders : ① les tâches rangées par epic et par story, ② leur statut, ③ leur priorité"],["images/fusion-hs-dashboard.png","Le tableau de bord de HellStorm : avancement global et accès aux sprints"],["images/fusion-wk-dashboard.png","Le tableau de bord de Wakfu Riders : 341 tâches terminées sur 348"]],"pano") ])
+            LIGNE([ CAROUSEL([["images/fusion-hs-backlog-annote.png","Extrait du backlog de HellStorm : ① les tâches rangées par epic et par story, ② leur statut, ③ leur priorité"],["images/fusion-wk-backlog-annote.png","Extrait du backlog de Wakfu Riders : ① les tâches rangées par epic et par story, ② leur statut, ③ leur priorité"],["images/fusion-hs-dashboard.png","Le dashboard de HellStorm : avancement global et accès aux sprints"],["images/fusion-wk-dashboard.png","Le dashboard de Wakfu Riders : 341 tâches terminées sur 348"]],"pano") ])
           ]),
           BANDE("III","Suivre deux équipes",[
             LIGNE([
@@ -507,7 +507,7 @@ const PROJECTS_FR = {
             LIGNE([
               T("Les listes d'assets étaient **classées par priorité** dès le départ. Chez HellStorm, les 15 props prioritaires ont tous été réalisés ; les 13 laissés de côté étaient surtout des variantes de bâtiments et de rochers."),
               T("Chez Wakfu Riders, 40 assets de décor sur 47 ont été réalisés, les sept restants étant de priorité basse. Les sons, notés de 1 à 10 avec parfois un son de remplacement, ont été produits à 23 sur 33."),
-              T("En production, seules deux tâches ont été coupées chez HellStorm, et cinq chez Wakfu Riders. J'ai décidé avec le System Designer et le référent Game Design de couper le matchmaking de HellStorm : il n'était pas nécessaire au prototype, et les difficultés rencontrées rendaient sa réalisation trop risquée.")
+              T("En production, il n'y a eu que deux cuts chez HellStorm, et cinq chez Wakfu Riders. J'ai décidé avec le System Designer et le référent Game Design de cut le matchmaking de HellStorm : il n'était pas nécessaire au prototype, et les difficultés rencontrées rendaient sa réalisation trop risquée.")
             ],[ FICHE("Laissés de côté chez Wakfu Riders",["L'église et la mairie modulaires","Les bonus de poids, de puissance et de maniabilité","La zone de respawn","Les signes et feedbacks du drift"]) ]),
             LIGNE([ CAROUSEL([["images/fusion-wk-recherches.webp","Wakfu Riders : les recherches de véhicules, dont le tonneau"],["images/fusion-wk-dinde.webp","Wakfu Riders : la dinde, modélisée dans Maya d'après ses références"]]) ])
           ]),
@@ -519,7 +519,7 @@ const PROJECTS_FR = {
           ]),
           BANDE("VI","Ce que j'en retiens",[
             LIGNE([
-              T("Des listes classées par priorité dès le départ rendent les coupes faciles : ce qui manque à la fin est déjà ce qui compte le moins.\n\nC'est sur ce workshop que j'ai appris à déléguer les dailies : je l'ai reconduit sur tous les projets suivants."),
+              T("Des listes classées par priorité dès le départ rendent les cuts faciles : ce qui manque à la fin est déjà ce qui compte le moins.\n\nC'est sur ce workshop que j'ai appris à déléguer les dailies : je l'ai reconduit sur tous les projets suivants."),
               T("Avec le recul, j'aurais lancé les playtests de HellStorm plus tôt, comme Wakfu Riders l'a fait dès le premier sprint.")
             ])
           ]),
@@ -552,66 +552,66 @@ const PROJECTS_FR = {
   ],
   perso: [
     P({ date:"Novembre 2026", survol:{ items:["Producer","Extension RTS · 36 personnes","12 mois de production","Excel · Jira"] }, cat:"Gestion de production", title:"Wrath of the Highborns", large:true, nocover:true,
-        desc:"Le plan de production d'une extension fictive de Warcraft III: Reforged : périmètre, équipe, budget, backlog Jira, risques et seuil de rentabilité.",
+        desc:"Le plan de production d'une extension fictive de Warcraft III: Reforged : scope, équipe, budget, backlog Jira, risques et break-even.",
         carte:"Douze mois, 36 personnes et 3,92 M€ pour une extension fictive de Warcraft III, planifiée dans Excel et Jira.",
         img:"images/woth-vignette.jpg", etiq:"exo",
-        infos:{ "Rôle":"Producer", "Cadre":"Gestion de production · Game Sup, 3e année", "Date":"Novembre 2026", "Projet":"Extension fictive de Warcraft III: Reforged · 36 personnes", "Outils":"Excel · Jira", "Livrables":"Planning · Équipe · Budget · Backlog Jira · Registre des risques · Estimation des ventes" },
-        cle:["Planifier et chiffrer une extension de Warcraft III: Reforged, avec deux factions jouables et deux campagnes, sur douze mois","Producer d'un studio fictif de 36 personnes, seul auteur du planning, du budget et du backlog","Réutiliser le moteur, les mécaniques et une partie des assets de Reforged, pour mettre l'équipe et le budget sur le contenu inédit","Un budget de 3,92 M€ dont 10 % de réserve, 130 Stories dans Jira et un seuil de rentabilité à 269 000 ventes"],
-        apercu:"J'ai conçu seul le plan de production de Wrath of the Highborns, une extension fictive de Warcraft III: Reforged : deux factions, deux campagnes, douze mois et 36 personnes. Résultat : **un budget de 3,92 M€**, 130 Stories dans Jira, quinze risques suivis et un seuil de rentabilité à 269 000 ventes.",
+        infos:{ "Rôle":"Producer", "Cadre":"Gestion de production · Game Sup, 3e année", "Date":"Novembre 2026", "Projet":"Extension fictive de Warcraft III: Reforged · 36 personnes", "Outils":"Excel · Jira", "Deliverables":"Planning · Équipe · Budget · Backlog Jira · Risk Register · Estimation des ventes" },
+        cle:["Planifier et chiffrer une extension de Warcraft III: Reforged, avec deux factions jouables et deux campagnes, sur douze mois","Producer d'un studio fictif de 36 personnes, seul auteur du planning, du budget et du backlog","Réutiliser le moteur, les mécaniques et une partie des assets de Reforged, pour mettre l'équipe et le budget sur le contenu inédit","Un budget de 3,92 M€ dont 10 % de contingency, 130 Stories dans Jira et un break-even à 269 000 ventes"],
+        apercu:"J'ai conçu seul le plan de production de Wrath of the Highborns, une extension fictive de Warcraft III: Reforged : deux factions, deux campagnes, douze mois et 36 personnes. Résultat : **un budget de 3,92 M€**, 130 Stories dans Jira, quinze risques suivis et un break-even à 269 000 ventes.",
         contenu:[
-          BANDE("I","Le cadre et le périmètre",[
+          BANDE("I","Le cadre et le scope",[
             LIGNE([
               T("Wrath of the Highborns est une extension fictive de Warcraft III: Reforged. Pour cet exercice de troisième année à Game Sup, je devais en tirer un plan de production présentable à un éditeur."),
-              T("**Ma première décision a porté sur le périmètre** : garder le moteur, les mécaniques et une partie des assets de Reforged. L'équipe et le budget vont ainsi au contenu inédit et à son intégration."),
-              T("J'ai aussi limité les cinématiques CGI à deux séquences de 90 secondes, confiées à un prestataire, et l'enregistrement des voix à l'anglais. Les textes sont traduits en dix langues.")
+              T("**Ma première décision a porté sur le scope** : garder le moteur, les mécaniques et une partie des assets de Reforged. L'équipe et le budget vont ainsi au contenu inédit et à son intégration."),
+              T("J'ai aussi limité les cinématiques CGI à deux séquences de 90 secondes, confiées à un vendor, et l'enregistrement des voix à l'anglais. Les textes sont traduits en dix langues.")
             ],[ FICHE("Le cadre",["Un exercice de gestion de production, mené seul","Un plan prévisionnel : aucun sprint n'a été joué","Un projet étudiant, sans lien avec Blizzard Entertainment"]), CHIFFRES([["2","Factions jouables : Hauts-Elfes et Nagas"],["12","Missions de campagne, six par faction"],["2","Cinématiques CGI de 90 secondes"],["2 250","Répliques enregistrées en anglais"]]) ]),
             LIGNE([
-              CAROUSEL([["images/woth-accueil.jpg","La page d'accueil du classeur : navigation par catégorie et accès à Jira"],["images/woth-perimetre.jpg","Le périmètre présenté à l'éditeur : contenu inédit d'un côté, réutilisation de l'autre"],["images/woth-prototype.jpg","Le prototype Unity de la première mission des Hauts-Elfes"]])
+              CAROUSEL([["images/woth-accueil.jpg","La page d'accueil du classeur : navigation par catégorie et accès à Jira"],["images/woth-perimetre.jpg","Le scope présenté à l'éditeur : contenu inédit d'un côté, réutilisation de l'autre"],["images/woth-prototype.jpg","Le prototype Unity de la première mission des Hauts-Elfes"]])
             ])
           ]),
           BANDE("II","Planifier douze mois et dimensionner l'équipe",[
             LIGNE([
-              T("Le planning va du 4 janvier au 14 décembre 2027, en quatre phases : préproduction, production, finalisation et lancement. Cinq jalons de livraison rythment l'année : Vertical Slice, Alpha, Content Complete, Beta et Gold Master."),
+              T("Le planning va du 4 janvier au 14 décembre 2027, en quatre phases : préproduction, production, finalisation et lancement. Cinq milestones de livraison rythment l'année : Vertical Slice, Alpha, Content Complete, Beta et Gold Master."),
               T("Dans Excel, le Gantt relie chaque ligne à son coût mensuel, ce qui montre les mois où les dépenses se cumulent. Il porte aussi les dépendances : **les textes sont verrouillés le 2 juillet, avant la traduction et l'enregistrement des voix**, qui courent de juillet à novembre.")
-            ],[ IMG("images/woth-planning.jpg","Le Gantt du classeur et, dessous, les coûts mensuels, l'effectif et les deux contrôles d'écart") ]),
+            ],[ IMG("images/woth-planning.jpg","Le Gantt du classeur et, dessous, les coûts mensuels, le headcount et les deux contrôles d'écart") ]),
             LIGNE([
-              T("L'équipe compte 36 profils dans neuf spécialités. Chacun a un niveau de séniorité, un mois d'arrivée et une durée d'affectation, si bien que l'effectif suit les phases : 19 personnes en janvier, 32 à 33 de mars à septembre, 20 en décembre."),
+              T("L'équipe compte 36 profils dans neuf spécialités. Chacun a un niveau de séniorité, un mois d'arrivée et une durée d'affectation, si bien que le headcount suit les phases : 19 personnes en janvier, 32 à 33 de mars à septembre, 20 en décembre."),
               T("Pour chiffrer une unité jouable, je l'ai suivie d'un métier à l'autre : design, modèle, animation, effets visuels, programmation, son, puis QA. Ce calcul a montré que **l'animation limitait la cadence plus que la modélisation**. J'ai donc prévu deux Gameplay Animators, un par faction.")
             ],[ CHIFFRES([["36","Profils dans l'équipe"],["9","Spécialités"],["33","Personnes au plus fort de la production"],["2","Gameplay Animators, un par faction"]]) ])
           ]),
           BANDE("III","Le budget et son pilotage dans Excel",[
             LIGNE([
-              T("Le classeur réunit une trentaine d'onglets : salaires, logiciels, équipements, localisation, sous-traitance et marketing. Chaque paramètre est saisi une seule fois. **Changer la séniorité d'un poste dans la liste des employés, puis actualiser les données, recalcule le budget salarial**, le Gantt et le dashboard."),
+              T("Le classeur réunit une trentaine d'onglets : salaires, logiciels, équipements, localisation, outsourcing et marketing. Chaque paramètre est saisi une seule fois. **Changer la séniorité d'un poste dans la liste des employés, puis actualiser les données, recalcule le budget salarial**, le Gantt et le dashboard."),
               T("Un Hub de navigation et des fenêtres d'explication permettent de lire la synthèse ou de remonter à l'hypothèse d'un calcul.")
             ],[ IMG("images/woth-budget-demo.gif","Démonstration : un Chara Artist passe de Mid à Senior, et le budget salarial augmente de 18 933 €") ]),
             LIGNE([
-              T("Le budget atteint 3,92 M€. Le développement en représente 2,74 M€, dont 1,83 M€ de salaires comptés en coût employeur, soit le brut plus 42 % de charges. J'ai fixé le marketing à 30 % du développement, et la réserve à 10 % de l'ensemble."),
-              T("La sous-traitance couvre les cinématiques, la musique, dix props 3D et un renfort de six testeurs d'août à novembre, en appui des deux personnes de la QA interne."),
+              T("Le budget atteint 3,92 M€. Le développement en représente 2,74 M€, dont 1,83 M€ de salaires comptés en coût employeur, soit le brut plus 42 % de charges. J'ai fixé le marketing à 30 % du développement, et la contingency à 10 % de l'ensemble."),
+              T("L'outsourcing couvre les cinématiques, la musique, dix props 3D et un renfort de six testeurs d'août à novembre, en appui des deux personnes de la QA interne."),
               T("Deux contrôles comparent les coûts du Gantt aux budgets détaillés. Dans la dernière version, l'écart est nul sur le total comme sur la masse salariale.")
-            ],[ IMG("images/woth-dashboard.jpg","Le Financial Dashboard : développement, marketing et réserve"), CHIFFRES([["3,92 M€","Budget total"],["2,74 M€","Développement"],["30 %","Marketing, en part du développement"],["10 %","Réserve"]]) ])
+            ],[ IMG("images/woth-dashboard.jpg","Le Financial Dashboard : développement, marketing et contingency"), CHIFFRES([["3,92 M€","Budget total"],["2,74 M€","Développement"],["30 %","Marketing, en part du développement"],["10 %","Contingency"]]) ])
           ]),
           BANDE("IV","Du planning aux sprints dans Jira",[
             LIGNE([
-              T("Dans Jira, j'ai traduit le Gantt en travail assignable. Les jalons deviennent des versions, chacune avec ses critères de sortie. Treize Epics portent les grands livrables et 130 Stories décrivent les fonctionnalités."),
+              T("Dans Jira, j'ai traduit le Gantt en travail assignable. Les milestones deviennent des versions, chacune avec ses critères de sortie. Treize Epics portent les grands deliverables et 130 Stories décrivent les features."),
               T("Quatre squads se partagent le backlog : High Elves, Naga, Campaign et Transverse. Elles suivent la même cadence de sprints de deux semaines.")
             ],[ CAROUSEL([["images/woth-jira-epics.png","Les treize Epics placées sur l'année, sous la ligne des versions"],["images/woth-jira-versions.png","Les versions et leurs critères de sortie (image d'une version antérieure)"]]) ]),
             LIGNE([
               T("Pour montrer le détail, j'ai préparé le sprint S08, du 12 au 23 avril 2027. Celui de la squad Naga a un objectif vérifiable en démo : la faction est jouable en escarmouche jusqu'au tier 2, avec sa première unité inédite."),
               T("**Les estimations suivent le choix de réutilisation** : importer une unité ou un bâtiment de la campagne vaut 1 ou 2 points, un héros inédit et ses quatre sorts en valent 8. Ces points mesurent la charge d'une Story par rapport aux autres."),
-              T("Chaque Story précise son contexte, ses critères d'acceptation et ce qui reste hors périmètre. Ses sous-tâches suivent l'ordre des métiers, ce qui rend les dépendances visibles avant le début du sprint.")
+              T("Chaque Story précise son contexte, ses critères d'acceptation et ce qui reste hors scope. Ses sous-tâches suivent l'ordre des métiers, ce qui rend les dépendances visibles avant le début du sprint.")
             ],[ CAROUSEL([["images/woth-jira-sprint.png","Le sprint S08 des squads Naga et High Elves : 21 et 23 points"],["images/woth-jira-story.png","Une Story de la squad Naga et ses sept sous-tâches, du design à la QA"]]) ])
           ]),
-          BANDE("V","Les risques et la réserve",[
+          BANDE("V","Les risques et la contingency",[
             LIGNE([
-              T("Le registre compte quinze risques, notés en probabilité et en impact. Chacun a un responsable, une action d'atténuation, un plan de repli, un jalon cible et son ticket Jira."),
-              T("Trois sont critiques : l'équilibrage des factions, la dérive du périmètre et des ventes inférieures aux prévisions. Sept autres sont élevés, comme le retard des cinématiques : le storyboard et l'animatique sont validés en amont, et le repli consiste à simplifier la CGI ou à passer par des scènes dans le moteur.")
-            ],[ CAROUSEL([["images/woth-risques.jpg","Le Risk Register : score, plans, responsable, jalon et référence Jira"],["images/woth-jira-risque.png","Le même risque dans Jira, avec son propre type de ticket"],["images/woth-jira-auto.png","La règle Jira qui calcule le score à partir de la probabilité et de l'impact"]]) ]),
+              T("Le registre compte quinze risques, notés en probabilité et en impact. Chacun a un responsable, une action de mitigation, un plan de repli, un milestone cible et son ticket Jira."),
+              T("Trois sont critiques : l'équilibrage des factions, le scope creep et des ventes inférieures aux prévisions. Sept autres sont élevés, comme le retard des cinématiques : le storyboard et l'animatique sont validés en amont, et le repli consiste à simplifier la CGI ou à passer par des scènes dans le moteur.")
+            ],[ CAROUSEL([["images/woth-risques.jpg","Le Risk Register : score, plans, responsable, milestone et référence Jira"],["images/woth-jira-risque.png","Le même risque dans Jira, avec son propre type de ticket"],["images/woth-jira-auto.png","La règle Jira qui calcule le score à partir de la probabilité et de l'impact"]]) ]),
             LIGNE([
-              T("Pour les douze risques que j'ai pu chiffrer, j'ai calculé l'Expected Monetary Value (EMV), le coût possible multiplié par la probabilité. Le total atteint 200 000 €, soit 56 % de la réserve de 356 000 €."),
-              T("Le risque le mieux noté, des ventes trop faibles, n'a pas de coût chiffré : il reste hors de ce calcul, donc hors de la réserve.")
+              T("Pour les douze risques que j'ai pu chiffrer, j'ai calculé l'Expected Monetary Value (EMV), le coût possible multiplié par la probabilité. Le total atteint 200 000 €, soit 56 % de la contingency de 356 000 €."),
+              T("Le risque le mieux noté, des ventes trop faibles, n'a pas de coût chiffré : il reste hors de ce calcul, donc hors de la contingency.")
             ],[ CHIFFRES([["15","Risques suivis"],["3 et 7","Risques critiques et élevés"],["415 000 €","Coût possible des risques chiffrés"],["200 000 €","Exposition estimée (EMV)"]]) ])
           ]),
-          BANDE("VI","Les ventes et le seuil de rentabilité",[
+          BANDE("VI","Les ventes et le break-even",[
             LIGNE([
               T("À 29,99 €, une vente rapporte environ 14,50 € après les remboursements, la part de Steam et les taxes. Le budget est couvert à **269 302 ventes**."),
               T("J'ai estimé les ventes de deux façons. La première part des avis Steam de dix DLC de RTS concurrents. La seconde applique un taux d'attache à une base supposée de quatre millions de propriétaires du jeu."),
@@ -625,37 +625,37 @@ const PROJECTS_FR = {
           ])
         ] }),
     P({ date:"Octobre 2026", survol:{ items:["Producer","Action-RPG AA · 15 personnes","Mise en situation","Jira · JQL"] }, cat:"Gestion de production", id:"projet-jira-et-agile-un-studio-en-mise-en-situation-octobre-2026", title:"Projet Jira et Agile : un studio en mise en situation", large:true, nocover:true,
-        desc:"La production d'un action-RPG AA fictif, structurée seul dans Jira, des boards au registre des risques.",
+        desc:"La production d'un action-RPG AA fictif, structurée seul dans Jira, des boards au Risk Register.",
         carte:"Un studio fictif organisé dans Jira en Scrum : sprints, bugs, risques et automatisations.",
         img:"images/jira-vignette.jpg", etiq:"auto",
-        infos:{ "Rôle":"Producer (mise en situation, mené seul)", "Projet":"Action-RPG AA fictif · 15 personnes + 4 prestataires", "Outils":"Jira · JQL", "Période":"Octobre 2026", "Temps de travail":"20 h environ", "Formation":"Agile with Atlassian Jira · Atlassian, via Coursera" },
-        cle:["Organiser dans Jira la production d'un action-RPG AA de 15 personnes et quatre prestataires, avec une offre gratuite limitée à 10 utilisateurs","Producer d'un studio fictif, seul à jouer tous les rôles, en parallèle de la certification Agile with Atlassian Jira","Engager les squads prudemment (21 et 13 points) après avoir repéré deux goulots, et ouvrir sur ces constats un registre des risques","Un sprint simulé par squad : onze bugs résolus, sept risques suivis et un contrôle des données à zéro"],
-        apercu:"Pour apprendre Jira sur un cas réaliste, j'ai organisé seul la production fictive d'un **action-RPG AA** de 15 personnes et quatre prestataires, sur le modèle de Kena: Bridge of Spirits, puis je l'ai éprouvée par un sprint simulé.",
+        infos:{ "Rôle":"Producer (mise en situation, mené seul)", "Projet":"Action-RPG AA fictif · 15 personnes + 4 vendors", "Outils":"Jira · JQL", "Période":"Octobre 2026", "Temps de travail":"20 h environ", "Formation":"Agile with Atlassian Jira · Atlassian, via Coursera" },
+        cle:["Organiser dans Jira la production d'un action-RPG AA de 15 personnes et quatre vendors, avec une offre gratuite limitée à 10 utilisateurs","Producer d'un studio fictif, seul à jouer tous les rôles, en parallèle de la certification Agile with Atlassian Jira","Engager les squads prudemment (21 et 13 points) après avoir repéré deux bottlenecks, et ouvrir sur ces constats un Risk Register","Un sprint simulé par squad : onze bugs résolus, sept risques suivis et un contrôle des données à zéro"],
+        apercu:"Pour apprendre Jira sur un cas réaliste, j'ai organisé seul la production fictive d'un **action-RPG AA** de 15 personnes et quatre vendors, sur le modèle de Kena: Bridge of Spirits, puis je l'ai éprouvée par un sprint simulé.",
         contenu:[
           BANDE("I","Le cadre du projet",[
             LIGNE([
-              T("Mon jeu fictif reprend ce qu'Ember Lab a rendu public sur Kena : trois ans de production, 15 personnes, et des prestataires pour la QA, une partie de l'art et la musique."),
+              T("Mon jeu fictif reprend ce qu'Ember Lab a rendu public sur Kena : trois ans de production, 15 personnes, et des vendors pour la QA, une partie de l'art et la musique."),
               T("J'ai mené ce projet en parallèle de la formation Agile with Atlassian Jira (Coursera), dont j'ai obtenu le certificat le 14 octobre 2026."),
               LIEN("Vérifier le certificat","https://coursera.org/verify/EQE4DN5JX2XG")
             ],[ FICHE("Les contraintes",["Une équipe de 15 personnes, pour une offre gratuite limitée à 10 utilisateurs","Jira ne permet pas d'antidater un ticket : la simulation se fait en temps réel","Un travail mené seul, en jouant tous les rôles"]) ])
           ]),
-          BANDE("II","Organiser le studio et ses prestataires",[
+          BANDE("II","Organiser le studio et ses vendors",[
             LIGNE([
-              T("J'ai réparti l'équipe en deux squads de six personnes, Gameplay et World, plus un groupe Transverse. Les prestataires ont leur squad, External, et un référent interne qui valide leurs livraisons.")
-            ],[ SCHEMA("squads","L'équipe : deux squads de six personnes, un groupe transverse et quatre prestataires") ]),
+              T("J'ai réparti l'équipe en deux squads de six personnes, Gameplay et World, plus un groupe Transverse. Les vendors ont leur squad, External, et un référent interne qui valide leurs livraisons.")
+            ],[ SCHEMA("squads","L'équipe : deux squads de six personnes, un groupe transverse et quatre vendors") ]),
             LIGNE([
               T("J'ai **rangé chaque ticket selon quatre axes** : le composant, la squad, la version et le label. Chaque vue du projet devient ainsi une simple requête.")
             ],[ IMG("images/jira-ticket.png","Une Story de la Vertical Slice, rangée selon les quatre axes") ]),
             LIGNE([
-              T("Dans Jira, un board n'est qu'une vue sur un filtre. J'en ai fait **un par public** : un Scrum par squad, un Kanban pour la QA, un pour les prestataires et un board Production pour tout le projet. Une bibliothèque de filtres répond aux questions du lundi matin : où en est le sprint, qu'est-ce qui bloque, le périmètre a-t-il bougé.")
-            ],[ CAROUSEL([["images/jira-board-production.png","Production : la vue d'ensemble, sans sprint"],["images/jira-board-gameplay.png","Gameplay : le sprint de la squad, groupé par Epic"],["images/jira-board-world.png","World : le sprint de la squad, groupé par Epic"],["images/jira-board-vendors.png","Vendors : les livraisons attendues de chaque prestataire"],["images/jira-filtres.png","Le filtre du périmètre de la Vertical Slice et les filtres enregistrés"]]) ]),
+              T("Dans Jira, un board n'est qu'une vue sur un filtre. J'en ai fait **un par public** : un Scrum par squad, un Kanban pour la QA, un pour les vendors et un board Production pour tout le projet. Une bibliothèque de filtres répond aux questions du lundi matin : où en est le sprint, qu'est-ce qui bloque, le scope a-t-il bougé.")
+            ],[ CAROUSEL([["images/jira-board-production.png","Production : la vue d'ensemble, sans sprint"],["images/jira-board-gameplay.png","Gameplay : le sprint de la squad, groupé par Epic"],["images/jira-board-world.png","World : le sprint de la squad, groupé par Epic"],["images/jira-board-vendors.png","Vendors : les livraisons attendues de chaque vendor"],["images/jira-filtres.png","Le filtre du scope de la Vertical Slice et les filtres enregistrés"]]) ]),
             LIGNE([
               T("Chaque retour en arrière d'une Story est une transition nommée, que je peux compter.")
             ],[ IMG("images/jira-workflow-dev.png","Le workflow des Stories et des Tasks") ])
           ]),
           BANDE("III","Préparer la Vertical Slice",[
             LIGNE([
-              T("Le découpage de la Vertical Slice a révélé deux goulots, l'animateur gameplay et le sound designer, et un chemin critique passant par les prestataires. J'ai donc engagé les squads prudemment (21 points pour Gameplay, 13 pour World), et ces constats ont ouvert le registre des risques."),
+              T("Le découpage de la Vertical Slice a révélé deux bottlenecks, l'animateur gameplay et le sound designer, et un critical path passant par les vendors. J'ai donc engagé les squads prudemment (21 points pour Gameplay, 13 pour World), et ces constats ont ouvert le Risk Register."),
               T("Chaque sprint part d'un objectif vérifiable en démo. J'ai écrit une Definition of Ready pour y entrer et une Definition of Done pour en sortir.")
             ],[ CHIFFRES([["23","Stories dans la Vertical Slice"],["126","Points estimés"],["13 et 15","Stories pour l'animateur et le sound designer"],["3","Livraisons externes qui bloquent des Stories"]]) ])
           ]),
@@ -679,11 +679,11 @@ const PROJECTS_FR = {
               T("Chaque automatisation suit la même logique : un événement, une condition, une action. Sans condition, la règle qui démarre une Story la relancerait à chaque sous-tâche.")
             ],[ SCHEMA("autoflow","Cinq règles du space, lues selon la même logique") ])
           ]),
-          BANDE("VI","Anticiper avec un registre des risques",[
+          BANDE("VI","Anticiper avec un Risk Register",[
             LIGNE([
-              T("J'ai ajouté un **type de ticket Risk**, avec une probabilité, un impact, un signal d'alerte, une atténuation et un plan de repli."),
-              T("Le risque R4, la dérive du périmètre, obtient un score de 12. Tout ajout doit être compensé par un retrait, et le périmètre gèle deux sprints avant le jalon."),
-            ],[ CAROUSEL([["images/jira-risque-r4.png","Le risque R4, dérive du périmètre"],["images/jira-risques-liste.png","Les sept risques et leur statut : cinq en atténuation, deux en suivi"],["images/jira-risques-matrice.png","La matrice probabilité × impact"]]) ]),
+              T("J'ai ajouté un **type de ticket Risk**, avec une probabilité, un impact, un signal d'alerte, une mitigation et un plan de repli."),
+              T("Le risque R4, le scope creep, obtient un score de 12. Tout ajout doit être compensé par un retrait, et le scope gèle deux sprints avant le milestone."),
+            ],[ CAROUSEL([["images/jira-risque-r4.png","Le risque R4, scope creep"],["images/jira-risques-liste.png","Les sept risques et leur statut : cinq en mitigation, deux en suivi"],["images/jira-risques-matrice.png","La matrice probabilité × impact"]]) ]),
             LIGNE([
               T("Une automatisation calcule le score, et la résolution dit ce qui s'est passé : atténué, survenu ou obsolète.")
             ],[ SCHEMA("riskflow","Le parcours d'un risque, ses résolutions et le calcul de son score") ])
@@ -695,21 +695,21 @@ const PROJECTS_FR = {
           ]),
           BANDE("VIII","Ce que j'en retiens",[
             LIGNE([
-              T("J'ai appris à **penser Jira comme une base de données** : une fois les tickets bien rangés, une équipe ou un jalon n'est plus qu'une requête."),
-              T("Sur un vrai projet, j'ouvrirais le registre des risques dès le lancement, et je simulerais deux semaines complètes en temps réel.")
+              T("J'ai appris à **penser Jira comme une base de données** : une fois les tickets bien rangés, une équipe ou un milestone n'est plus qu'une requête."),
+              T("Sur un vrai projet, j'ouvrirais le Risk Register dès le lancement, et je simulerais deux semaines complètes en temps réel.")
             ])
           ])
         ] }),
-        P({ date:"Mars 2026", survol:{ items:["Producer","Jeu AA · 42 personnes","48 mois de production","Excel · Coda · ClickUp"] }, cat:"Gestion de production", title:"Wyrdfall", nocover:true, desc:"Dossier de production d'un jeu AA de 48 mois : équipe, budget, planning, estimation des ventes et seuil de rentabilité.", carte:"L'équipe, le budget et le seuil de rentabilité d'un jeu AA fictif sur 48 mois.", large:true,   // large:true = page en bandes
+        P({ date:"Mars 2026", survol:{ items:["Producer","Jeu AA · 42 personnes","48 mois de production","Excel · Coda · ClickUp"] }, cat:"Gestion de production", title:"Wyrdfall", nocover:true, desc:"Dossier de production d'un jeu AA de 48 mois : équipe, budget, planning, estimation des ventes et break-even.", carte:"L'équipe, le budget et le break-even d'un jeu AA fictif sur 48 mois.", large:true,   // large:true = page en bandes
         img:"images/wyrdfall-vignette.jpg", etiq:"exo",
-        infos:{ "Rôle":"Producer", "Cadre":"Gestion de production · Game Sup", "Date":"Mars 2026", "Projet":"AA · 42 personnes au pic", "Outils":"Excel · Coda · ClickUp", "Temps de travail":"20 h sur 90 h (épreuve entière)", "Livrables":"Équipe · Planning · Budget · Market Analysis" },
-        apercu:"Pour cet exercice, j'étais le producer de Wyrdfall, un jeu AA fictif, de la composition de l'équipe jusqu'au seuil de rentabilité. Résultat : **un budget de 9 M€ sur 48 mois**, un seuil vers 451 000 ventes et deux scénarios de ROI, dans un fichier Excel qui se met à jour en un clic.",
+        infos:{ "Rôle":"Producer", "Cadre":"Gestion de production · Game Sup", "Date":"Mars 2026", "Projet":"AA · 42 personnes au pic", "Outils":"Excel · Coda · ClickUp", "Temps de travail":"20 h sur 90 h (épreuve entière)", "Deliverables":"Équipe · Planning · Budget · Market Analysis" },
+        apercu:"Pour cet exercice, j'étais le producer de Wyrdfall, un jeu AA fictif, de la composition de l'équipe jusqu'au break-even. Résultat : **un budget de 9 M€ sur 48 mois**, un break-even vers 451 000 ventes et deux scénarios de ROI, dans un fichier Excel qui se met à jour en un clic.",
         contenu:[
           BANDE("I","Le sujet et mon rôle",[
             LIGNE([
               T("Je devais rendre un document de gestion de production en quatre volets : l'équipe à constituer, le planning macro et micro sur Coda et ClickUp, le budget sur Excel et une estimation des ventes."),
               T("J'ai choisi un projet AA comparable à GreedFall, porté par 42 personnes au pic de la production.")
-            ],[ FICHE("Gestion de production · présentée ici · 20 h",["Équipe à constituer","Macro-planning et micro-planning (Coda, ClickUp)","Budget de développement (Excel)","Estimation des ventes (Market Analysis)"]), FICHE("Autres livrables · 70 h",["High Concept document","Prototype"]) ])
+            ],[ FICHE("Gestion de production · présentée ici · 20 h",["Équipe à constituer","Macro-planning et micro-planning (Coda, ClickUp)","Budget de développement (Excel)","Estimation des ventes (Market Analysis)"]), FICHE("Autres deliverables · 70 h",["High Concept document","Prototype"]) ])
           ]),
           BANDE("II","Un fichier de production clair et modulable",[
             LIGNE([
@@ -717,10 +717,10 @@ const PROJECTS_FR = {
             ],[ CAROUSEL([[EX1.nav,"Page d'accueil du fichier de production : boutons et navigation par onglets colorés"],[EX1.budget,"Vue d'ensemble du budget : équipe, durée et budget par département"]]) ]),
             LIGNE([
               T("Wyrdfall compte 36 mois de production et 12 de live service, avec 42 personnes, dont 25 sur le live. Le budget atteint 9 033 682 €, dont 78 % de salaires."),
-              T("J'ai composé l'équipe par pôle de production, en m'inspirant de Sandfall Interactive sur Clair Obscur: Expedition 33. Après la sortie, l'effectif passe à 25 pour simuler d'autres projets au studio et une petite équipe dédiée à l'extension.")
+              T("J'ai composé l'équipe par pôle de production, en m'inspirant de Sandfall Interactive sur Clair Obscur: Expedition 33. Après la sortie, le headcount passe à 25 pour simuler d'autres projets au studio et une petite équipe dédiée à l'extension.")
             ],[ CHIFFRES([["9 033 682 €","Budget total"],["42","Personnes dans l'équipe"],["48 mois","36 production · 12 live"],["78 %","Part des salaires"]]) ])
           ]),
-          BANDE("III","Le Market Analysis et le seuil de rentabilité",[
+          BANDE("III","Le Market Analysis et le break-even",[
             LIGNE([
               T("Pour estimer les ventes sur Steam, j'ai d'abord **analysé les jeux concurrents** sortis entre 2014 et 2025, pour en tirer des moyennes exploitables. Je ramènerais aujourd'hui cette période à cinq ans.")
             ],[ IMG(EX1.market,"Analyse des concurrents : ventes, revenus estimés et moyennes") ]),
@@ -729,13 +729,13 @@ const PROJECTS_FR = {
             ],[ CAROUSEL([[EX1.roiCons,"Estimation du ROI, scénario conservateur : 250 000 followers, selon les cas haut, moyen et bas"],[EX1.roiOpti,"Estimation du ROI, scénario optimiste : moyenne des ventes du Market Analysis, selon les cas haut, moyen et bas"]]) ]),
             LIGNE([
               T("Sur un prix de 49,99 €, j'ai d'abord retiré les remboursements (11 % dans le cas moyen). J'ai ensuite retiré d'un bloc 55 % pour la part de Steam, les taxes et la redevance d'Unreal Engine, un taux volontairement prudent. Une vente rapporte donc environ 20 € : le budget est couvert vers **451 000 ventes**."),
-              T("Dans le scénario conservateur moyen, j'estime 482 000 ventes, juste au-dessus du seuil, soit un ROI d'environ + 6,8 %. Tout dépend du taux de conversion des wishlists en ventes. Pour 250 000 followers, j'ai estimé 2,41 millions de wishlists, puis appliqué des taux moyens : 20 % dans le cas moyen, 26 % au mieux, 4,8 % au pire. L'estimation exclut les autres plateformes et le DLC."),
+              T("Dans le scénario conservateur moyen, j'estime 482 000 ventes, juste au-dessus du break-even, soit un ROI d'environ + 6,8 %. Tout dépend du taux de conversion des wishlists en ventes. Pour 250 000 followers, j'ai estimé 2,41 millions de wishlists, puis appliqué des taux moyens : 20 % dans le cas moyen, 26 % au mieux, 4,8 % au pire. L'estimation exclut les autres plateformes et le DLC."),
             ],[ TABLEAU("Bénéfice net et ROI selon les scénarios · Budget total : 9 033 682 €",["Scénario","Ventes estimées","Bénéfice net (ROI)"],["Conservateur : 250 000 followers", ["Haut", "626 600", "+ 4 639 128 € (+ 51,4 %)"], ["Moyen", "482 000", "+ 616 438 € (+ 6,8 %)"], ["Bas", "115 680", "− 6 873 790 € (− 76,1 %)"], "Optimiste : moyenne des ventes du Market Analysis", ["Haut", "959 400", "+ 11 901 031 € (+ 131,7 %)"], ["Moyen", "738 000", "+ 5 741 809 € (+ 63,6 %)"], ["Bas", "177 120", "− 5 726 628 € (− 63,4 %)"]]) ])
           ]),
           BANDE("IV","Planifier quatre ans de projet",[
             LIGNE([
               T("Je devais enfin planifier **quatre ans de projet**, jusqu'à la sortie du DLC, alors que nos workshops durent trois semaines."),
-              T("J'ai placé les Epics et les Stories sur toute la production, en tenant compte des fonctionnalités, des niveaux et de la QA.")
+              T("J'ai placé les Epics et les Stories sur toute la production, en tenant compte des features, des niveaux et de la QA.")
             ],[ IMG(EX1.epic,"Macro-planning : les Epics de la production") ]),
             LIGNE([
               T("J'ai complété ce travail par un sprint de préproduction détaillé, destiné à préparer la Vertical Slice."),
@@ -753,7 +753,7 @@ const PROJECTS_FR = {
     P({ date:"Avril 2025", survol:{ items:["Auteur du GDD","RPG au tour par tour","90 heures","67 pages"] }, cat:"Game Design et Narrative Design", title:"Castalie's Tears", large:true, nocover:true,
         desc:"Le Game Design Document d'un RPG au tour par tour d'inspiration mythologique, de la boucle de jeu jusqu'à un niveau de Narrative Design.", carte:"Le Game Design Document d'un RPG mythologique au tour par tour : boucle de jeu, systèmes et leur incarnation dans le récit.",
         img:CT.thumb, etiq:"exo",
-        infos:{ "Rôle":"Auteur du GDD", "Cadre":"Game Design · Game Sup", "Date":"Avril 2025", "Temps de travail":"90 h", "Livrable":"Game Design Document · 67 pages" },
+        infos:{ "Rôle":"Auteur du GDD", "Cadre":"Game Design · Game Sup", "Date":"Avril 2025", "Temps de travail":"90 h", "Deliverable":"Game Design Document · 67 pages" },
         apercu:"Pour cet exercice de Game Design, je devais concevoir un jeu autour d'une créature mythique d'un pays imposé, la Grèce. J'ai écrit le GDD de Castalie's Tears, un RPG au tour par tour, du concept à un niveau complet, avec une exigence : que **chaque mécanique ait un sens dans le récit**.",
         contenu:[
           BANDE("I","L'idée et le concept",[
@@ -765,7 +765,7 @@ const PROJECTS_FR = {
           BANDE("II","Intentions, piliers et boucle de gameplay",[
             LIGNE([
               T("Je suis parti de valeurs comme le courage et la coopération, et de thèmes comme la culpabilité du survivant. Ces intentions se traduisent en trois piliers de gameplay : combattre les marées de Typhon, explorer un monde désolé et faire grandir sa Source."),
-              T("J'ai aussi listé ce que le jeu ne contiendra pas, pour garder le périmètre sous contrôle : multijoueur, combat sur grille, arbre de compétences, mini-jeux.")
+              T("J'ai aussi listé ce que le jeu ne contiendra pas, pour garder le scope sous contrôle : multijoueur, combat sur grille, arbre de compétences, mini-jeux.")
             ],[ CAROUSEL([[CT.pillars,"Les trois piliers de gameplay"],[CT.notdo,"Ce que le jeu n'est pas"]]) ]),
             LIGNE([
               T("Le joueur gère sa base, explore, combat, récolte, puis fabrique ou échange. J'ai qualifié chaque étape selon son rôle dans l'économie du jeu, pour vérifier que la boucle se nourrit autant qu'elle consomme."),
@@ -800,7 +800,7 @@ const PROJECTS_FR = {
     P({ date:"Janvier 2025", survol:{ items:["Auteur de l'étude","Analyse de marché","Recoupement des sources","30 diapositives"] }, cat:"Analyse de marché", title:"Le marché africain du jeu vidéo : le cas du Nigéria", large:true, nocover:true,
         desc:"Une étude du marché africain du jeu vidéo à travers le Nigéria, où le mobile et le public local dessinent un modèle à part, encore freiné par les infrastructures.", carte:"Un marché porté par le mobile et le public local, encore freiné par les infrastructures.",
         img:NG.thumb, etiq:"exo",
-        infos:{ "Rôle":"Auteur de l'étude", "Cadre":"Culture vidéoludique · Game Sup", "Date":"Janvier 2025 · sources vérifiées en octobre 2026", "Livrable":"Présentation PowerPoint · 30 diapositives" },
+        infos:{ "Rôle":"Auteur de l'étude", "Cadre":"Culture vidéoludique · Game Sup", "Date":"Janvier 2025 · sources vérifiées en octobre 2026", "Deliverable":"Présentation PowerPoint · 30 diapositives" },
         apercu:"Pour cet exercice de culture vidéoludique, j'ai étudié un marché que je ne connaissais pas, le jeu vidéo africain, à travers le Nigéria et en recoupant mes sources. J'y ai trouvé un modèle mobile et local, freiné par les infrastructures. Ma conclusion : budget, calendrier, plateforme et mode de paiement **se décident ensemble**.",
         contenu:[
           BANDE("I","Problématique et angle d'étude",[
@@ -1105,7 +1105,7 @@ const PROJECTS_EN = {
         desc:"The production plan for a fictional Warcraft III: Reforged expansion: scope, team, budget, Jira backlog, risks and break-even point.",
         carte:"Twelve months, 36 people and €3.92M for a fictional Warcraft III expansion, planned in Excel and Jira.",
         infos:{ "Role":"Producer", "Context":"Production management · Game Sup, 3rd year", "Date":"November 2026", "Project":"Fictional Warcraft III: Reforged expansion · 36 people", "Tools":"Excel · Jira", "Deliverables":"Schedule · Team · Budget · Jira backlog · Risk register · Sales estimate" },
-        cle:["Planning and costing a Warcraft III: Reforged expansion, with two playable factions and two campaigns, over twelve months","Producer of a fictional 36-person studio, sole author of the schedule, the budget and the backlog","Reusing the engine, the mechanics and part of the Reforged assets, to put the team and the budget on new content","A €3.92M budget including a 10% reserve, 130 Stories in Jira and break-even at 269,000 sales"],
+        cle:["Planning and costing a Warcraft III: Reforged expansion, with two playable factions and two campaigns, over twelve months","Producer of a fictional 36-person studio, sole author of the schedule, the budget and the backlog","Reusing the engine, the mechanics and part of the Reforged assets, to put the team and the budget on new content","A €3.92M budget including a 10% contingency, 130 Stories in Jira and break-even at 269,000 sales"],
         apercu:"I built the production plan for Wrath of the Highborns on my own. It is a fictional Warcraft III: Reforged expansion: two factions, two campaigns, twelve months and 36 people. The result: **a €3.92M budget**, 130 Stories in Jira, fifteen tracked risks and break-even at 269,000 sales.",
         contenu:[
           BANDE("I","The brief and the scope",[
@@ -1134,10 +1134,10 @@ const PROJECTS_EN = {
               T("A navigation Hub and explanation panels let a reader stay on the summary or trace a calculation back to its assumption.")
             ],[ IMG("images/woth-budget-demo.gif","Demonstration: a Chara Artist moves from Mid to Senior, and the salary budget rises by €18,933") ]),
             LIGNE([
-              T("The budget comes to €3.92M. Development accounts for €2.74M, including €1.83M of salaries counted at employer cost, meaning gross pay plus 42% in charges. I set marketing at 30% of development, and the reserve at 10% of the whole."),
+              T("The budget comes to €3.92M. Development accounts for €2.74M, including €1.83M of salaries counted at employer cost, meaning gross pay plus 42% in charges. I set marketing at 30% of development, and the contingency at 10% of the whole."),
               T("Outsourcing covers the cinematics, the music, ten 3D props and six extra testers from August to November, backing up the two people in internal QA."),
               T("Two checks compare the Gantt's costs with the detailed budgets. In the latest version, the gap is zero on the total and on payroll.")
-            ],[ IMG("images/woth-dashboard.jpg","The Financial Dashboard: development, marketing and reserve"), CHIFFRES([["€3.92M","Total budget"],["€2.74M","Development"],["30%","Marketing, as a share of development"],["10%","Reserve"]]) ])
+            ],[ IMG("images/woth-dashboard.jpg","The Financial Dashboard: development, marketing and contingency"), CHIFFRES([["€3.92M","Total budget"],["€2.74M","Development"],["30%","Marketing, as a share of development"],["10%","Contingency"]]) ])
           ]),
           BANDE("IV","From the schedule to sprints in Jira",[
             LIGNE([
@@ -1150,14 +1150,14 @@ const PROJECTS_EN = {
               T("Each Story states its context, its acceptance criteria and what stays out of scope. Its sub-tasks follow the order of the disciplines, which makes the dependencies visible before the sprint starts.")
             ],[ CAROUSEL([["images/woth-jira-sprint.png","Sprint S08 for the Naga and High Elves squads: 21 and 23 points"],["images/woth-jira-story.png","A Naga squad Story and its seven sub-tasks, from design to QA"]]) ])
           ]),
-          BANDE("V","Risks and the reserve",[
+          BANDE("V","Risks and the contingency",[
             LIGNE([
               T("The register lists fifteen risks, scored on probability and impact. Each has an owner, a mitigation action, a contingency plan, a target milestone and its Jira ticket."),
               T("Three are critical: faction balancing, scope creep and lower-than-expected sales. Seven more are high, such as late cinematics: the storyboard and animatic are approved early, and the fallback is to simplify the CGI or switch to in-engine scenes.")
             ],[ CAROUSEL([["images/woth-risques.jpg","The Risk Register: score, plans, owner, milestone and Jira reference"],["images/woth-jira-risque.png","The same risk in Jira, with its own work type"],["images/woth-jira-auto.png","The Jira rule that calculates the score from probability and impact"]]) ]),
             LIGNE([
-              T("For the twelve risks I could put a cost on, I calculated the Expected Monetary Value (EMV), the possible cost multiplied by the probability. The total comes to €200,000, or 56% of the €356,000 reserve."),
-              T("The highest-scored risk, weak sales, has no cost attached: it stays outside this calculation, and so outside the reserve.")
+              T("For the twelve risks I could put a cost on, I calculated the Expected Monetary Value (EMV), the possible cost multiplied by the probability. The total comes to €200,000, or 56% of the €356,000 contingency."),
+              T("The highest-scored risk, weak sales, has no cost attached: it stays outside this calculation, and so outside the contingency.")
             ],[ CHIFFRES([["15","Tracked risks"],["3 and 7","Critical and high risks"],["€415,000","Possible cost of the costed risks"],["€200,000","Estimated exposure (EMV)"]]) ])
           ]),
           BANDE("VI","Sales and the break-even point",[
@@ -1415,7 +1415,8 @@ let SECTIONS = SECTIONS_FR;
 /* ===================================================================
    PAGE INFOS : compétences, outils, puis langues, diplômes et loisirs.
    Outils : écrivez "Nom" ou "Nom|images/logo.png" pour afficher un logo.
-   Chaque bloc : icône (voir ICONES dans app.js), catégorie, liste.
+   Chaque bloc : catégorie, liste (icône facultative, voir ICONES dans app.js).
+   Loisirs : une phrase dans loisirsTexte.
    =================================================================== */
 /* Compétences de la page Infos : ["compétence","clé"] ajoute un lien vers la page qui la prouve */
 const PREUVES = {
@@ -1423,6 +1424,7 @@ const PREUVES = {
   rogue:["#/pro/workshop-rogue-lite-fevrier-2026","Rogue-lite"],
   fusion:["#/pro/workshop-fusion-novembre-2025","Fusion"],
   fda:["#/pro/projets-de-fin-d-annee-quatre-jeux-en-parallele-mai-juin-2026","Fin d'année","End of year"],
+  woth:["#/perso/wrath-of-the-highborns","Wrath of the Highborns"],
   wyrdfall:["#/perso/wyrdfall","Wyrdfall"],
   castalie:["#/perso/castalie-s-tears","Castalie's Tears"],
   nigeria:["#/perso/le-marche-africain-du-jeu-video-le-cas-du-nigeria","Nigéria","Nigeria"]
@@ -1431,61 +1433,43 @@ const INFOS_FR = {
   intro: "Après un master d'anthropologie religieuse à l'École Pratique des Hautes Études, j'ai cherché un métier au contact des gens, où l'on avance en équipe. Je l'ai trouvé dans la production de jeux vidéo, que j'étudie à Game Sup depuis 2023. De la recherche, je garde le goût des sources et de l'écrit.",
   competencesTitre: "Compétences",
   competences: [
-    { icone:"planning", titre:"Production", items:[["Production Agile et Scrum","jira"],["Planification des jalons et des sprints","rogue"],["Coordination de plusieurs équipes","fda"],["Suivi de production et listes de tâches","fusion"],["Budget et prévisions","wyrdfall"]] },
-    { icone:"design", titre:"Game Design", items:[["Game Design Document","castalie"],["Boucle de gameplay et systèmes","castalie"],"Typologies de joueurs et personas"] },
-    { icone:"narration", titre:"Narrative Design", items:[["Worldbuilding","castalie"],"Écriture de personnages","Quest Design",["Lien entre mécaniques et récit","castalie"]] },
-    { icone:"analyse", titre:"Analyse", items:[["Analyse de marché et estimation des ventes","nigeria"],["Seuil de rentabilité et ROI","wyrdfall"],["Recherche documentaire et critique des sources","nigeria"]] },
-    { icone:"equipe", titre:"Communication et encadrement", items:[["Communication intra- et inter-équipes","fda"],"Gestion d\'événements","Transmission des savoirs et accompagnement",["Adaptation du discours aux interlocuteurs","rogue"]] }
+    { titre:"Production", items:[["Agile et Scrum","jira"],["Planning : milestones et sprints","woth"],["Suivi de production : backlog et dashboard","fusion"],["Scope et cuts","rogue"]] },
+    { titre:"Budget et risques", items:[["Budget et prévisions","woth"],["Risk Register et contingency","woth"],["Break-even et ROI","wyrdfall"],["Analyse de marché","nigeria"]] },
+    { titre:"Équipes et Game Design", items:[["Coordination de plusieurs équipes","fda"],["Communication adaptée à chaque interlocuteur","rogue"],["Game Design Document et gameplay loop","castalie"]] }
   ],
   outilsTitre: "Outils",
-  outilsIntro: "Les outils que j'utilise pour planifier, suivre et faire circuler l'information.",
   outils: [
-    { icone:"planning", titre:"Planification et suivi", items:["Jira","Excel","Coda","ClickUp","Miro"] },
-    { icone:"equipe", titre:"Documentation et communication", items:["PowerPoint","OneDrive","Discord"] },
-    { icone:"outils", titre:"Moteurs utilisés par mes équipes", items:["Unreal Engine|images/unreal-engine.png","Unity|images/unity.svg"] }
+    { titre:"Planification et suivi", items:["Jira","Excel","Coda","ClickUp","Miro"] },
+    { titre:"Moteurs utilisés par mes équipes", items:["Unreal Engine|images/unreal-engine.png","Unity|images/unity.svg"] }
   ],
   autresTitre: "Langues, diplômes et certifications",
   autres: [
-    { icone:"langues", titre:"Langues", items:["Français : langue maternelle","Anglais : courant","Espagnol : notions","Grec moderne : en apprentissage"] },
-    { icone:"diplome", titre:"Diplômes et certifications", items:["Certification Conception et Game Design, Game Sup (2023‑2027, en cours)","Certificat Agile with Atlassian Jira, Atlassian via Coursera (2026)","Master d'anthropologie religieuse de la Méditerranée antique, École Pratique des Hautes Études (2018‑2020)"] }
+    { titre:"Langues", items:["Français : langue maternelle","Anglais : courant"] },
+    { titre:"Diplômes et certifications", items:["Certification Conception et Game Design, Game Sup (2023‑2027, en cours)","Certificat Agile with Atlassian Jira, Atlassian via Coursera (2026)","Master d'anthropologie religieuse de la Méditerranée antique, École Pratique des Hautes Études (2018‑2020)"] }
   ],
   loisirsTitre: "Loisirs",
-  loisirs: [
-    { icone:"loisirs", titre:"Jeu de rôle sur table", items:["Maître du jeu depuis 5 ans","Campagnes et univers homebrew","D&D 5e, MythCraft"] },
-    { icone:"strategie", titre:"Jeux de stratégie", items:["4X","RTS","Wargames"] },
-    { icone:"lecture", titre:"Lecture", items:["Tolkien","Fantasy épique","LitRPG"] },
-    { icone:"ecriture", titre:"Écriture créative", items:["Romans","Poésie"] }
-  ]
+  loisirsTexte: "Maître du jeu depuis cinq ans, sur D&D 5e et MythCraft, j'écris mes propres campagnes et univers. Je joue surtout aux jeux de stratégie : 4X, RTS et wargames."
 };
 const INFOS_EN = {
   intro: "After a master's degree in religious anthropology at the École Pratique des Hautes Études, I looked for a job where I would work with people and move forward as a team. I found it in video game production, which I have been studying at Game Sup since 2023. From research, I have kept a taste for sources and writing.",
   competencesTitre: "Skills",
   competences: [
-    { icone:"planning", titre:"Production", items:[["Agile and Scrum production","jira"],["Milestone and sprint planning","rogue"],["Multi-team coordination","fda"],["Production tracking and task lists","fusion"],["Budget planning and forecasting","wyrdfall"]] },
-    { icone:"design", titre:"Game Design", items:[["Game Design Documentation","castalie"],["Gameplay loop and systems","castalie"],"Player typologies and personas"] },
-    { icone:"narration", titre:"Narrative Design", items:[["Worldbuilding","castalie"],"Character writing","Quest Design",["Linking mechanics and story","castalie"]] },
-    { icone:"analyse", titre:"Analysis", items:[["Market analysis and sales forecasting","nigeria"],["Break-even point and ROI","wyrdfall"],["Desk research and source criticism","nigeria"]] },
-    { icone:"equipe", titre:"Communication and leadership", items:[["Intra- and cross-team communication","fda"],"Event management","Knowledge transfer and coaching",["Tailoring communication to stakeholders","rogue"]] }
+    { titre:"Production", items:[["Agile and Scrum","jira"],["Planning: milestones and sprints","woth"],["Production tracking: backlog and dashboard","fusion"],["Scope and cuts","rogue"]] },
+    { titre:"Budget and risk", items:[["Budgeting and forecasting","woth"],["Risk Register and contingency","woth"],["Break-even and ROI","wyrdfall"],["Market analysis","nigeria"]] },
+    { titre:"Teams and Game Design", items:[["Multi-team coordination","fda"],["Communication tailored to each stakeholder","rogue"],["Game Design Document and gameplay loop","castalie"]] }
   ],
   outilsTitre: "Tools",
-  outilsIntro: "The tools I use to plan, track and keep information flowing.",
   outils: [
-    { icone:"planning", titre:"Planning and tracking", items:["Jira","Excel","Coda","ClickUp","Miro"] },
-    { icone:"equipe", titre:"Documentation and communication", items:["PowerPoint","OneDrive","Discord"] },
-    { icone:"outils", titre:"Engines used by my teams", items:["Unreal Engine|images/unreal-engine.png","Unity|images/unity.svg"] }
+    { titre:"Planning and tracking", items:["Jira","Excel","Coda","ClickUp","Miro"] },
+    { titre:"Engines used by my teams", items:["Unreal Engine|images/unreal-engine.png","Unity|images/unity.svg"] }
   ],
   autresTitre: "Languages, degrees and certificates",
   autres: [
-    { icone:"langues", titre:"Languages", items:["French: native","English: fluent","Spanish: basic","Modern Greek: learning"] },
-    { icone:"diplome", titre:"Degrees and certificates", items:["Game Design and Concept Development certification, Game Sup (2023‑2027, in progress)","Agile with Atlassian Jira certificate, Atlassian via Coursera (2026)","Master's in Religious Anthropology of the Ancient Mediterranean, École Pratique des Hautes Études (2018‑2020)"] }
+    { titre:"Languages", items:["French: native","English: fluent"] },
+    { titre:"Degrees and certificates", items:["Game Design and Concept Development certification, Game Sup (2023‑2027, in progress)","Agile with Atlassian Jira certificate, Atlassian via Coursera (2026)","Master's in Religious Anthropology of the Ancient Mediterranean, École Pratique des Hautes Études (2018‑2020)"] }
   ],
   loisirsTitre: "Hobbies",
-  loisirs: [
-    { icone:"loisirs", titre:"Tabletop RPGs", items:["Game master for 5 years","Homebrew campaigns and worlds","D&D 5e, MythCraft"] },
-    { icone:"strategie", titre:"Strategy games", items:["4X","RTS","Wargames"] },
-    { icone:"lecture", titre:"Reading", items:["Tolkien","Epic fantasy","LitRPG"] },
-    { icone:"ecriture", titre:"Creative writing", items:["Novels","Poetry"] }
-  ]
+  loisirsTexte: "I have been a game master for five years, on D&D 5e and MythCraft, and I write my own campaigns and worlds. I mostly play strategy games: 4X, RTS and wargames."
 };
 
 const CV_VISUAL = {

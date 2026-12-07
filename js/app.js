@@ -53,7 +53,7 @@ function chrome(active){
 function preuve(x){
   if(!Array.isArray(x)) return rich(x);
   const [go,fr,en]=PREUVES[x[1]], nom=lang==="en"&&en?en:fr;
-  return `<a class="sk-go" data-go="${esc(go)}" role="link" tabindex="0" title="${q("Voir sur la page","See on the page")} ${esc(nom)}">${rich(x[0])}<span class="sr"> (${q("voir","see")} : ${esc(nom)})</span></a>`;
+  return `<a class="sk-go" data-go="${esc(go)}" role="link" tabindex="0" title="${q("Voir sur la page","See on the page")} ${esc(nom)}"><span class="sk-t">${rich(x[0])}</span><span class="sr"> (${q("voir","see")} : </span><span class="sk-p">${esc(nom)}</span><span class="sr">)</span></a>`;
 }
 function home(){
   /* Accueil : grand titre, présentation et photo */
@@ -399,13 +399,13 @@ function infos(){
   const dl = CV_VISUAL.pdf ? `<a class="btn" href="${esc(CV_VISUAL.pdf)}" download="${esc(CV_VISUAL.filename||"MERLE_Thibault_CV_PROD.pdf")}">${t("cvDl")}</a>` : "";
   const dlNb = CV_VISUAL.pdfNB ? `<a class="btn ghost" href="${esc(CV_VISUAL.pdfNB)}" download="${esc(CV_VISUAL.filenameNB||"MERLE_Thibault_CV_PROD_imprimable.pdf")}">${t("cvDlNb")}</a>` : "";
   const view = CV_VISUAL.image ? `<button type="button" class="btn ghost" data-zoom data-doc><img src="${esc(CV_VISUAL.image)}" alt="${t("cvAlt")} ${esc(SITE.prenom)} ${esc(SITE.nom)}" hidden>${t("cvView")}</button>` : "";
-  const blocs = list => `<div class="skills">${list.map(b=>`<section class="skill"><div class="sk-ic">${icone(b.icone)}</div><h3>${esc(b.titre)}</h3><ul>${b.items.map(x=>`<li>${preuve(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
+  const blocs = list => `<div class="skills">${list.map(b=>`<section class="skill">${b.icone?`<div class="sk-ic">${icone(b.icone)}</div>`:""}<h3>${esc(b.titre)}</h3><ul>${b.items.map(x=>`<li>${preuve(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
   return `<div class="infos-page"><h1>${t("infos")}</h1><p class="lead">${esc(I.intro)}</p>
   <p class="cv-actions noprint">${view}${dl}${dlNb}</p>
   <section class="sk-group"><h2>${esc(I.competencesTitre)}</h2>${blocs(I.competences)}</section>
-  ${I.outils?`<section class="sk-group sk-tools"><h2>${esc(I.outilsTitre)}</h2>${I.outilsIntro?`<p class="sk-intro">${esc(I.outilsIntro)}</p>`:""}<div class="tools">${I.outils.map(g=>`<section class="tool-grp"><h3><span class="sk-ic">${icone(g.icone)}</span>${esc(g.titre)}</h3><ul class="chips">${g.items.map(x=>{const [n,l]=x.split("|");return `<li>${l?`<img src="${esc(l)}" alt="" width="18" height="18">`:""}${esc(n)}</li>`}).join("")}</ul></section>`).join("")}</div></section>`:""}
+  ${I.outils?`<section class="sk-group sk-tools"><h2>${esc(I.outilsTitre)}</h2>${I.outilsIntro?`<p class="sk-intro">${esc(I.outilsIntro)}</p>`:""}<div class="tools">${I.outils.map(g=>`<section class="tool-grp"><h3>${g.icone?`<span class="sk-ic">${icone(g.icone)}</span>`:""}${esc(g.titre)}</h3><ul class="chips">${g.items.map(x=>{const [n,l]=x.split("|");return `<li>${l?`<img src="${esc(l)}" alt="" width="18" height="18">`:""}${esc(n)}</li>`}).join("")}</ul></section>`).join("")}</div></section>`:""}
   <section class="sk-group"><h2>${esc(I.autresTitre)}</h2>${blocs(I.autres)}</section>
-  ${I.loisirs?`<section class="sk-group sk-wide"><h2>${esc(I.loisirsTitre)}</h2>${blocs(I.loisirs)}</section>`:""}</div>`;
+  ${I.loisirs||I.loisirsTexte?`<section class="sk-group sk-wide"><h2>${esc(I.loisirsTitre)}</h2>${I.loisirsTexte?`<p class="sk-texte">${esc(I.loisirsTexte)}</p>`:""}${I.loisirs?blocs(I.loisirs):""}</section>`:""}</div>`;
 }
 
 

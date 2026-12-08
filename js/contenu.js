@@ -623,13 +623,13 @@ const PROJECTS_FR = {
           BANDE("VII","Le prototype Unity, avec Claude comme outil",[
             LIGNE([
               T("Pour voir le scope tourner en jeu, j'ai rendu jouable la première mission de la campagne des Hauts-Elfes, « A Foothold of Hope », dans Unity 6. Ce prototype tient lieu de Vertical Slice."),
-              T("**La narration est de moi** : j'ai écrit l'histoire de la mission et ses dialogues. Le game design et la direction du prototype sont aussi les miens."),
-              T("**J'ai utilisé Claude comme un outil de production.** Je fixais l'objectif, les références et les tests à passer. Claude écrivait le code C#, et je vérifiais chaque étape dans l'éditeur avant de passer à la suivante.")
-            ],[ IMG("images/woth-proto-base.gif","La base des Hauts-Elfes en six étapes, du blockout à l'interface finale") ]),
+              T("**J'ai assuré la conception de la mission** : game design, narration et level design. J'ai écrit l'histoire et les dialogues, puis conçu le niveau et son parcours."),
+              T("**J'ai dirigé le développement, avec Claude comme outil de production.** J'ai d'abord réalisé un guide pas à pas de conception d'un RTS, qui a servi de plan au prototype. Claude m'a ensuite servi d'outil d'implémentation, de prototypage, de test et de vérification. J'ai défini l'ordre des étapes et les références à suivre, et j'ai validé chaque étape dans l'éditeur.")
+            ],[ IMG("images/woth-proto-base.gif","La base des Hauts-Elfes en six étapes, du blockout à l'interface finale"), FICHE("Répartition des rôles",["**Conception** : game design, narration et level design (Thibault Merle)","**Direction** : références, intégration dans Unity, tests et validation (Thibault Merle)","**Outil** : Claude, pour l'implémentation, le prototypage, les tests et la vérification"]) ]),
             DEPLIE("Voir ma démarche de prototypage","Masquer la démarche de prototypage",[
               PARTIE("1. Un guide de conception RTS",[
-                T("J'ai commencé par faire rédiger un guide pas à pas pour construire un RTS façon Warcraft III dans Unity 6. Il compte douze étapes et 37 scripts C# : caméra, sélection des unités, économie, bâtiments, interface, combat, brouillard de guerre, puis une IA à trois niveaux de difficulté."),
-                T("**Chaque étape se termine par un test à faire dans l'éditeur.** Je savais ainsi qu'une brique fonctionnait avant de construire la suivante."),
+                T("J'ai commencé par réaliser, avec Claude, un guide pas à pas pour construire un RTS façon Warcraft III dans Unity 6. Il compte douze étapes et 37 scripts C# : caméra, sélection des unités, économie, bâtiments, interface, combat, brouillard de guerre, puis une IA à trois niveaux de difficulté."),
+                T("**Chaque étape se termine par un test à faire dans l'éditeur.** J'ai mis le prototype en place dans Unity en suivant ces étapes, et je savais qu'une brique fonctionnait avant de construire la suivante."),
                 T("Trois documents ont complété ce guide : un récapitulatif de l'interface, un gabarit de mission et un second guide pour reconstruire le prototype à partir de ce gabarit.")
               ],[ CHIFFRES([["12","Étapes dans le guide, chacune close par un test"],["37","Scripts C# décrits"],["3","Niveaux de difficulté pour l'IA"],["3","Documents complémentaires"]]) ]),
               PARTIE("2. Des outils de vérification",[
@@ -638,8 +638,8 @@ const PROJECTS_FR = {
                 T("Un rapport de projet liste les fichiers que plus rien n'utilise. Il a relevé 13 images d'interface sur 45 et des restes du modèle de projet Unity, qu'un menu de nettoyage permet ensuite de retirer. J'ai aussi fait auditer le code : code mort, cohérence entre les scripts et performances avec environ 300 unités en jeu.")
               ],[ FICHE("Les contrôles",["Un autotest des systèmes","Un test de bout en bout de la mission : 28 sur 28","Un rapport de projet et un menu de nettoyage","Un audit du code, testé avec environ 300 unités en jeu"]) ]),
               PARTIE("3. Le prototypage, passe après passe",[
-                T("La carte a avancé en cinq passes : blockout, prototype de gameplay, assets 3D, habillage de l'environnement, puis level design de la mission. Sa construction se relance depuis des menus de l'éditeur."),
-                T("L'interface a connu trois versions : l'UI brute de Unity, un premier habillage, puis la version Quel'Dorei, proche des références de Warcraft III."),
+                T("**Le level design du niveau est le mien.** J'ai fait avancer la carte en cinq passes : blockout, prototype de gameplay, assets 3D, habillage de l'environnement, puis level design de la mission. Je validais chaque passe avant de lancer la suivante, et la construction de la carte se relance depuis des menus de l'éditeur."),
+                T("J'ai fait refaire l'interface jusqu'à la troisième version : l'UI brute de Unity, un premier habillage, puis la version Quel'Dorei, proche des références de Warcraft III que j'avais fournies."),
                 T("**J'ai gardé la main sur les choix.** Quand Claude a proposé de tout piloter depuis un menu généré, j'ai refusé : le prototype devait tenir dans une seule scène. Les portraits, les icônes, les sons et les stats se règlent dans des fichiers de données, sans toucher au code."),
                 T("Le prototype s'appuie sur un package existant, TRavljen Unit System, pour les ressources, la production et la population. Le code du projet ajoute le combat, les héros, l'IA, la mission et l'interface. Les modèles viennent de Hive Workshop, et un fichier de crédits liste les sources.")
               ],[ IMG("images/woth-proto-interface.gif","Les trois versions de l'interface : UI brute de Unity, premier habillage, version Quel'Dorei") ]),
@@ -651,7 +651,7 @@ const PROJECTS_FR = {
               PARTIE("",[
                 TABLEAU("Crédits du prototype",["Élément","Source","Auteurs"],[
                   "Conception",
-                  ["Game design, production, direction et narration","Wrath of the Highborns","Thibault Merle"],
+                  ["Game design, level design, narration, production et direction","Wrath of the Highborns","Thibault Merle"],
                   "Base technique",
                   ["Systèmes RTS : unités et production","Unit System, Unity Asset Store","TRavljen (Tomaž Ravljen)"],
                   "Modèles 3D de la communauté Hive Workshop",
@@ -1230,13 +1230,13 @@ const PROJECTS_EN = {
           BANDE("VII","The Unity prototype, with Claude as a tool",[
             LIGNE([
               T("To see the scope run in game, I made the first mission of the High Elves campaign, \"A Foothold of Hope\", playable in Unity 6. This prototype stands in for the Vertical Slice."),
-              T("**The narrative is mine**: I wrote the mission's story and its dialogue. The prototype's game design and direction are mine too."),
-              T("**I used Claude as a production tool.** I set the goal, the references and the tests to pass. Claude wrote the C# code, and I checked each step in the editor before moving on to the next.")
-            ],[ IMG("images/woth-proto-base.gif","The High Elves base in six steps, from blockout to final UI") ]),
+              T("**I handled the design of the mission**: game design, narrative and level design. I wrote the story and the dialogue, then designed the level and its flow."),
+              T("**I led the development, with Claude as a production tool.** I first produced a step-by-step guide to designing an RTS, which served as the plan for the prototype. Claude then served as my tool for implementation, prototyping, testing and verification. I defined the order of the steps and the references to follow, and I signed off each step in the editor.")
+            ],[ IMG("images/woth-proto-base.gif","The High Elves base in six steps, from blockout to final UI"), FICHE("Roles",["**Design**: game design, narrative and level design (Thibault Merle)","**Direction**: references, integration in Unity, testing and sign-off (Thibault Merle)","**Tool**: Claude, for implementation, prototyping, testing and verification"]) ]),
             DEPLIE("See my prototyping approach","Hide the prototyping approach",[
               PARTIE("1. An RTS design guide",[
-                T("I started by having a step-by-step guide written for building a Warcraft III-style RTS in Unity 6. It has twelve steps and 37 C# scripts: camera, unit selection, economy, buildings, UI, combat, fog of war, then an AI with three difficulty levels."),
-                T("**Each step ends with a test to run in the editor.** That way I knew one brick worked before building the next."),
+                T("I started by producing, with Claude, a step-by-step guide for building a Warcraft III-style RTS in Unity 6. It has twelve steps and 37 C# scripts: camera, unit selection, economy, buildings, UI, combat, fog of war, then an AI with three difficulty levels."),
+                T("**Each step ends with a test to run in the editor.** I set the prototype up in Unity by following these steps, and I knew one brick worked before building the next."),
                 T("Three documents completed the guide: a UI summary, a mission template and a second guide for rebuilding the prototype from that template.")
               ],[ CHIFFRES([["12","Steps in the guide, each closed by a test"],["37","C# scripts described"],["3","Difficulty levels for the AI"],["3","Companion documents"]]) ]),
               PARTIE("2. Verification tools",[
@@ -1245,8 +1245,8 @@ const PROJECTS_EN = {
                 T("A project report lists the files nothing uses any more. It flagged 13 UI images out of 45 and leftovers from the Unity project template, which a cleanup menu can then remove. I also had the code audited: dead code, consistency between scripts and performance with around 300 units in play.")
               ],[ FICHE("The checks",["A self-test of the systems","An end-to-end test of the mission: 28 out of 28","A project report and a cleanup menu","A code audit, tested with about 300 units in play"]) ]),
               PARTIE("3. Prototyping, pass after pass",[
-                T("The map moved forward in five passes: blockout, gameplay prototype, 3D assets, environment dressing, then mission level design. Its build can be rerun from editor menus."),
-                T("The UI went through three versions: raw Unity UI, a first skin, then the Quel'Dorei version, close to the Warcraft III references."),
+                T("**The level design is mine.** I moved the map forward in five passes: blockout, gameplay prototype, 3D assets, environment dressing, then mission level design. I signed off each pass before starting the next, and the map build can be rerun from editor menus."),
+                T("I had the UI redone up to a third version: raw Unity UI, a first skin, then the Quel'Dorei version, close to the Warcraft III references I had provided."),
                 T("**I kept control of the choices.** When Claude suggested driving everything from a generated menu, I refused: the prototype had to fit in a single scene. Portraits, icons, sounds and stats are set in data files, without touching the code."),
                 T("The prototype relies on an existing package, TRavljen Unit System, for resources, production and population. The project's code adds combat, heroes, AI, the mission and the UI. The models come from Hive Workshop, and a credits file lists the sources.")
               ],[ IMG("images/woth-proto-interface.gif","The three versions of the UI: raw Unity UI, first skin, Quel'Dorei version") ]),
@@ -1258,7 +1258,7 @@ const PROJECTS_EN = {
               PARTIE("",[
                 TABLEAU("Prototype credits",["Item","Source","Authors"],[
                   "Design",
-                  ["Game design, production, direction and narrative","Wrath of the Highborns","Thibault Merle"],
+                  ["Game design, level design, narrative, production and direction","Wrath of the Highborns","Thibault Merle"],
                   "Technical base",
                   ["RTS systems: units and production","Unit System, Unity Asset Store","TRavljen (Tomaž Ravljen)"],
                   "3D models from the Hive Workshop community",

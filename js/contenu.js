@@ -66,6 +66,8 @@ const BANDE=(num,titre,lignes)=>({k:"band",num,titre,lignes}), LIGNE=(t,m=[])=>(
       TABLEAU=(titre,cols,rows,plain=false)=>({k:"tbl",titre,cols,rows,plain}), SOURCES=items=>({k:"src",items});
 const ETAPES=(titre,items)=>({k:"etapes",titre,items}), SCHEMA=(nom,cap="")=>({k:"schema",nom,cap});
 const CAROUSEL=(items,cls="")=>({k:"car",items,cls});
+/* Sous-page dépliable dans une BANDE : un bouton, puis des PARTIE(titre, [texte], [médias]) */
+const DEPLIE=(voir,masquer,parties)=>({k:"deplie",voir,masquer,parties}), PARTIE=(titre,t,m=[])=>({titre,t,m});
 const EQUIPES=groupes=>({k:"teams",groupes});
 const KEYART=items=>({k:"keyart",items});
 const VIDEOS=items=>({k:"videos",items});   // vidéos complètes dans un menu déroulant : [["fichier", "titre", "image d'attente"], ...]
@@ -555,7 +557,7 @@ const PROJECTS_FR = {
         desc:"Le plan de production d'une extension fictive de Warcraft III: Reforged : scope, équipe, budget, backlog Jira, risques et break-even.",
         carte:"Douze mois, 36 personnes et 3,92 M€ pour une extension fictive de Warcraft III, planifiée dans Excel et Jira.",
         img:"images/woth-vignette.jpg", etiq:"exo",
-        infos:{ "Rôle":"Producer", "Cadre":"Gestion de production · Game Sup, 3e année", "Date":"Novembre 2026", "Projet":"Extension fictive de Warcraft III: Reforged · 36 personnes", "Outils":"Excel · Jira", "Deliverables":"Planning · Équipe · Budget · Backlog Jira · Risk Register · Estimation des ventes" },
+        infos:{ "Rôle":"Producer", "Cadre":"Gestion de production · Game Sup, 3e année", "Date":"Novembre 2026", "Projet":"Extension fictive de Warcraft III: Reforged · 36 personnes", "Outils":"Excel · Jira · Unity · Claude", "Deliverables":"Planning · Équipe · Budget · Backlog Jira · Risk Register · Estimation des ventes · Prototype Unity" },
         cle:["Planifier et chiffrer une extension de Warcraft III: Reforged, avec deux factions jouables et deux campagnes, sur douze mois","Producer d'un studio fictif de 36 personnes, seul auteur du planning, du budget et du backlog","Réutiliser le moteur, les mécaniques et une partie des assets de Reforged, pour mettre l'équipe et le budget sur le contenu inédit","Un budget de 3,92 M€ dont 10 % de contingency, 130 Stories dans Jira et un break-even à 269 000 ventes"],
         apercu:"J'ai conçu seul le plan de production de Wrath of the Highborns, une extension fictive de Warcraft III: Reforged : deux factions, deux campagnes, douze mois et 36 personnes. Résultat : **un budget de 3,92 M€**, 130 Stories dans Jira, quinze risques suivis et un break-even à 269 000 ventes.",
         contenu:[
@@ -618,7 +620,34 @@ const PROJECTS_FR = {
               T("Les deux méthodes se contredisent : moins de 25 000 ventes pour la première, 560 000 dans le scénario central de la seconde. **Le projet n'est rentable que si la base de propriétaires et le taux d'attache se confirment.** Les valider est l'action inscrite au registre pour ce risque.")
             ],[ TABLEAU("Ventes et ROI selon la méthode · Prix : 29,99 €",["Scénario","Ventes estimées","Bénéfice net (ROI)"],["Avis Steam des DLC concurrents : 294 avis en moyenne", ["Haut", "23 512", "− 3 567 993 € (− 91,1 %)"], ["Moyen", "14 695", "− 3 703 289 € (− 94,5 %)"], ["Bas", "8 817", "− 3 791 429 € (− 96,8 %)"], "Taux d'attache sur 4 millions de propriétaires", ["Optimiste : 20 %", "800 000", "+ 7 959 010 € (+ 203,2 %)"], ["Central : 14 %", "560 000", "+ 4 228 254 € (+ 107,9 %)"], ["Pessimiste : 6 %", "240 000", "− 498 170 € (− 12,7 %)"]]), CAROUSEL([["images/woth-ventes.jpg","Le modèle par taux d'attache dans le classeur : hypothèses, ventes, revenus et ROI"],["images/woth-budget-ventes.jpg","La synthèse budget et ventes présentée à l'éditeur"]]) ])
           ]),
-          BANDE("VII","Ce que j'en retiens",[
+          BANDE("VII","Le prototype Unity, avec Claude comme outil",[
+            LIGNE([
+              T("Pour voir le scope tourner en jeu, j'ai rendu jouable la première mission de la campagne des Hauts-Elfes, « A Foothold of Hope », dans Unity 6. Ce prototype tient lieu de Vertical Slice."),
+              T("**J'ai utilisé Claude comme un outil de production.** Je fixais l'objectif, les références et les tests à passer. Claude écrivait le code C#, et je vérifiais chaque étape dans l'éditeur avant de passer à la suivante.")
+            ],[ IMG("images/woth-proto-base.gif","La base des Hauts-Elfes en six étapes, du blockout à l'interface finale") ]),
+            DEPLIE("Voir ma démarche de prototypage","Masquer la démarche de prototypage",[
+              PARTIE("1. Un guide de conception RTS",[
+                T("J'ai commencé par faire rédiger un guide pas à pas pour construire un RTS façon Warcraft III dans Unity 6. Il compte douze étapes et 37 scripts C# : caméra, sélection des unités, économie, bâtiments, interface, combat, brouillard de guerre, puis une IA à trois niveaux de difficulté."),
+                T("**Chaque étape se termine par un test à faire dans l'éditeur.** Je savais ainsi qu'une brique fonctionnait avant de construire la suivante."),
+                T("Trois documents ont complété ce guide : un récapitulatif de l'interface, un gabarit de mission et un second guide pour reconstruire le prototype à partir de ce gabarit.")
+              ],[ CHIFFRES([["12","Étapes dans le guide, chacune close par un test"],["37","Scripts C# décrits"],["3","Niveaux de difficulté pour l'IA"],["3","Documents complémentaires"]]) ]),
+              PARTIE("2. Des outils de vérification",[
+                T("J'ai demandé des contrôles que je lance moi-même depuis l'éditeur. Un autotest vérifie les systèmes du prototype. Un test de bout en bout joue la mission comme un joueur : il passe par les menus, construit la base, va chercher l'orbe, rase le camp naga et contrôle les écrans de victoire et de défaite."),
+                T("**Au dernier passage, les 28 contrôles sont réussis, sans erreur dans la console.**"),
+                T("Un rapport de projet liste les fichiers que plus rien n'utilise. Il a relevé 13 images d'interface sur 45 et des restes du modèle de projet Unity, qu'un menu de nettoyage permet ensuite de retirer. J'ai aussi fait auditer le code : code mort, cohérence entre les scripts et tenue de charge autour de 300 unités.")
+              ],[ FICHE("Les contrôles",["Un autotest des systèmes","Un test de bout en bout de la mission : 28 sur 28","Un rapport de projet et un menu de nettoyage","Un audit du code, avec une charge d'environ 300 unités"]) ]),
+              PARTIE("3. Le prototypage, passe après passe",[
+                T("La carte a avancé en cinq passes : blockout, prototype de gameplay, assets 3D, habillage de l'environnement, puis level design de la mission. Sa construction se relance depuis des menus de l'éditeur."),
+                T("L'interface a connu trois versions : l'UI brute de Unity, un premier habillage, puis la version Quel'Dorei, proche des références de Warcraft III."),
+                T("**J'ai gardé la main sur les choix.** Quand Claude a proposé de tout piloter depuis un menu généré, j'ai refusé : le prototype devait tenir dans une seule scène. Les portraits, les icônes, les sons et les stats se règlent dans des fichiers de données, sans toucher au code."),
+                T("Le prototype s'appuie sur un package existant, TRavljen Unit System, pour les ressources, la production et la population. Le code du projet ajoute le combat, les héros, l'IA, la mission et l'interface. Les modèles viennent de Hive Workshop, et un fichier de crédits liste les sources.")
+              ],[ IMG("images/woth-proto-interface.gif","Les trois versions de l'interface : UI brute de Unity, premier habillage, version Quel'Dorei") ]),
+              PARTIE("",[
+                CAROUSEL([["images/woth-proto-temple.gif","Le temple de la mission, du blockout à l'interface finale"],["images/woth-proto-gameplay.jpg","Passe 2, prototype de gameplay : la base en volumes simples"],["images/woth-proto-fontaine.jpg","Passe 4, habillage de l'environnement : la fontaine"],["images/woth-proto-camp-naga.jpg","Passe 5, level design : le camp naga à raser"],["images/woth-proto-ui-final.jpg","L'interface finale, avec l'héroïne Lyraelle sélectionnée"],["images/woth-proto-unity-heros.jpg","Lyraelle dans Unity : ses stats se règlent dans l'inspecteur"],["images/woth-proto-unity-batiment.jpg","L'hôtel de ville et ses composants : santé, sélection, production"],["images/woth-proto-unity-script.jpg","La scène du prototype et le script des héros"]])
+              ])
+            ])
+          ]),
+          BANDE("VIII","Ce que j'en retiens",[
             LIGNE([
               T("Ce travail m'a appris à **relier une décision de design à son coût**. Une unité inédite mobilise sept métiers, alors qu'une unité reprise de la campagne se limite à l'import, au réglage de ses stats et au test. C'est ce lien que je veux travailler en studio, comme Associate Producer.")
             ])
@@ -1104,7 +1133,7 @@ const PROJECTS_EN = {
     P({ date:"November 2026", survol:{ items:["Producer","RTS expansion · 36 people","12-month production","Excel · Jira"] }, cat:"Production management", title:"Wrath of the Highborns",
         desc:"The production plan for a fictional Warcraft III: Reforged expansion: scope, team, budget, Jira backlog, risks and break-even point.",
         carte:"Twelve months, 36 people and €3.92M for a fictional Warcraft III expansion, planned in Excel and Jira.",
-        infos:{ "Role":"Producer", "Context":"Production management · Game Sup, 3rd year", "Date":"November 2026", "Project":"Fictional Warcraft III: Reforged expansion · 36 people", "Tools":"Excel · Jira", "Deliverables":"Schedule · Team · Budget · Jira backlog · Risk register · Sales estimate" },
+        infos:{ "Role":"Producer", "Context":"Production management · Game Sup, 3rd year", "Date":"November 2026", "Project":"Fictional Warcraft III: Reforged expansion · 36 people", "Tools":"Excel · Jira · Unity · Claude", "Deliverables":"Schedule · Team · Budget · Jira backlog · Risk register · Sales estimate · Unity prototype" },
         cle:["Planning and costing a Warcraft III: Reforged expansion, with two playable factions and two campaigns, over twelve months","Producer of a fictional 36-person studio, sole author of the schedule, the budget and the backlog","Reusing the engine, the mechanics and part of the Reforged assets, to put the team and the budget on new content","A €3.92M budget including a 10% contingency, 130 Stories in Jira and break-even at 269,000 sales"],
         apercu:"I built the production plan for Wrath of the Highborns on my own. It is a fictional Warcraft III: Reforged expansion: two factions, two campaigns, twelve months and 36 people. The result: **a €3.92M budget**, 130 Stories in Jira, fifteen tracked risks and break-even at 269,000 sales.",
         contenu:[
@@ -1167,7 +1196,34 @@ const PROJECTS_EN = {
               T("The two methods contradict each other: fewer than 25,000 sales for the first, 560,000 in the central scenario of the second. **The project is only profitable if the owner base and the attach rate hold up.** Validating them is the action the register lists for this risk.")
             ],[ TABLEAU("Sales and ROI by method · Price: €29.99",["Scenario","Estimated sales","Net profit (ROI)"],["Steam reviews of competing DLCs: 294 reviews on average", ["High", "23,512", "− €3,567,993 (− 91.1%)"], ["Average", "14,695", "− €3,703,289 (− 94.5%)"], ["Low", "8,817", "− €3,791,429 (− 96.8%)"], "Attach rate on 4 million owners", ["Optimistic: 20%", "800,000", "+ €7,959,010 (+ 203.2%)"], ["Central: 14%", "560,000", "+ €4,228,254 (+ 107.9%)"], ["Pessimistic: 6%", "240,000", "− €498,170 (− 12.7%)"]]), CAROUSEL([["images/woth-ventes.jpg","The attach-rate model in the workbook: assumptions, sales, revenue and ROI"],["images/woth-budget-ventes.jpg","The budget and sales summary presented to the publisher"]]) ])
           ]),
-          BANDE("VII","What I take away",[
+          BANDE("VII","The Unity prototype, with Claude as a tool",[
+            LIGNE([
+              T("To see the scope run in game, I made the first mission of the High Elves campaign, \"A Foothold of Hope\", playable in Unity 6. This prototype stands in for the Vertical Slice."),
+              T("**I used Claude as a production tool.** I set the goal, the references and the tests to pass. Claude wrote the C# code, and I checked each step in the editor before moving on to the next.")
+            ],[ IMG("images/woth-proto-base.gif","The High Elves base in six steps, from blockout to final UI") ]),
+            DEPLIE("See my prototyping approach","Hide the prototyping approach",[
+              PARTIE("1. An RTS design guide",[
+                T("I started by having a step-by-step guide written for building a Warcraft III-style RTS in Unity 6. It has twelve steps and 37 C# scripts: camera, unit selection, economy, buildings, UI, combat, fog of war, then an AI with three difficulty levels."),
+                T("**Each step ends with a test to run in the editor.** That way I knew one brick worked before building the next."),
+                T("Three documents completed the guide: a UI summary, a mission template and a second guide for rebuilding the prototype from that template.")
+              ],[ CHIFFRES([["12","Steps in the guide, each closed by a test"],["37","C# scripts described"],["3","Difficulty levels for the AI"],["3","Companion documents"]]) ]),
+              PARTIE("2. Verification tools",[
+                T("I asked for checks I can run myself from the editor. A self-test checks the prototype's systems. An end-to-end test plays the mission like a player: it goes through the menus, builds the base, fetches the orb, razes the Naga camp and checks the victory and defeat screens."),
+                T("**On the last run, all 28 checks pass, with no error in the console.**"),
+                T("A project report lists the files nothing uses any more. It flagged 13 UI images out of 45 and leftovers from the Unity project template, which a cleanup menu can then remove. I also had the code audited: dead code, consistency between scripts and load at around 300 units.")
+              ],[ FICHE("The checks",["A self-test of the systems","An end-to-end test of the mission: 28 out of 28","A project report and a cleanup menu","A code audit, with a load of about 300 units"]) ]),
+              PARTIE("3. Prototyping, pass after pass",[
+                T("The map moved forward in five passes: blockout, gameplay prototype, 3D assets, environment dressing, then mission level design. Its build can be rerun from editor menus."),
+                T("The UI went through three versions: raw Unity UI, a first skin, then the Quel'Dorei version, close to the Warcraft III references."),
+                T("**I kept control of the choices.** When Claude suggested driving everything from a generated menu, I refused: the prototype had to fit in a single scene. Portraits, icons, sounds and stats are set in data files, without touching the code."),
+                T("The prototype relies on an existing package, TRavljen Unit System, for resources, production and population. The project's code adds combat, heroes, AI, the mission and the UI. The models come from Hive Workshop, and a credits file lists the sources.")
+              ],[ IMG("images/woth-proto-interface.gif","The three versions of the UI: raw Unity UI, first skin, Quel'Dorei version") ]),
+              PARTIE("",[
+                CAROUSEL([["images/woth-proto-temple.gif","The mission's temple, from blockout to final UI"],["images/woth-proto-gameplay.jpg","Pass 2, gameplay prototype: the base in simple volumes"],["images/woth-proto-fontaine.jpg","Pass 4, environment dressing: the fountain"],["images/woth-proto-camp-naga.jpg","Pass 5, level design: the Naga camp to raze"],["images/woth-proto-ui-final.jpg","The final UI, with the hero Lyraelle selected"],["images/woth-proto-unity-heros.jpg","Lyraelle in Unity: her stats are set in the inspector"],["images/woth-proto-unity-batiment.jpg","The town hall and its components: health, selection, production"],["images/woth-proto-unity-script.jpg","The prototype's scene and the hero script"]])
+              ])
+            ])
+          ]),
+          BANDE("VIII","What I take away",[
             LIGNE([
               T("This work taught me to **tie a design decision to its cost**. A new unit involves seven disciplines, while a unit taken from the campaign only needs importing, stat tuning and testing. That link is what I want to work on in a studio, as an Associate Producer.")
             ])

@@ -623,6 +623,7 @@ const PROJECTS_FR = {
           BANDE("VII","Le prototype Unity, avec Claude comme outil",[
             LIGNE([
               T("Pour voir le scope tourner en jeu, j'ai rendu jouable la première mission de la campagne des Hauts-Elfes, « A Foothold of Hope », dans Unity 6. Ce prototype tient lieu de Vertical Slice."),
+              T("**La narration est de moi** : j'ai écrit l'histoire de la mission et ses dialogues. Le game design et la direction du prototype sont aussi les miens."),
               T("**J'ai utilisé Claude comme un outil de production.** Je fixais l'objectif, les références et les tests à passer. Claude écrivait le code C#, et je vérifiais chaque étape dans l'éditeur avant de passer à la suivante.")
             ],[ IMG("images/woth-proto-base.gif","La base des Hauts-Elfes en six étapes, du blockout à l'interface finale") ]),
             DEPLIE("Voir ma démarche de prototypage","Masquer la démarche de prototypage",[
@@ -634,8 +635,8 @@ const PROJECTS_FR = {
               PARTIE("2. Des outils de vérification",[
                 T("J'ai demandé des contrôles que je lance moi-même depuis l'éditeur. Un autotest vérifie les systèmes du prototype. Un test de bout en bout joue la mission comme un joueur : il passe par les menus, construit la base, va chercher l'orbe, rase le camp naga et contrôle les écrans de victoire et de défaite."),
                 T("**Au dernier passage, les 28 contrôles sont réussis, sans erreur dans la console.**"),
-                T("Un rapport de projet liste les fichiers que plus rien n'utilise. Il a relevé 13 images d'interface sur 45 et des restes du modèle de projet Unity, qu'un menu de nettoyage permet ensuite de retirer. J'ai aussi fait auditer le code : code mort, cohérence entre les scripts et tenue de charge autour de 300 unités.")
-              ],[ FICHE("Les contrôles",["Un autotest des systèmes","Un test de bout en bout de la mission : 28 sur 28","Un rapport de projet et un menu de nettoyage","Un audit du code, avec une charge d'environ 300 unités"]) ]),
+                T("Un rapport de projet liste les fichiers que plus rien n'utilise. Il a relevé 13 images d'interface sur 45 et des restes du modèle de projet Unity, qu'un menu de nettoyage permet ensuite de retirer. J'ai aussi fait auditer le code : code mort, cohérence entre les scripts et performances avec environ 300 unités en jeu.")
+              ],[ FICHE("Les contrôles",["Un autotest des systèmes","Un test de bout en bout de la mission : 28 sur 28","Un rapport de projet et un menu de nettoyage","Un audit du code, testé avec environ 300 unités en jeu"]) ]),
               PARTIE("3. Le prototypage, passe après passe",[
                 T("La carte a avancé en cinq passes : blockout, prototype de gameplay, assets 3D, habillage de l'environnement, puis level design de la mission. Sa construction se relance depuis des menus de l'éditeur."),
                 T("L'interface a connu trois versions : l'UI brute de Unity, un premier habillage, puis la version Quel'Dorei, proche des références de Warcraft III."),
@@ -644,6 +645,36 @@ const PROJECTS_FR = {
               ],[ IMG("images/woth-proto-interface.gif","Les trois versions de l'interface : UI brute de Unity, premier habillage, version Quel'Dorei") ]),
               PARTIE("",[
                 CAROUSEL([["images/woth-proto-temple.gif","Le temple de la mission, du blockout à l'interface finale"],["images/woth-proto-gameplay.jpg","Passe 2, prototype de gameplay : la base en volumes simples"],["images/woth-proto-fontaine.jpg","Passe 4, habillage de l'environnement : la fontaine"],["images/woth-proto-camp-naga.jpg","Passe 5, level design : le camp naga à raser"],["images/woth-proto-ui-final.jpg","L'interface finale, avec l'héroïne Lyraelle sélectionnée"],["images/woth-proto-unity-heros.jpg","Lyraelle dans Unity : ses stats se règlent dans l'inspecteur"],["images/woth-proto-unity-batiment.jpg","L'hôtel de ville et ses composants : santé, sélection, production"],["images/woth-proto-unity-script.jpg","La scène du prototype et le script des héros"]])
+              ])
+            ]),
+            DEPLIE("Voir les crédits du prototype","Masquer les crédits du prototype",[
+              PARTIE("",[
+                TABLEAU("Crédits du prototype",["Élément","Source","Auteurs"],[
+                  "Conception",
+                  ["Game design, production, direction et narration","Wrath of the Highborns","Thibault Merle"],
+                  "Base technique",
+                  ["Systèmes RTS : unités et production","Unit System, Unity Asset Store","TRavljen (Tomaž Ravljen)"],
+                  "Modèles 3D de la communauté Hive Workshop",
+                  ["Héroïne Lyraelle","High Elf Mage et High Elf Sorceress","Ardenaso, Dagren, VictorZ"],
+                  ["Héroïne Nerhyssa","Mermaid Sylvanas","vindorei, Missing Shadowsong"],
+                  ["Bâtiments des Hauts-Elfes","High Elf Buildings","bakr, Manastorm"],
+                  ["Unités des Hauts-Elfes","High Elves V3.0","Wa666r et les auteurs crédités par la carte"],
+                  ["Unités naga","Naga Whaler, Hero Seawitch Deepsea, Direfury's Murlocs","Direfury, Hive Workshop"],
+                  ["Bâtiments naga","CaptainHec's Building Pack","CaptainHec"],
+                  ["Mines d'or","Gold Mine and Derivatives","Ujimasa Hojo"],
+                  "Images, interface et son",
+                  ["Portraits naga et icône du Sun Orb","Warcraft III: Reforged","Blizzard Entertainment"],
+                  ["Icônes, interface de race, curseur et thème Quel'Dorei","Age of Warcraft","Age of Warcraft Team"],
+                  ["Interface Highborn","Créée pour le projet","Wrath of the Highborns"],
+                  ["Police Cinzel","SIL Open Font License","Natanael Gama"],
+                  ["Carte de l'écran de chargement","Carte de Quel'Thalas, Warcraft III","Blizzard Entertainment"],
+                  ["Musique Ashenvale","Warcraft III","Blizzard Entertainment"],
+                  ["Musique The Fall of Gondolin","The Fall of Gondolin","Valar Veil"],
+                  ["Sons d'interface et de combat","Effets provisoires créés pour le projet","Wrath of the Highborns"],
+                  "Assistance IA",
+                  ["Outils d'implémentation, vérification du code et du projet","Claude","Anthropic"]
+                ], true),
+                T("Warcraft est une marque de Blizzard Entertainment. Wrath of the Highborns est un projet étudiant non commercial.")
               ])
             ])
           ]),
@@ -1199,6 +1230,7 @@ const PROJECTS_EN = {
           BANDE("VII","The Unity prototype, with Claude as a tool",[
             LIGNE([
               T("To see the scope run in game, I made the first mission of the High Elves campaign, \"A Foothold of Hope\", playable in Unity 6. This prototype stands in for the Vertical Slice."),
+              T("**The narrative is mine**: I wrote the mission's story and its dialogue. The prototype's game design and direction are mine too."),
               T("**I used Claude as a production tool.** I set the goal, the references and the tests to pass. Claude wrote the C# code, and I checked each step in the editor before moving on to the next.")
             ],[ IMG("images/woth-proto-base.gif","The High Elves base in six steps, from blockout to final UI") ]),
             DEPLIE("See my prototyping approach","Hide the prototyping approach",[
@@ -1210,8 +1242,8 @@ const PROJECTS_EN = {
               PARTIE("2. Verification tools",[
                 T("I asked for checks I can run myself from the editor. A self-test checks the prototype's systems. An end-to-end test plays the mission like a player: it goes through the menus, builds the base, fetches the orb, razes the Naga camp and checks the victory and defeat screens."),
                 T("**On the last run, all 28 checks pass, with no error in the console.**"),
-                T("A project report lists the files nothing uses any more. It flagged 13 UI images out of 45 and leftovers from the Unity project template, which a cleanup menu can then remove. I also had the code audited: dead code, consistency between scripts and load at around 300 units.")
-              ],[ FICHE("The checks",["A self-test of the systems","An end-to-end test of the mission: 28 out of 28","A project report and a cleanup menu","A code audit, with a load of about 300 units"]) ]),
+                T("A project report lists the files nothing uses any more. It flagged 13 UI images out of 45 and leftovers from the Unity project template, which a cleanup menu can then remove. I also had the code audited: dead code, consistency between scripts and performance with around 300 units in play.")
+              ],[ FICHE("The checks",["A self-test of the systems","An end-to-end test of the mission: 28 out of 28","A project report and a cleanup menu","A code audit, tested with about 300 units in play"]) ]),
               PARTIE("3. Prototyping, pass after pass",[
                 T("The map moved forward in five passes: blockout, gameplay prototype, 3D assets, environment dressing, then mission level design. Its build can be rerun from editor menus."),
                 T("The UI went through three versions: raw Unity UI, a first skin, then the Quel'Dorei version, close to the Warcraft III references."),
@@ -1220,6 +1252,36 @@ const PROJECTS_EN = {
               ],[ IMG("images/woth-proto-interface.gif","The three versions of the UI: raw Unity UI, first skin, Quel'Dorei version") ]),
               PARTIE("",[
                 CAROUSEL([["images/woth-proto-temple.gif","The mission's temple, from blockout to final UI"],["images/woth-proto-gameplay.jpg","Pass 2, gameplay prototype: the base in simple volumes"],["images/woth-proto-fontaine.jpg","Pass 4, environment dressing: the fountain"],["images/woth-proto-camp-naga.jpg","Pass 5, level design: the Naga camp to raze"],["images/woth-proto-ui-final.jpg","The final UI, with the hero Lyraelle selected"],["images/woth-proto-unity-heros.jpg","Lyraelle in Unity: her stats are set in the inspector"],["images/woth-proto-unity-batiment.jpg","The town hall and its components: health, selection, production"],["images/woth-proto-unity-script.jpg","The prototype's scene and the hero script"]])
+              ])
+            ]),
+            DEPLIE("See the prototype credits","Hide the prototype credits",[
+              PARTIE("",[
+                TABLEAU("Prototype credits",["Item","Source","Authors"],[
+                  "Design",
+                  ["Game design, production, direction and narrative","Wrath of the Highborns","Thibault Merle"],
+                  "Technical base",
+                  ["RTS systems: units and production","Unit System, Unity Asset Store","TRavljen (Tomaž Ravljen)"],
+                  "3D models from the Hive Workshop community",
+                  ["Hero Lyraelle","High Elf Mage and High Elf Sorceress","Ardenaso, Dagren, VictorZ"],
+                  ["Hero Nerhyssa","Mermaid Sylvanas","vindorei, Missing Shadowsong"],
+                  ["High Elf buildings","High Elf Buildings","bakr, Manastorm"],
+                  ["High Elf units","High Elves V3.0","Wa666r and the authors credited by the map"],
+                  ["Naga units","Naga Whaler, Hero Seawitch Deepsea, Direfury's Murlocs","Direfury, Hive Workshop"],
+                  ["Naga buildings","CaptainHec's Building Pack","CaptainHec"],
+                  ["Gold mines","Gold Mine and Derivatives","Ujimasa Hojo"],
+                  "Images, UI and sound",
+                  ["Naga portraits and Sun Orb icon","Warcraft III: Reforged","Blizzard Entertainment"],
+                  ["Icons, race UI, cursor and Quel'Dorei theme","Age of Warcraft","Age of Warcraft Team"],
+                  ["Highborn UI","Made for the project","Wrath of the Highborns"],
+                  ["Cinzel font","SIL Open Font License","Natanael Gama"],
+                  ["Loading screen map","Quel'Thalas map, Warcraft III","Blizzard Entertainment"],
+                  ["Ashenvale music","Warcraft III","Blizzard Entertainment"],
+                  ["The Fall of Gondolin music","The Fall of Gondolin","Valar Veil"],
+                  ["UI and combat sounds","Provisional effects made for the project","Wrath of the Highborns"],
+                  "AI assistance",
+                  ["Implementation tools, code and project checks","Claude","Anthropic"]
+                ], true),
+                T("Warcraft is a trademark of Blizzard Entertainment. Wrath of the Highborns is a non-commercial student project.")
               ])
             ])
           ]),

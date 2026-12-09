@@ -116,7 +116,7 @@ function listing(sec){
   const cards = items.map(p => `<article class="card">
     <div class="thumb${p.img?" has-img":""}" data-go="#/${sec.key}/${esc(p.id)}" role="link" tabindex="0" aria-label="${esc(p.title)}">${img(p.img,p.title,p.title[0])}${p.survol?survol(p.survol):""}</div>
     ${p.etiq?`<span class="etiq">${p.etiq==="auto"?q("Autoformation","Self-training"):q("Exercice Game Sup","Game Sup exercise")}</span>`:""}<h3>${cardTitle(p.title,p.cat&&p.date?`${p.cat} · ${p.date}`:p.cat)}</h3>${cardMeta(p)}<p class="cdesc">${esc(p.carte||p.desc)}</p>
-    <a class="go" data-go="#/${sec.key}/${esc(p.id)}" role="link" tabindex="0">${q("Voir le projet","See the project")}<span aria-hidden="true"> →</span></a></article>`).join("");
+    <a class="go" data-go="#/${sec.key}/${esc(p.id)}" role="link" tabindex="0">${q("Voir le projet","See the project")}</a></article>`).join("");
   return `<div class="list-head"><h1>${sec.label}</h1><p class="lead">${sec.intro}</p></div>
   <div class="stage"><h2 class="sr">${q("Liste des projets","Project list")}</h2>${items.length ? `<div class="grid${items.length<=4?" few":""}${sec.key==="perso"?" exo":""}" data-n="${items.length}">${cards}</div>` : `<div class="empty">Aucun projet pour le moment.</div>`}</div>`;
 }
@@ -328,7 +328,7 @@ function brief(p){
 }
 /* Encart d'ouverture : les infos du projet et un court texte de présentation, sur un même fond */
 function recap(p){
-  const facts = Object.entries(p.infos||{}).filter(([k])=>!(p.cle&&/^R[ôo]le$/.test(k))).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+  const facts = Object.entries(p.infos||{}).filter(([k])=>!(p.cle&&/^R[ôo]le$/.test(k))).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(String(v).replace(/ · /g,", "))}</dd></div>`).join("");
   const lab = [q("Le défi","The challenge"),q("Mon rôle","My role"),q("Ma décision clé","My key decision"),q("Résultat","Result")];
   const txt = p.cle ? `<dl class="cle">${p.cle.map((x,i)=>`<div${i===2?' class="cle-d"':""}><dt>${lab[i]}</dt><dd>${rich(x)}</dd></div>`).join("")}</dl>`
                     : [].concat(p.apercu).map(x=>`<p>${rich(x)}</p>`).join("");

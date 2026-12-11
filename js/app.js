@@ -330,7 +330,7 @@ function brief(p){
 function recap(p){
   const facts = Object.entries(p.infos||{}).filter(([k])=>!(p.cle&&/^R[ôo]le$/.test(k))).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(String(v).replace(/ · /g,", "))}</dd></div>`).join("");
   const lab = [q("Le défi","The challenge"),q("Mon rôle","My role"),q("Ma décision clé","My key decision"),q("Résultat","Result")];
-  const txt = p.cle ? `<div class="brief-txt">${p.cle.map((x,i)=>i===2?`<div class="kd"><p class="kd-l">${lab[i]}</p><p class="kd-t">${rich(x)}</p></div>`:`<p><b class="ri">${lab[i]}.</b> ${rich(x)}</p>`).join("")}</div>`
+  const txt = p.cle ? `<div class="brief-txt">${p.cle.map((x,i)=>`<p${i===2?' class="kd"':""}><b class="ri">${lab[i]}.</b> ${rich(x)}</p>`).join("")}</div>`
                     : [].concat(p.apercu).map(x=>`<p>${rich(x)}</p>`).join("");
   return `<section class="recap">${facts?`<dl class="facts">${facts}</dl>`:""}<div class="recap-txt">${txt}</div></section>`;
 }

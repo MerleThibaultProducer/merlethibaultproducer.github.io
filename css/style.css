@@ -2866,3 +2866,18 @@ html:root body .project .ledger dt::first-letter { text-transform: uppercase; }
 @media (max-width: 900px) {
   html:root body .project .recap, html:root[data-theme="dark"] body .project .recap { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
 }
+
+/* Retour : une seule taille de texte dans l'ouverture et les encadrés, pas de cartouche grisé */
+html:root body .project .recap .facts,
+html:root[data-theme="dark"] body .project .recap .facts { background: none; padding: 0; row-gap: .5rem; }
+html:root body .project .recap .facts > div { grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; }
+html:root body .project .recap .facts dt { font: 650 1rem/1.6 var(--sans); color: var(--ink); }
+html:root body .project .recap .facts dd { font: 400 1rem/1.6 var(--sans); color: var(--ink); }
+html:root body .project .brief-txt > p,
+html:root body .project .recap-txt > p { font-size: 1rem; line-height: 1.68; }
+html:root body .project .brief-txt .kd { margin: 0 0 1rem; }
+html:root body .project .fiche h3 { font: 650 1rem/1.6 var(--sans); margin: 0 0 .35rem; }
+html:root body .project .fiche .fiche-lead { font: 400 1rem/1.68 var(--sans); letter-spacing: 0; margin: 0 0 .35rem; color: var(--ink); }
+html:root body .project .ledger dt { font-size: 1rem; }
+html:root body .project .ledger dd { font: 650 1rem/1.6 var(--sans); }
+@media (min-width: 901px) { html:root body .project .recap { grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr); } }

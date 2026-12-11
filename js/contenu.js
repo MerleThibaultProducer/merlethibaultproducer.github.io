@@ -62,7 +62,7 @@ let SITE = SITE_FR;
 const T=text=>({k:"t",text}), IMG=(src,cap="",cls="")=>({k:"img",src,cap,cls}),
       CITATION=(text,by="")=>({k:"q",text,by}), LIEN=(label,url)=>({k:"a",label,url});
 const BANDE=(num,titre,lignes)=>({k:"band",num,titre,lignes}), LIGNE=(t,m=[])=>({t,m}),
-      CHIFFRES=items=>({k:"stats",items}), FICHE=(titre,items)=>({k:"fiche",titre,items}),
+      CHIFFRES=items=>({k:"stats",items}), FICHE=(titre,items,lead="")=>({k:"fiche",titre,items,lead}),
       TABLEAU=(titre,cols,rows,plain=false)=>({k:"tbl",titre,cols,rows,plain}), SOURCES=items=>({k:"src",items});
 const ETAPES=(titre,items)=>({k:"etapes",titre,items}), SCHEMA=(nom,cap="")=>({k:"schema",nom,cap});
 const CAROUSEL=(items,cls="")=>({k:"car",items,cls});
@@ -567,7 +567,7 @@ const PROJECTS_FR = {
               T("**Le temps était la première contrainte** : environ 90 heures de travail, du 9 au 27 novembre 2026, pour produire seul le plan, le classeur Excel, le backlog Jira et un prototype jouable."),
               T("**Ma première décision a porté sur le scope** : garder le moteur, les mécaniques et une partie des assets de Reforged. L'équipe et le budget vont ainsi au contenu inédit et à son intégration."),
               T("J'ai aussi limité les cinématiques CGI à deux séquences de 90 secondes, confiées à un vendor, et l'enregistrement des voix à l'anglais. Les textes sont traduits en dix langues.")
-            ],[ FICHE("Les contraintes",["Environ 90 heures de travail au total","Un sujet donné le 9 novembre 2026, un rendu fixé au 27 novembre","Tous les deliverables à produire seul dans ce temps : présentation éditeur, équipe, planning, budget, estimation des ventes et prototype jouable"]), FICHE("Le cadre",["Un plan prévisionnel : aucun sprint n'a été joué","Un projet étudiant, sans lien avec Blizzard Entertainment"]), CHIFFRES([["2","Factions jouables : Hauts-Elfes et Nagas"],["12","Missions de campagne, six par faction"],["2","Cinématiques CGI de 90 secondes"],["2 250","Répliques enregistrées en anglais"]]) ]),
+            ],[ FICHE("Les contraintes",["Sujet donné le 9 novembre 2026, rendu le 27","Tous les deliverables produits seul dans ce temps : présentation éditeur, équipe, planning, budget, estimation des ventes et prototype jouable","Un plan prévisionnel : aucun sprint n'a été joué","Un projet étudiant, sans lien avec Blizzard Entertainment"],"Environ 90 heures de travail"), CHIFFRES([["2","Factions jouables : Hauts-Elfes et Nagas"],["12","Missions de campagne, six par faction"],["2","Cinématiques CGI de 90 secondes"],["2 250","Répliques enregistrées en anglais"]]) ]),
             LIGNE([
               CAROUSEL([["images/woth-accueil.jpg","La page d'accueil du classeur : navigation par catégorie et accès à Jira"],["images/woth-perimetre.jpg","Le scope présenté à l'éditeur : contenu inédit d'un côté, réutilisation de l'autre"],["images/woth-prototype.jpg","Le prototype Unity de la première mission des Hauts-Elfes"]])
             ])
@@ -1175,7 +1175,7 @@ const PROJECTS_EN = {
               T("**Time was the first constraint**: about 90 hours of work, from 9 to 27 November 2026, to produce on my own the plan, the Excel workbook, the Jira backlog and a playable prototype."),
               T("**My first decision was about scope**: keep the engine, the mechanics and part of the Reforged assets. The team and the budget then go to new content and its integration."),
               T("I also limited the CGI cinematics to two 90-second sequences, handed to a vendor, and voice recording to English. The text is translated into ten languages.")
-            ],[ FICHE("Constraints",["About 90 hours of work in total","A brief given on 9 November 2026, a hand-in set for 27 November","All deliverables to produce alone in that time: publisher presentation, team, schedule, budget, sales estimate and playable prototype"]), FICHE("The brief",["A forecast plan: no sprint was actually run","A student project, not affiliated with Blizzard Entertainment"]), CHIFFRES([["2","Playable factions: High Elves and Naga"],["12","Campaign missions, six per faction"],["2","90-second CGI cinematics"],["2,250","Lines recorded in English"]]) ]),
+            ],[ FICHE("Constraints",["Brief given on 9 November 2026, handed in on the 27th","Every deliverable produced alone in that time: publisher presentation, team, schedule, budget, sales estimate and playable prototype","A forecast plan: no sprint was actually run","A student project, not affiliated with Blizzard Entertainment"],"About 90 hours of work"), CHIFFRES([["2","Playable factions: High Elves and Naga"],["12","Campaign missions, six per faction"],["2","90-second CGI cinematics"],["2,250","Lines recorded in English"]]) ]),
             LIGNE([
               CAROUSEL([["images/woth-accueil.jpg","The workbook's home page: navigation by category and access to Jira"],["images/woth-perimetre.jpg","The scope presented to the publisher: new content on one side, reuse on the other"],["images/woth-prototype.jpg","The Unity prototype of the first High Elf mission"]])
             ])

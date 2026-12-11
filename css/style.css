@@ -2764,3 +2764,105 @@ html body .card .etiq { margin: .9rem 0 -.5rem; padding: 0; border: 0; border-ra
 html body .card .thumb { box-shadow: none; }
 html body .stage .card .go { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-decoration-thickness: 1px; }
 html body .project .recap .recap-txt > p { font-size: clamp(1.08rem, 1.35vw, 1.22rem); line-height: 1.6; max-width: 46rem; }
+
+/* =====================================================================
+   Pages projet, décembre 2026 : les blocs d'information prennent la forme
+   des documents d'un producer (fiche projet, brief, tableau de chiffres).
+   Pas de filets, pas de cartes : un aplat de ton, du texte, de l'échelle.
+   ===================================================================== */
+html:root body .project { --panel: color-mix(in srgb, var(--ink) 5%, transparent); }
+
+/* La catégorie est déjà dans la fiche : on ne la répète pas au-dessus du titre */
+html:root body .project h1 .h-cat { display: none; }
+
+/* Gras dans le texte : même encre que le texte, pas de couleur d'accent */
+html:root body .project .prose strong,
+html:root body .project .recap strong,
+html:root body .project .fiche strong { color: inherit; font-weight: 650; }
+
+/* --- Fiche d'ouverture --- */
+html:root body .project .recap,
+:root[data-theme="dark"] body .project .recap, html:root[data-theme="dark"] body .project .recap {
+  display: grid; grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr);
+  column-gap: clamp(2.5rem, 6vw, 6rem); align-items: start;
+  border: 0; background: none; padding: 0; border-radius: 0;
+  margin: 2.6rem 0 4.5rem;
+}
+html:root body .project .recap .facts {
+  background: var(--panel); padding: 1.35rem 1.5rem 1.45rem; margin: 0;
+  display: grid; row-gap: .7rem;
+}
+html:root body .project .recap .facts > div {
+  display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: .9rem; align-items: baseline;
+  padding: 0; border: 0;
+}
+html:root body .project .recap .facts dt { font: 400 .875rem/1.45 var(--sans); color: var(--muted); letter-spacing: 0; text-transform: none; }
+html:root body .project .recap .facts dd { margin: 0; font: 500 .95rem/1.45 var(--sans); color: var(--ink); }
+html:root body .project .recap .recap-txt { padding: 0; }
+html:root body .project .brief-txt { max-width: 44rem; }
+html:root body .project .brief-txt > p { margin: 0 0 1rem; font-size: 1.05rem; line-height: 1.62; color: var(--ink); }
+html:root body .project .brief-txt .ri { font-weight: 650; color: var(--ink); }
+html:root body .project .brief-txt .kd { margin: 1.7rem 0 1.6rem; }
+html:root body .project .brief-txt .kd-l { margin: 0 0 .35rem; font: 500 .95rem/1.4 var(--sans); color: var(--muted); }
+html:root body .project .brief-txt .kd-t {
+  margin: 0; color: var(--head);
+  font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  font-weight: 600; font-size: clamp(1.35rem, 2.1vw, 1.75rem); line-height: 1.28; letter-spacing: -.01em;
+  text-wrap: balance;
+}
+html:root body .project .recap-txt > p { font-size: clamp(1.08rem, 1.35vw, 1.22rem); line-height: 1.6; max-width: 44rem; color: var(--ink); }
+
+/* --- Encadrés (contraintes, cadre, rôles…) : un aplat, une liste simple --- */
+html:root body .project .fiche {
+  background: var(--panel); border: 0; border-radius: 0; box-shadow: none;
+  padding: 1.4rem 1.6rem 1.3rem; margin: 0 0 1.5rem;
+}
+html:root body .project .fiche h3 {
+  font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  font-size: 1.12rem; font-weight: 650; line-height: 1.3; margin: 0 0 .7rem; color: var(--head);
+}
+html:root body .project .fiche .fiche-lead {
+  margin: -.2rem 0 .9rem; color: var(--head);
+  font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  font-weight: 650; font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -.015em;
+}
+html:root body .project .fiche ul { margin: 0; padding: 0 0 0 1.05rem; list-style: square; }
+html:root body .project .fiche li { padding: 0; margin: 0 0 .45rem; position: static; }
+html:root body .project .fiche li:last-child { margin-bottom: 0; }
+html:root body .project .fiche li::before { content: none; display: none; }
+html:root body .project .fiche li::marker { color: var(--gold-d); font-size: .8em; }
+
+/* --- Chiffres : un petit tableau, comme dans un classeur --- */
+html:root body .project .ledger { margin: 0 0 1.5rem; padding: 0; }
+html:root body .project .ledger > div {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: baseline;
+  padding: .62rem .9rem;
+}
+html:root body .project .ledger > div:nth-child(odd) { background: var(--panel); }
+html:root body .project .ledger dt { font: 400 .95rem/1.45 var(--sans); color: var(--ink); }
+html:root body .project .ledger dd {
+  margin: 0; text-align: right; white-space: nowrap; color: var(--head);
+  font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif; font-weight: 650; font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  html:root body .project .recap { grid-template-columns: 1fr; row-gap: 2rem; }
+}
+@media (max-width: 560px) {
+  html:root body .project .recap .facts > div { grid-template-columns: 5.4rem minmax(0, 1fr); }
+  html:root body .project .fiche { padding: 1.15rem 1.15rem 1.1rem; }
+  html:root body .project .ledger > div { padding: .55rem .7rem; }
+}
+
+html:root body .project .recap,
+html:root[data-theme="dark"] body .project .recap { border-top: 0; }
+html:root body .project .recap .facts > div,
+html:root body .project .recap .facts > div:last-child { border: 0; padding: 0; }
+html:root body .project .brow { align-items: start; }
+@media (min-width: 901px) { html:root body .project .recap { grid-template-columns: minmax(16rem, 23rem) minmax(0, 1fr); } }
+html:root body .project .recap .facts > div { grid-template-columns: 5.6rem minmax(0, 1fr); }
+html:root body .project .ledger dt::first-letter { text-transform: uppercase; }
+@media (max-width: 900px) {
+  html:root body .project .recap, html:root[data-theme="dark"] body .project .recap { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
+}

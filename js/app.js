@@ -303,8 +303,8 @@ function blocks(list){
       case "deplie": return `<details class="fold fold-page"><summary class="btn ghost"><span class="f-show">${esc(b.voir)}</span><span class="f-hide">${esc(b.masquer)}</span></summary><div class="fold-in">${b.parties.map(l=>`<div class="brow${l.m&&l.m.length?"":" solo"}"><div class="bt">${l.titre?`<h3 class="fold-h">${esc(l.titre)}</h3>`:""}${blocks(l.t)}</div>${l.m&&l.m.length?`<div class="bm">${blocks(l.m)}</div>`:""}</div>`).join("")}</div></details>`;
       case "etapes": return `<ol class="etapes"><h3>${esc(b.titre)}</h3>${b.items.map(i=>`<li${i[2]?` class="${i[2]}"`:""}><b>${rich(i[0])}</b>${i[1]?`<span>${rich(i[1])}</span>`:""}</li>`).join("")}</ol>`;
       case "schema": return `<figure class="schema" role="img" aria-label="${esc(b.cap)}">${SCHEMAS[b.nom]()}${b.cap?`<div class="cap">${esc(b.cap)}</div>`:""}</figure>`;
-      case "stats": return `<div class="stats">${b.items.map(i=>`<div class="stat"><b>${esc(i[0])}</b><span>${esc(i[1])}</span></div>`).join("")}</div>`;
-      case "fiche": return `<div class="fiche"><h3>${esc(b.titre)}</h3><ul>${b.items.map(x=>`<li>${rich(x)}</li>`).join("")}</ul></div>`;
+      case "stats": return `<dl class="ledger">${b.items.map(i=>`<div><dt>${esc(i[1])}</dt><dd>${esc(i[0])}</dd></div>`).join("")}</dl>`;
+      case "fiche": return `<div class="fiche"><h3>${esc(String(b.titre).replace(/ · /g,", "))}</h3>${b.lead?`<p class="fiche-lead">${rich(b.lead)}</p>`:""}<ul>${b.items.map(x=>`<li>${rich(x)}</li>`).join("")}</ul></div>`;
       case "src": return `<details class="fold"><summary class="btn ghost"><span class="f-show">${q("Voir les sources","See the sources")} (${b.items.length})</span><span class="f-hide">${q("Masquer les sources","Hide the sources")}</span></summary><ol class="src">${b.items.map(i=>`<li><a href="${esc(i[1])}" target="_blank" rel="noopener">${esc(i[0])}</a></li>`).join("")}</ol></details>`;
       case "tbl": return `<table class="tbl${b.plain?" plain":""}"><caption>${esc(b.titre)}</caption><thead><tr>${b.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>typeof r==="string"?`<tr class="grp"><td colspan="${b.cols.length}">${esc(r)}</td></tr>`:`<tr>${r.map((c,i)=>`<td${(!b.plain&&i===2)?` class="${/^\+/.test(c)?"pos":"neg"}"`:""}>${b.plain&&i===0?`<b>${esc(c)}</b>`:esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
       case "img": return `<figure${b.cls?` class="${b.cls}"`:""}>${b.src?`<div class="zf" data-zoom tabindex="0" role="button" aria-label="${t("zoom")}"><img loading="lazy" decoding="async" src="${esc(b.src)}"${srcset(b.src, /pano/.test(b.cls))} alt="${esc(b.cap)}">${LENS}</div>`:`<div class="ph">${t("imgToAdd")}</div>`}${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:""}</figure>`;
@@ -330,7 +330,7 @@ function brief(p){
 function recap(p){
   const facts = Object.entries(p.infos||{}).filter(([k])=>!(p.cle&&/^R[ôo]le$/.test(k))).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(String(v).replace(/ · /g,", "))}</dd></div>`).join("");
   const lab = [q("Le défi","The challenge"),q("Mon rôle","My role"),q("Ma décision clé","My key decision"),q("Résultat","Result")];
-  const txt = p.cle ? `<dl class="cle">${p.cle.map((x,i)=>`<div${i===2?' class="cle-d"':""}><dt>${lab[i]}</dt><dd>${rich(x)}</dd></div>`).join("")}</dl>`
+  const txt = p.cle ? `<div class="brief-txt">${p.cle.map((x,i)=>i===2?`<div class="kd"><p class="kd-l">${lab[i]}</p><p class="kd-t">${rich(x)}</p></div>`:`<p><b class="ri">${lab[i]}.</b> ${rich(x)}</p>`).join("")}</div>`
                     : [].concat(p.apercu).map(x=>`<p>${rich(x)}</p>`).join("");
   return `<section class="recap">${facts?`<dl class="facts">${facts}</dl>`:""}<div class="recap-txt">${txt}</div></section>`;
 }

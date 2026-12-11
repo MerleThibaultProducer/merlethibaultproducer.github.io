@@ -44,9 +44,9 @@ function chrome(active){
   $("#h-legal").textContent = t("legal"); $("#h-contact").textContent = t("contact");
   $(".skip").textContent = t("skip"); $("#lb").setAttribute("aria-label", t("enlarged")); $("#lb button").setAttribute("aria-label", t("close"));
   $("#legal").innerHTML = `<p>${SITE.legal.map(l=>`<span>${esc(l)}</span>`).join("")}<a data-go="#/mentions" role="link" tabindex="0">${t("legalPage")}</a></p>`;
-  $("#contact").innerHTML = `<a class="social" href="mailto:${esc(SITE.email)}">${MAIL_ICON}<span>${esc(SITE.email)}</span></a>`
+  $("#contact").innerHTML = `<p class="f-name">${esc(SITE.prenom)} ${esc(SITE.nom)}<span>${esc(SITE.titre)}</span></p><p class="f-links"><a class="social" href="mailto:${esc(SITE.email)}">${MAIL_ICON}<span>${esc(SITE.email)}</span></a>`
     + `<a class="social" href="${esc(SITE.linkedin)}" target="_blank" rel="noopener" aria-label="${t("linkedin")}">${LINKEDIN_ICON}<span>LinkedIn</span></a>`
-    + `<a class="social" data-go="#/infos" role="link" tabindex="0">${CV_ICON}<span>${t("cvShort")}</span></a>`;
+    + `<a class="social" data-go="#/infos" role="link" tabindex="0">${CV_ICON}<span>${t("cvShort")}</span></a></p>`;
 }
 
 /* Compétence de la page Infos : si une page la prouve (PREUVES dans contenu.js), le texte devient un lien vers elle */
@@ -61,31 +61,32 @@ function home(){
     <div class="portrait" role="img" aria-label="${t("portrait")} ${esc(SITE.prenom)} ${esc(SITE.nom)}">${img(SITE.photo,"",SITE.prenom[0]+SITE.nom[0])}</div>
     <div class="home-txt">
       <div class="intro"><h1 class="home-h1">${esc(SITE.accueilTitre||SITE.titre)}</h1>${SITE.intro.map(p=>`<p>${rich(p)}</p>`).join("")}</div>
-      <p class="cta"><a class="btn" data-go="#/pro" role="link" tabindex="0">${t("seeProjects")}</a>${SITE.email?`<a class="btn ghost" href="mailto:${esc(SITE.email)}">${t("contactMe")}</a>`:""}</p>
+      <p class="cta"><a class="btn" data-go="#/pro" role="link" tabindex="0">${t("seeProjects")}</a>${SITE.email?`<a class="cta-mail" href="mailto:${esc(SITE.email)}">${t("contactMe")}</a>`:""}</p>
     </div>
   </section>${frise()}</div>${vitrine()}${principes()}`;
 }
 /* Frise des productions : une ligne dorée et un jalon par production */
 function frise(){
   if(typeof FRISE==="undefined") return "";
-  const en=lang==="en";
-  return `<div class="frise" role="list" aria-label="${q("Mes productions","My productions")}">${FRISE.map(j=>{
-    const inner=`<span class="fr-dot" aria-hidden="true"></span><small>${esc(en?j.when:j.quand)}</small><b>${esc(en?j.en:j.fr)}</b><span class="fr-k">${esc(en?j.metaEn:j.metaFr)}</span>`;
-    const cls="fr-j"+(j.perso?" perso":"");
-    return j.go?`<a class="${cls}" role="listitem" data-go="${esc(j.go)}" tabindex="0">${inner}</a>`:`<div class="${cls} off" role="listitem">${inner}</div>`;}).join("")}</div>
-  <p class="fr-leg"><span class="pro">${q("Projets professionnels","Professional projects")}</span><span class="perso">${q("Projets personnels","Personal projects")}</span></p>`;
+  const en=lang==="en"; let prev="";
+  const kind=j=>j.perso?q("Projet perso","Personal"):q("Promotion","Cohort");
+  return `<div class="frise frise3" role="list" aria-label="${q("Mes productions","My productions")}">${FRISE.map(j=>{
+    const d=en?j.when:j.quand, y=(d.match(/\d{4}/g)||[""]).pop(), ny=y!==prev; prev=y;
+    const inner=`${ny?`<span class="fr-y">${y}</span>`:""}<span class="fr-dot" aria-hidden="true"></span><small>${esc(d.replace(/\s*\d{4}$/,""))}<span class="vh"> ${y}</span></small><b>${esc(en?j.en:j.fr)}</b><span class="fr-k">${esc(kind(j))}, ${esc((en?j.metaEn:j.metaFr).replace(/ · /g,", "))}</span>`;
+    const cls="fr-j"+(j.perso?" perso":"")+(ny?" ny":"");
+    return j.go?`<a class="${cls}" role="listitem" data-go="${esc(j.go)}" tabindex="0">${inner}</a>`:`<div class="${cls} off" role="listitem">${inner}</div>`;}).join("")}</div>`;
 }
 /* « Ma façon de produire » : quelques principes, chacun relié à la page qui le prouve (PRINCIPES dans contenu.js) */
 function principes(){
   if(typeof PRINCIPES==="undefined") return "";
   const P = lang==="en" ? PRINCIPES.en : PRINCIPES.fr;
   return `<section class="principes" aria-labelledby="pr-h"><h2 id="pr-h">${esc(P.titre)}</h2><div class="pr-row">${P.items.map(([h,txt,go,lien])=>
-    `<div class="pr"><h3>${esc(h)}</h3><p>${rich(txt)}</p><a class="pr-go" data-go="${esc(go)}" role="link" tabindex="0">${esc(lien)}<span aria-hidden="true"> →</span></a></div>`).join("")}</div></section>`;
+    `<div class="pr"><h3>${esc(h)}</h3><p>${rich(txt)}</p><a class="pr-go" data-go="${esc(go)}" role="link" tabindex="0">${esc(lien)}</a></div>`).join("")}</div></section>`;
 }
 /* Vitrine : le montage de gameplay de tous les jeux ; la légende suit le jeu à l'écran (voir « timeupdate » plus bas) */
 function vitrineCap(i){
   const [nom,go,pf,pe]=VITRINE.jeux[i];
-  return `<a class="vt-go" href="${esc(go)}" data-go="${esc(go)}" role="link" tabindex="0"><b>${esc(nom)}</b> · ${esc(lang==="en"?pe:pf)}<span aria-hidden="true"> →</span></a>`;
+  return `<a class="vt-go" href="${esc(go)}" data-go="${esc(go)}" role="link" tabindex="0"><b>${esc(nom)}</b>, ${esc(lang==="en"?pe:pf)}</a>`;
 }
 function vitrine(){
   if(typeof VITRINE==="undefined") return "";
@@ -104,7 +105,7 @@ function cardTitle(title,cat){
 /* Ligne d'infos sous le titre, façon CV : « Producer · 4 équipes · 12 à 15 personnes » */
 function cardMeta(p){
   const v=Object.values(p.infos||{}).slice(0,2);
-  return v.length ? `<p class="cmeta"><b>${esc(v[0])}</b>${v[1]?` · ${esc(v[1])}`:""}</p>` : "";
+  return v.length ? `<p class="cmeta"><b>${esc(v[0])}</b>${v[1]?`, ${esc(v[1])}`:""}</p>` : "";
 }
 /* Texte qui apparaît au survol d'une vignette : moteur, puis quelques repères */
 const ENGINE_ICON = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M12 12l8-4.6M12 12L4 7.4M12 12v9.2"/></svg>`;
@@ -115,7 +116,7 @@ function listing(sec){
   const items = PROJECTS[sec.key].filter(p => !p.wip);   // projets wip:true masqués jusqu'à leur mise à jour
   const cards = items.map(p => `<article class="card">
     <div class="thumb${p.img?" has-img":""}" data-go="#/${sec.key}/${esc(p.id)}" role="link" tabindex="0" aria-label="${esc(p.title)}">${img(p.img,p.title,p.title[0])}${p.survol?survol(p.survol):""}</div>
-    ${p.etiq?`<span class="etiq">${p.etiq==="auto"?q("Autoformation","Self-training"):q("Exercice Game Sup","Game Sup exercise")}</span>`:""}<h3>${cardTitle(p.title,p.cat&&p.date?`${p.cat} · ${p.date}`:p.cat)}</h3>${cardMeta(p)}<p class="cdesc">${esc(p.carte||p.desc)}</p>
+    ${p.etiq?`<span class="etiq">${p.etiq==="auto"?q("Autoformation","Self-training"):q("Exercice Game Sup","Game Sup exercise")}</span>`:""}<h3>${cardTitle(p.title,p.cat&&p.date?`${p.cat}, ${p.date.charAt(0).toLowerCase()+p.date.slice(1)}`:p.cat?String(p.cat).replace(/ · (\S)/g,(m,c)=>", "+c.toLowerCase()):p.cat)}</h3>${cardMeta(p)}<p class="cdesc">${esc(p.carte||p.desc)}</p>
     <a class="go" data-go="#/${sec.key}/${esc(p.id)}" role="link" tabindex="0">${q("Voir le projet","See the project")}</a></article>`).join("");
   return `<div class="list-head"><h1>${sec.label}</h1><p class="lead">${sec.intro}</p></div>
   <div class="stage"><h2 class="sr">${q("Liste des projets","Project list")}</h2>${items.length ? `<div class="grid${items.length<=4?" few":""}${sec.key==="perso"?" exo":""}" data-n="${items.length}">${cards}</div>` : `<div class="empty">Aucun projet pour le moment.</div>`}</div>`;
@@ -328,10 +329,8 @@ function brief(p){
 }
 /* Encart d'ouverture : les infos du projet et un court texte de présentation, sur un même fond */
 function recap(p){
-  const facts = Object.entries(p.infos||{}).filter(([k])=>!(p.cle&&/^R[ôo]le$/.test(k))).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(String(v).replace(/ · /g,", "))}</dd></div>`).join("");
-  const lab = [q("Le défi","The challenge"),q("Mon rôle","My role"),q("Ma décision clé","My key decision"),q("Résultat","Result")];
-  const txt = p.cle ? `<div class="brief-txt">${p.cle.map((x,i)=>`<p${i===2?' class="kd"':""}><b class="ri">${lab[i]}.</b> ${rich(x)}</p>`).join("")}</div>`
-                    : [].concat(p.apercu).map(x=>`<p>${rich(x)}</p>`).join("");
+  const facts = Object.entries(p.infos||{}).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(String(v).replace(/ · /g,", "))}</dd></div>`).join("");
+  const txt = [].concat(p.apercu).map(x=>`<p>${rich(x)}</p>`).join("");
   return `<section class="recap">${facts?`<dl class="facts">${facts}</dl>`:""}<div class="recap-txt">${txt}</div></section>`;
 }
 /* Key arts des jeux en carrousel, avec le one-liner de chaque jeu sous l'image */
@@ -343,7 +342,7 @@ const PLAY_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="current
 const PAUSE_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>`;
 function videoBanner(p){
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const noms = (p.bandeau||[]).map(b=>b[1]).join(" · ");
+  const noms = (p.bandeau||[]).map(b=>b[1]).join(", ");
   return `<div class="bandeau bandeau-video"><video src="${esc(p.video.srcM&&matchMedia("(max-width: 760px)").matches?p.video.srcM:p.video.src)}" poster="${esc(p.video.poster)}" muted loop playsinline preload="metadata"${still?"":" autoplay"} aria-label="${q("Montage de gameplay","Gameplay montage")}${noms?" : "+esc(noms):""}"></video>${noms?`<span class="bv-cap">${esc(noms)}</span>`:""}<button type="button" class="bv-btn" data-vtoggle aria-label="${still?q("Lire la vidéo","Play the video"):q("Mettre la vidéo en pause","Pause the video")}">${still?PLAY_ICON:PAUSE_ICON}</button></div>`;
 }
 /* Titre de page : la catégorie, ou la date d'un titre « Nom – Mois année », passe en surtitre */
@@ -356,10 +355,9 @@ function detail(sec, p, prev, next){
   const infos = Object.entries(p.infos||{}).map(([k,v])=>`<li><span>${esc(k)}</span>${esc(v)}</li>`).join("");
   const link = (q,cls,lab,arrow) => q ? `<a class="${cls}" data-go="#/${sec.key}/${q.id}" role="link" tabindex="0"><small>${lab}</small><b>${esc(q.title)}</b></a>` : "";
   const side = (q,cls,ch,lab) => q ? `<a class="side ${cls}" data-go="#/${sec.key}/${q.id}" role="link" tabindex="0" aria-label="${lab} : ${esc(q.title)}" title="${esc(q.title)}">${ch}</a>` : "";
-  return `<a class="back" data-go="${sec.route}" role="link" tabindex="0">‹ ${sec.label}</a>
-  <article class="project${p.large?" large":""}"><h1>${headTitle(p)}</h1><p class="lead">${esc(p.desc)}</p>${p.video?videoBanner(p):p.bandeau?`<div class="bandeau n${p.bandeau.length}">${p.bandeau.map(([src,nom])=>`<figure><img src="${esc(src)}"${srcset(src)} alt="${esc(nom)}"><figcaption>${esc(nom)}</figcaption></figure>`).join("")}</div>`:""}
+  return `<article class="project${p.large?" large":""}"><header class="p-top"><a class="back" data-go="${sec.route}" role="link" tabindex="0">‹ ${sec.label}</a><h1>${headTitle(p)}</h1><p class="lead">${esc(p.desc)}</p>
+    ${p.apercu ? recap(p) : `${infos?`<ul class="meta">${infos}</ul>`:""}${brief(p)}`}</header>${p.video?videoBanner(p):p.bandeau?`<div class="bandeau n${p.bandeau.length}">${p.bandeau.map(([src,nom])=>`<figure><img src="${esc(src)}"${srcset(src)} alt="${esc(nom)}"><figcaption>${esc(nom)}</figcaption></figure>`).join("")}</div>`:""}
     ${p.large&&(!p.img||p.nocover)?"":`<div class="cover">${img(p.img,p.title,p.title[0])}</div>`}
-    ${p.apercu ? recap(p) : `${infos?`<ul class="meta">${infos}</ul>`:""}${brief(p)}`}
     <div class="prose">${blocks(p.contenu)}</div></article>
   <nav class="pn" aria-label="${t("others")}">${link(prev,"prev","‹ "+t("prev"))}${link(next,"next",t("next")+" ›")}</nav>
   <div class="foot-actions noprint">
@@ -395,14 +393,15 @@ const ICONES = {
   loisirs:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 2v20M3 7l9 5 9-5M3 17l9-5 9 5"/>'
 };
 const icone = k => `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[k]||""}</svg>`;
+const IC_DL=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>`, IC_EYE=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`, IC_PRINT=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>`;
 function infos(){
   const I = lang==="en" ? INFOS_EN : INFOS_FR;
-  const dl = CV_VISUAL.pdf ? `<a class="btn" href="${esc(CV_VISUAL.pdf)}" download="${esc(CV_VISUAL.filename||"MERLE_Thibault_CV_PROD.pdf")}">${t("cvDl")}</a>` : "";
-  const dlNb = CV_VISUAL.pdfNB ? `<a class="btn ghost" href="${esc(CV_VISUAL.pdfNB)}" download="${esc(CV_VISUAL.filenameNB||"MERLE_Thibault_CV_PROD_imprimable.pdf")}">${t("cvDlNb")}</a>` : "";
-  const view = CV_VISUAL.image ? `<button type="button" class="btn ghost" data-zoom data-doc><img src="${esc(CV_VISUAL.image)}" alt="${t("cvAlt")} ${esc(SITE.prenom)} ${esc(SITE.nom)}" hidden>${t("cvView")}</button>` : "";
+  const dl = CV_VISUAL.pdf ? `<a class="btn cv-dl" href="${esc(CV_VISUAL.pdf)}" download="${esc(CV_VISUAL.filename||"MERLE_Thibault_CV_PROD.pdf")}">${IC_DL}${t("cvDl")}</a>` : "";
+  const dlNb = CV_VISUAL.pdfNB ? `<a class="cv-alt" href="${esc(CV_VISUAL.pdfNB)}" download="${esc(CV_VISUAL.filenameNB||"MERLE_Thibault_CV_PROD_imprimable.pdf")}">${IC_PRINT}<span>${t("cvDlNb")}</span></a>` : "";
+  const view = CV_VISUAL.image ? `<button type="button" class="cv-alt" data-zoom data-doc><img src="${esc(CV_VISUAL.image)}" alt="${t("cvAlt")} ${esc(SITE.prenom)} ${esc(SITE.nom)}" hidden>${IC_EYE}<span>${t("cvView")}</span></button>` : "";
   const blocs = list => `<div class="skills">${list.map(b=>`<section class="skill">${b.icone?`<div class="sk-ic">${icone(b.icone)}</div>`:""}<h3>${esc(b.titre)}</h3><ul>${b.items.map(x=>`<li>${preuve(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
   return `<div class="infos-page"><h1>${t("infos")}</h1><p class="lead">${esc(I.intro)}</p>
-  <p class="cv-actions noprint">${view}${dl}${dlNb}</p>
+  <p class="cv-actions noprint">${dl}${view}${dlNb}</p>
   <section class="sk-group"><h2>${esc(I.competencesTitre)}</h2>${blocs(I.competences)}</section>
   ${I.outils?`<section class="sk-group sk-tools"><h2>${esc(I.outilsTitre)}</h2>${I.outilsIntro?`<p class="sk-intro">${esc(I.outilsIntro)}</p>`:""}<div class="tools">${I.outils.map(g=>`<section class="tool-grp"><h3>${g.icone?`<span class="sk-ic">${icone(g.icone)}</span>`:""}${esc(g.titre)}</h3><ul class="chips">${g.items.map(x=>{const [n,l]=x.split("|");return `<li>${l?`<img src="${esc(l)}" alt="" width="18" height="18">`:""}${esc(n)}</li>`}).join("")}</ul></section>`).join("")}</div></section>`:""}
   <section class="sk-group"><h2>${esc(I.autresTitre)}</h2>${blocs(I.autres)}</section>

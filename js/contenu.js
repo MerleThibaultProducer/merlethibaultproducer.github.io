@@ -285,15 +285,15 @@ const PRINCIPES = {
     ["Test early and change the game based on feedback","The playtest showed the beaver lacked gameplay: we reworked the level design to give it more room.","#/pro/projets-de-fin-d-annee-quatre-jeux-en-parallele-mai-juin-2026","End of year 2026"] ] }
 };
 const FRISE = [   // jalons de l'accueil, dans l'ordre chronologique ; perso:1 = projet personnel (en bleu) ; go vide = page pas encore publiée (jalon grisé)
-  { quand:"Janvier 2025", when:"January 2025", fr:"Marché africain", en:"African market", metaFr:"Analyse de marché", metaEn:"Market analysis", go:"#/perso/le-marche-africain-du-jeu-video-le-cas-du-nigeria", perso:1 },
+  { quand:"Janvier 2025", when:"January 2025", fr:"Marché africain", en:"African market", metaFr:"analyse de marché", metaEn:"market analysis", go:"#/perso/le-marche-africain-du-jeu-video-le-cas-du-nigeria", perso:1 },
   { quand:"Avril 2025", when:"April 2025", fr:"Castalie's Tears", en:"Castalie's Tears", metaFr:"Game Design · GDD", metaEn:"Game Design · GDD", go:"#/perso/castalie-s-tears", perso:1 },
   { quand:"Juin 2025", when:"June 2025", fr:"Fin d'année", en:"End of year", metaFr:"2 jeux · 2 équipes", metaEn:"2 games · 2 teams", go:"" },
   { quand:"Novembre 2025", when:"November 2025", fr:"Workshop Fusion", en:"Fusion Workshop", metaFr:"2 jeux · 29 personnes", metaEn:"2 games · 29 people", go:"#/pro/workshop-fusion-novembre-2025" },
   { quand:"Février 2026", when:"February 2026", fr:"Workshop Rogue‑lite", en:"Rogue‑lite Workshop", metaFr:"2 jeux · 28 personnes", metaEn:"2 games · 28 people", go:"#/pro/workshop-rogue-lite-fevrier-2026" },
-  { quand:"Mars 2026", when:"March 2026", fr:"Wyrdfall", en:"Wyrdfall", metaFr:"Budget · 48 mois", metaEn:"Budget · 48 months", go:"#/perso/wyrdfall", perso:1 },
+  { quand:"Mars 2026", when:"March 2026", fr:"Wyrdfall", en:"Wyrdfall", metaFr:"budget, 48 mois", metaEn:"budget, 48 months", go:"#/perso/wyrdfall", perso:1 },
   { quand:"Mai – juin 2026", when:"May – June 2026", fr:"Fin d'année", en:"End of year", metaFr:"4 jeux · 54 personnes", metaEn:"4 games · 54 people", go:"#/pro/projets-de-fin-d-annee-quatre-jeux-en-parallele-mai-juin-2026" },
   { quand:"Octobre 2026", when:"October 2026", fr:"Studio Jira", en:"Jira studio", metaFr:"Jira · Scrum", metaEn:"Jira · Scrum", go:"#/perso/projet-jira-et-agile-un-studio-en-mise-en-situation-octobre-2026", perso:1 },
-  { quand:"Novembre 2026", when:"November 2026", fr:"Wrath of the Highborns", en:"Wrath of the Highborns", metaFr:"Budget · Jira", metaEn:"Budget · Jira", go:"#/perso/wrath-of-the-highborns", perso:1 }
+  { quand:"Novembre 2026", when:"November 2026", fr:"Wrath of the Highborns", en:"Wrath of the Highborns", metaFr:"budget, Jira", metaEn:"budget, Jira", go:"#/perso/wrath-of-the-highborns", perso:1 }
 ];
 const PROJECTS_FR = {
   pro: [
@@ -303,7 +303,7 @@ const PROJECTS_FR = {
         infos:{ "Rôle":"Producer", "Équipe":"4 équipes de 13 à 14 personnes (54 au total)", "Durée":"27 mai – 24 juin 2026", "Outils":"Excel · PowerPoint (OneDrive) · Discord" },
         survol:{ moteur:"Unreal Engine", logo:"images/unreal-engine.png", items:["Producer","4 équipes de 13 à 14","Genres variés","4 semaines"] },
         cle:["Quatre vertical slices en quatre semaines, pour toute une promotion de 54 personnes","Seul producer des quatre jeux, avec deux référents par groupe pour le suivi au quotidien","Face à une crise de direction artistique commune aux quatre groupes, suspendre la production avec les référents pour recentrer la vision, puis organiser deux playtests communs","Quatre jeux livrés au jury à la date prévue, 93 % des 1 387 tâches terminées"],
-        apercu:"J'étais le seul producer des quatre jeux de la promotion, soit 54 personnes. En deuxième semaine, une même crise de direction artistique a touché les quatre équipes : après une pause d'une journée et demie, j'ai mis en place deux playtests communs et revu les priorités de chaque groupe. Les quatre jeux ont été livrés avec **93 % des 1 387 tâches terminées**.",
+        apercu:"J'étais le seul producer des quatre jeux de la promotion, soit 54 personnes et quatre vertical slices à livrer en quatre semaines. En deuxième semaine, la même crise de direction artistique a touché les quatre équipes. J'ai suspendu la production une journée et demie avec les référents pour recentrer la vision, puis j'ai organisé deux playtests communs et revu les priorités de chaque groupe. Les quatre jeux sont arrivés au jury à la date prévue, avec **93 % des 1 387 tâches terminées**.",
         contenu:[
           BANDE("I","Le cadre du projet",[
             LIGNE([
@@ -385,7 +385,7 @@ const PROJECTS_FR = {
         survol:{ moteur:"Unity", logo:"images/unity.svg", items:["Producer","2 équipes de 14","Rogue-lite","15 jours"] }, img:"images/rogue-thumb.jpg",
         infos:{ "Rôle":"Producer", "Équipe":"2 équipes de 14 personnes", "Durée":"2 – 20 février 2026 (15 jours ouvrés)", "Outils":"Excel · PowerPoint · Miro · Discord" },
         cle:["Deux rogue-lites jouables en 15 jours, avec une génération procédurale imposée","Seul producer des deux équipes (28 personnes), en lien avec les intervenants dans le rôle d'éditeurs","Simuler la génération procédurale de Mad Max Fury Rogue par des checkpoints, un compromis négocié avec les intervenants et validé par le jury","Deux jeux jouables de bout en bout, 94 % et 92 % des tâches terminées, sans crunch"],
-        apercu:"J'étais le producer des deux équipes de ce workshop de quinze jours, chacune chargée d'un rogue-lite en 2,5D sous Unity d'après une licence de film. Dès le premier sprint, la génération procédurale de Mad Max Fury Rogue a pris du retard : avec l'accord des intervenants, nous l'avons simulée. Grâce à des cuts préparés à l'avance, les deux jeux ont été livrés **jouables de bout en bout**.",
+        apercu:"J'ai suivi les deux équipes de ce workshop de quinze jours, 28 personnes, chacune sur un rogue-lite en 2,5D sous Unity tiré d'une licence de film. Dès le premier sprint, la génération procédurale de Mad Max Fury Rogue a pris du retard. J'ai négocié avec les intervenants de la simuler par des checkpoints, un compromis ensuite validé par le jury. Avec les cuts préparés à l'avance, les deux jeux sont arrivés **jouables de bout en bout**, sans crunch.",
         contenu:[
           BANDE("I","Le cadre du projet",[
             LIGNE([
@@ -475,7 +475,7 @@ const PROJECTS_FR = {
         survol:{ moteur:"Unreal Engine", logo:"images/unreal-engine.png", items:["Producer","2 équipes de 14 et 15","Racing · Fusion","15 jours"] }, img:"images/fusion-thumb.jpg",
         infos:{ "Rôle":"Producer", "Équipe":"2 équipes de 14 et 15 personnes", "Durée":"3 – 28 novembre 2025 (15 jours de travail)", "Outils":"Excel · Discord · Miro · PowerPoint" },
         cle:["Deux jeux de course en 15 jours, nés de la fusion d'un gameplay de référence et d'une licence imposée","Seul producer des deux équipes (29 personnes), premier workshop avec des dailies confiés aux référents","Garder le gameplay lisible : deux compétences et une ultime chez Wakfu Riders, matchmaking cut chez HellStorm","Deux vertical slices livrées, 97 % et 98 % des tâches terminées"],
-        apercu:"J'étais le producer des deux équipes de ce workshop : quinze jours pour livrer une vertical slice de jeu de course sous Unreal Engine 5, en fusionnant le gameplay d'un jeu de référence avec une licence imposée. HellStorm mêlait *Motorstorm* à *Doom*, Wakfu Riders *Street Racer* à *Wakfu*. Au jury, **97 % et 98 % des tâches** étaient terminées.",
+        apercu:"J'ai suivi les deux équipes de ce workshop : 29 personnes et quinze jours pour livrer une vertical slice de jeu de course sous Unreal Engine 5. Chaque jeu fusionnait le gameplay d'une référence avec une licence imposée : HellStorm mêlait *Motorstorm* à *Doom*, Wakfu Riders *Street Racer* à *Wakfu*. Pour garder le gameplay lisible, nous avons limité Wakfu Riders à deux compétences et une ultime, et coupé le matchmaking de HellStorm. C'était aussi mon premier workshop avec des dailies confiés aux référents. Au jury, **97 % et 98 % des tâches** étaient terminées.",
         contenu:[
           BANDE("I","Le cadre du projet",[
             LIGNE([
@@ -554,12 +554,12 @@ const PROJECTS_FR = {
   ],
   perso: [
     P({ date:"Novembre 2026", survol:{ items:["Producer","Extension RTS · 36 personnes","12 mois de production","Excel · Jira"] }, cat:"Gestion de production", title:"Wrath of the Highborns", large:true, nocover:true,
-        desc:"Le plan de production d'une extension fictive de Warcraft III: Reforged : scope, équipe, budget, backlog Jira, risques et break-even.",
+        desc:"Le plan de production d'une extension fictive de Warcraft III: Reforged : scope, équipe, budget, backlog Jira, risques et break-even.",
         carte:"Douze mois, 36 personnes et 3,92 M€ pour une extension fictive de Warcraft III, planifiée dans Excel et Jira.",
         img:"images/woth-vignette.jpg", etiq:"exo",
         infos:{ "Rôle":"Producer", "Cadre":"Gestion de production · Game Sup, 3e année", "Date":"Novembre 2026", "Projet":"Custom DLC Warcraft III", "Outils":"Excel · Jira · Unity · Claude", "Deliverables":"Planning · Équipe · Budget · Backlog Jira · Risk Register · Estimation des ventes · Prototype Unity" },
         cle:["Planifier et chiffrer en 90 heures environ les douze mois de production d'une extension de Warcraft III: Reforged, avec deux factions jouables et deux campagnes","Producer d'un studio fictif de 36 personnes, seul auteur du planning, du budget et du backlog","Réutiliser le moteur, les mécaniques et une partie des assets de Reforged, pour mettre l'équipe et le budget sur le contenu inédit","Un budget de 3,92 M€ dont 10 % de contingency, 130 Stories dans Jira et un break-even à 269 000 ventes"],
-        apercu:"J'ai conçu seul le plan de production de Wrath of the Highborns, une extension fictive de Warcraft III: Reforged : deux factions, deux campagnes, douze mois et 36 personnes. Résultat : **un budget de 3,92 M€**, 130 Stories dans Jira, quinze risques suivis et un break-even à 269 000 ventes.",
+        apercu:"J'ai construit seul, en 90 heures environ, le plan de production de Wrath of the Highborns, une extension fictive de Warcraft III: Reforged : deux factions, deux campagnes, douze mois de production et 36 personnes. J'ai choisi de réutiliser le moteur, les mécaniques et une partie des assets de Reforged, pour concentrer l'équipe et le budget sur le contenu inédit. Le plan aboutit à **un budget de 3,92 M€**, dont 10 % de contingency, avec 130 Stories dans Jira et un break-even à 269 000 ventes.",
         contenu:[
           BANDE("I","Le cadre et le scope",[
             LIGNE([
@@ -691,7 +691,7 @@ const PROJECTS_FR = {
         img:"images/jira-vignette.jpg", etiq:"auto",
         infos:{ "Rôle":"Producer (mise en situation, mené seul)", "Projet":"Action-RPG AA fictif · 15 personnes + 4 vendors", "Outils":"Jira · JQL", "Période":"Octobre 2026", "Temps de travail":"20 h environ", "Formation":"Agile with Atlassian Jira · Atlassian, via Coursera" },
         cle:["Organiser dans Jira la production d'un action-RPG AA de 15 personnes et quatre vendors, avec une offre gratuite limitée à 10 utilisateurs","Producer d'un studio fictif, seul à jouer tous les rôles, en parallèle de la certification Agile with Atlassian Jira","Engager les squads prudemment (21 et 13 points) après avoir repéré deux bottlenecks, et ouvrir sur ces constats un Risk Register","Un sprint simulé par squad : onze bugs résolus, sept risques suivis et un contrôle des données à zéro"],
-        apercu:"Pour apprendre Jira sur un cas réaliste, j'ai organisé seul la production fictive d'un **action-RPG AA** de 15 personnes et quatre vendors, sur le modèle de Kena: Bridge of Spirits, puis je l'ai éprouvée par un sprint simulé.",
+        apercu:"Pour apprendre Jira sur un cas réaliste, en parallèle de la certification Agile with Atlassian Jira, j'ai organisé seul la production fictive d'un **action-RPG AA** de 15 personnes et quatre vendors, sur le modèle de Kena: Bridge of Spirits. J'y ai repéré deux bottlenecks, j'ai engagé les squads prudemment (21 et 13 points) et j'ai ouvert un Risk Register sur ces constats. Un sprint simulé par squad a ensuite servi de test : onze bugs résolus et sept risques suivis.",
         contenu:[
           BANDE("I","Le cadre du projet",[
             LIGNE([
@@ -764,7 +764,7 @@ const PROJECTS_FR = {
         P({ date:"Mars 2026", survol:{ items:["Producer","Jeu AA · 42 personnes","48 mois de production","Excel · Coda · ClickUp"] }, cat:"Gestion de production", title:"Wyrdfall", nocover:true, desc:"Dossier de production d'un jeu AA de 48 mois : équipe, budget, planning, estimation des ventes et break-even.", carte:"L'équipe, le budget et le break-even d'un jeu AA fictif sur 48 mois.", large:true,   // large:true = page en bandes
         img:"images/wyrdfall-vignette.jpg", etiq:"exo",
         infos:{ "Rôle":"Producer", "Cadre":"Gestion de production · Game Sup", "Date":"Mars 2026", "Projet":"AA · 42 personnes au pic", "Outils":"Excel · Coda · ClickUp", "Temps de travail":"20 h sur 90 h (épreuve entière)", "Deliverables":"Équipe · Planning · Budget · Market Analysis" },
-        apercu:"Pour cet exercice, j'étais le producer de Wyrdfall, un jeu AA fictif, de la composition de l'équipe jusqu'au break-even. Résultat : **un budget de 9 M€ sur 48 mois**, un break-even vers 451 000 ventes et deux scénarios de ROI, dans un fichier Excel qui se met à jour en un clic.",
+        apercu:"Pour cet exercice, j'étais le producer de Wyrdfall, un jeu AA fictif, de la composition de l'équipe jusqu'au break-even. Tout tient dans un fichier Excel qui se met à jour en un clic : **un budget de 9 M€ sur 48 mois**, un break-even vers 451 000 ventes et deux scénarios de ROI.",
         contenu:[
           BANDE("I","Le sujet et mon rôle",[
             LIGNE([
@@ -815,7 +815,7 @@ const PROJECTS_FR = {
         desc:"Le Game Design Document d'un RPG au tour par tour d'inspiration mythologique, de la boucle de jeu jusqu'à un niveau de Narrative Design.", carte:"Le Game Design Document d'un RPG mythologique au tour par tour : boucle de jeu, systèmes et leur incarnation dans le récit.",
         img:CT.thumb, etiq:"exo",
         infos:{ "Rôle":"Auteur du GDD", "Cadre":"Game Design · Game Sup", "Date":"Avril 2025", "Temps de travail":"90 h", "Deliverable":"Game Design Document · 67 pages" },
-        apercu:"Pour cet exercice de Game Design, je devais concevoir un jeu autour d'une créature mythique d'un pays imposé, la Grèce. J'ai écrit le GDD de Castalie's Tears, un RPG au tour par tour, du concept à un niveau complet, avec une exigence : que **chaque mécanique ait un sens dans le récit**.",
+        apercu:"Pour cet exercice de Game Design, je devais concevoir un jeu autour d'une créature mythique d'un pays imposé, la Grèce. J'ai écrit le GDD de Castalie's Tears, un RPG au tour par tour, du concept jusqu'à un niveau complet, en veillant à ce que **chaque mécanique ait un sens dans le récit**.",
         contenu:[
           BANDE("I","L'idée et le concept",[
             LIGNE([
@@ -862,7 +862,7 @@ const PROJECTS_FR = {
         desc:"Une étude du marché africain du jeu vidéo à travers le Nigéria, où le mobile et le public local dessinent un modèle à part, encore freiné par les infrastructures.", carte:"Un marché porté par le mobile et le public local, encore freiné par les infrastructures.",
         img:NG.thumb, etiq:"exo",
         infos:{ "Rôle":"Auteur de l'étude", "Cadre":"Culture vidéoludique · Game Sup", "Date":"Janvier 2025 · sources vérifiées en octobre 2026", "Deliverable":"Présentation PowerPoint · 30 diapositives" },
-        apercu:"Pour cet exercice de culture vidéoludique, j'ai étudié un marché que je ne connaissais pas, le jeu vidéo africain, à travers le Nigéria et en recoupant mes sources. J'y ai trouvé un modèle mobile et local, freiné par les infrastructures. Ma conclusion : budget, calendrier, plateforme et mode de paiement **se décident ensemble**.",
+        apercu:"Pour cet exercice de culture vidéoludique, j'ai étudié un marché que je ne connaissais pas, le jeu vidéo africain, à travers le Nigéria et en recoupant mes sources. J'y ai trouvé un modèle surtout mobile et local, freiné par les infrastructures. J'en ai conclu que, sur ce marché, budget, calendrier, plateforme et mode de paiement **se décident ensemble**.",
         contenu:[
           BANDE("I","Problématique et angle d'étude",[
             LIGNE([
@@ -913,7 +913,7 @@ const PROJECTS_EN = {
         infos:{ "Role":"Producer", "Team":"4 teams of 13 to 14 people (54 in total)", "Duration":"27 May – 24 June 2026", "Tools":"Excel · PowerPoint (OneDrive) · Discord" },
         survol:{ moteur:"Unreal Engine", logo:"images/unreal-engine.png", items:["Producer","4 teams of 13 to 14","Varied genres","4 weeks"] },
         cle:["Four vertical slices in four weeks, for a whole class of 54 people","Sole producer of the four games, with two leads per group for day-to-day tracking","Facing an art direction crisis shared by all four groups, pausing production with the leads to refocus the vision, then organising two joint playtests","Four games delivered to the jury on schedule, 93% of the 1,387 tasks completed"],
-        apercu:"I was the only producer for the class's four games, 54 people in all. In the second week, the same art direction crisis hit all four teams: after a day-and-a-half pause, I set up two shared playtests and reset each group's priorities. All four games were delivered with **93% of the 1,387 tasks completed**.",
+        apercu:"I was the only producer for the class's four games: 54 people and four vertical slices to deliver in four weeks. In the second week, the same art direction crisis hit all four teams. I paused production for a day and a half with the leads to refocus the vision, then set up two shared playtests and reset each group's priorities. All four games reached the jury on schedule, with **93% of the 1,387 tasks completed**.",
         contenu:[
           BANDE("I","The project framework",[
             LIGNE([
@@ -994,7 +994,7 @@ const PROJECTS_EN = {
         survol:{ moteur:"Unity", logo:"images/unity.svg", items:["Producer","2 teams of 14","Rogue-lite","15 days"] }, 
         infos:{ "Role":"Producer", "Team":"2 teams of 14 people", "Duration":"2 – 20 February 2026 (15 working days)", "Tools":"Excel · PowerPoint · Miro · Discord" },
         cle:["Two playable rogue-lites in 15 days, with mandatory procedural generation","Sole producer of both teams (28 people), working with the instructors acting as publishers","Simulating Mad Max Fury Rogue's procedural generation with checkpoints, a compromise negotiated with the instructors and approved by the jury","Both games playable from start to finish, 94% and 92% of tasks completed, with no crunch"],
-        apercu:"I was the producer for both teams in this fifteen-day workshop, each making a 2.5D rogue-lite in Unity based on a film licence. From the first sprint, Mad Max Fury Rogue's procedural generation fell behind: with the instructors' agreement, we simulated it. Thanks to cuts prepared in advance, both games were delivered **playable from start to finish**.",
+        apercu:"I looked after both teams in this fifteen-day workshop, 28 people, each making a 2.5D rogue-lite in Unity based on a film licence. From the first sprint, Mad Max Fury Rogue's procedural generation fell behind. I negotiated with the instructors to simulate it with checkpoints, a compromise the jury then approved. With cuts prepared in advance, both games ended up **playable from start to finish**, with no crunch.",
         contenu:[
           BANDE("I","The project framework",[
             LIGNE([
@@ -1084,7 +1084,7 @@ const PROJECTS_EN = {
         survol:{ moteur:"Unreal Engine", logo:"images/unreal-engine.png", items:["Producer","2 teams of 14 and 15","Racing · Fusion","15 days"] }, 
         infos:{ "Role":"Producer", "Team":"2 teams of 14 and 15 people", "Duration":"3 – 28 November 2025 (15 working days)", "Tools":"Excel · Discord · Miro · PowerPoint" },
         cle:["Two racing games in 15 days, born from fusing a reference gameplay with an assigned licence","Sole producer of both teams (29 people), my first workshop with dailies handed to the leads","Keeping the gameplay readable: two skills and an ultimate on Wakfu Riders, matchmaking cut on HellStorm","Two vertical slices delivered, 97% and 98% of tasks completed"],
-        apercu:"I was the producer for both teams in this workshop: fifteen days to deliver a vertical slice of a racing game in Unreal Engine 5, fusing a reference game's gameplay with an assigned licence. HellStorm mixed *Motorstorm* with *Doom*, Wakfu Riders *Street Racer* with *Wakfu*. At the jury, **97% and 98% of tasks** were complete.",
+        apercu:"I looked after both teams in this workshop: 29 people and fifteen days to deliver a vertical slice of a racing game in Unreal Engine 5. Each game fused a reference game's gameplay with an assigned licence: HellStorm mixed *Motorstorm* with *Doom*, Wakfu Riders *Street Racer* with *Wakfu*. To keep the gameplay readable, we limited Wakfu Riders to two skills and an ultimate, and cut HellStorm's matchmaking. It was also my first workshop with dailies handed to the leads. At the jury, **97% and 98% of tasks** were complete.",
         contenu:[
           BANDE("I","The project framework",[
             LIGNE([
@@ -1167,7 +1167,7 @@ const PROJECTS_EN = {
         carte:"Twelve months, 36 people and €3.92M for a fictional Warcraft III expansion, planned in Excel and Jira.",
         infos:{ "Role":"Producer", "Context":"Production management · Game Sup, 3rd year", "Date":"November 2026", "Project":"Warcraft III Custom DLC", "Tools":"Excel · Jira · Unity · Claude", "Deliverables":"Schedule · Team · Budget · Jira backlog · Risk register · Sales estimate · Unity prototype" },
         cle:["Planning and costing, in about 90 hours, the twelve months of production of a Warcraft III: Reforged expansion with two playable factions and two campaigns","Producer of a fictional 36-person studio, sole author of the schedule, the budget and the backlog","Reusing the engine, the mechanics and part of the Reforged assets, to put the team and the budget on new content","A €3.92M budget including a 10% contingency, 130 Stories in Jira and break-even at 269,000 sales"],
-        apercu:"I built the production plan for Wrath of the Highborns on my own. It is a fictional Warcraft III: Reforged expansion: two factions, two campaigns, twelve months and 36 people. The result: **a €3.92M budget**, 130 Stories in Jira, fifteen tracked risks and break-even at 269,000 sales.",
+        apercu:"I built the production plan for Wrath of the Highborns on my own, in about 90 hours. It is a fictional Warcraft III: Reforged expansion: two factions, two campaigns, twelve months of production and 36 people. I chose to reuse the engine, the mechanics and part of the Reforged assets, so the team and the budget could go to new content. The plan comes to **a €3.92M budget**, including a 10% contingency, with 130 Stories in Jira and break-even at 269,000 sales.",
         contenu:[
           BANDE("I","The brief and the scope",[
             LIGNE([
@@ -1298,7 +1298,7 @@ const PROJECTS_EN = {
         carte:"A fictional studio run in Jira with Scrum: sprints, bugs, risks and automations.",
         infos:{ "Role":"Producer (simulation, run solo)", "Project":"Fictional AA action-RPG · 15 people + 4 vendors", "Tools":"Jira · JQL", "Period":"October 2026", "Workload":"About 20 hours", "Training":"Agile with Atlassian Jira · Atlassian, via Coursera" },
         cle:["Organising the production of an AA action-RPG with 15 people and four vendors in Jira, on a free plan limited to 10 users","Producer of a fictional studio, playing every role alone, alongside the Agile with Atlassian Jira certification","Committing the squads cautiously (21 and 13 points) after spotting two bottlenecks, and opening the risk register on those findings","One simulated sprint per squad: eleven bugs resolved, seven risks tracked and a data check at zero"],
-        apercu:"To learn Jira on a realistic case, I single-handedly set up the fictional production of an **AA action-RPG** with 15 people and four vendors, modelled on Kena: Bridge of Spirits, then tested it through a simulated sprint.",
+        apercu:"To learn Jira on a realistic case, alongside the Agile with Atlassian Jira certification, I set up on my own the fictional production of an **AA action-RPG** with 15 people and four vendors, modelled on Kena: Bridge of Spirits. I spotted two bottlenecks, committed the squads cautiously (21 and 13 points) and opened a risk register on those findings. One simulated sprint per squad then served as the test: eleven bugs resolved and seven risks tracked.",
         contenu:[
           BANDE("I","The project framework",[
             LIGNE([
@@ -1370,7 +1370,7 @@ const PROJECTS_EN = {
         ] }),
     P({ date:"March 2026", survol:{ items:["Producer","AA game · 42 people","48-month production","Excel · Coda · ClickUp"] }, cat:"Production management", title:"Wyrdfall", desc:"Production plan for a 48-month AA game: team, budget, schedule, sales estimate and break-even point.", carte:"The team, budget and break-even point of a fictional 48-month AA game.", 
         infos:{ "Role":"Producer", "Context":"Production management · Game Sup", "Date":"March 2026", "Project":"AA · 42 people at peak", "Tools":"Excel · Coda · ClickUp", "Workload":"20 hours out of 90 (whole assignment)", "Deliverables":"Team · Planning · Budget · Market Analysis" },
-        apercu:"For this exercise, I was the producer of Wyrdfall, a fictional AA game, from building the team to the break-even point. The result: **a €9M budget over 48 months**, break-even at around 451,000 sales and two ROI scenarios, in an Excel file that updates in one click.",
+        apercu:"For this exercise, I was the producer of Wyrdfall, a fictional AA game, from building the team to the break-even point. It all sits in an Excel file that updates in one click: **a €9M budget over 48 months**, break-even at around 451,000 sales and two ROI scenarios.",
         contenu:[
           BANDE("I","The brief and my role",[
             LIGNE([
@@ -1420,7 +1420,7 @@ const PROJECTS_EN = {
     P({ date:"April 2025", survol:{ items:["Author of the GDD","Turn-based RPG","90 hours","67 pages"] }, cat:"Game Design and Narrative Design", title:"Castalie's Tears", 
         desc:"The Game Design Document for a mythology-inspired turn-based RPG, from the core loop to a Narrative Design level.", carte:"The Game Design Document for a turn-based mythological RPG: core loop, systems and their embodiment in the story.",
         infos:{ "Role":"Author of the GDD", "Context":"Game Design · Game Sup", "Date":"April 2025", "Workload":"90 hours", "Deliverable":"Game Design Document · 67 pages" },
-        apercu:"For this Game Design exercise, I had to design a game around a mythical creature from an assigned country, Greece. I wrote the GDD for Castalie's Tears, a turn-based RPG, from the concept to a complete level, with one requirement: **every mechanic must make sense in the story**.",
+        apercu:"For this Game Design exercise, I had to design a game around a mythical creature from an assigned country, Greece. I wrote the GDD for Castalie's Tears, a turn-based RPG, from the concept to a complete level, making sure **every mechanic makes sense in the story**.",
         contenu:[
           BANDE("I","The idea and the concept",[
             LIGNE([
@@ -1466,7 +1466,7 @@ const PROJECTS_EN = {
     P({ date:"January 2025", survol:{ items:["Author of the study","Market analysis","Source cross-checking","30 slides"] }, cat:"Market analysis", title:"The African Video Game Market: The Case of Nigeria", 
         desc:"A study of the African video game market through Nigeria, where mobile and local audiences shape a model of its own, still held back by infrastructure.", carte:"A market driven by mobile and local audiences, still held back by infrastructure.",
         infos:{ "Role":"Author of the study", "Context":"Video game culture · Game Sup", "Date":"January 2025 · sources checked in October 2026", "Deliverable":"PowerPoint presentation · 30 slides" },
-        apercu:"For this video game culture exercise, I studied a market I did not know, African video games, through Nigeria and by cross-checking my sources. I found a mobile, local model, held back by infrastructure. My conclusion: budget, schedule, platform and payment method **are decided together**.",
+        apercu:"For this video game culture exercise, I studied a market I did not know, African video games, through Nigeria and by cross-checking my sources. I found a mostly mobile, local model, held back by infrastructure. My conclusion was that, in this market, budget, schedule, platform and payment method **are decided together**.",
         contenu:[
           BANDE("I","Research question and approach",[
             LIGNE([

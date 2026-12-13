@@ -2353,7 +2353,7 @@ html body .hero .cta .btn.ghost:hover { border-color: #fff; background: rgba(255
 
 /* 3. Frise des productions : jalons sur une ligne dorée */
 /* Frise : un jalon par projet ; la ligne est tracée par chaque jalon, pour suivre leur nombre et le défilement sur téléphone */
-:root { --perso: #8EC1F0; }
+:root { --perso: #FFFFFF; }   /* frise : projets perso en blanc, promotions en glacier */
 .frise { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: calc(clamp(2.25rem, 4vw, 3rem) + 18px); }
 /* la ligne continue en pointillés jusqu'aux bords de l'écran */
 .frise::before, .frise::after { content: ""; position: absolute; top: 7px; height: 2px; width: calc((100vw - 100%) / 2); background: repeating-linear-gradient(to right, rgba(255,255,255,.35) 0 5px, transparent 5px 11px); pointer-events: none; }

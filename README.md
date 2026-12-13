@@ -9,17 +9,20 @@ https://merlethibaultproducer.github.io
 index.html                     la page (structure, aperçu de partage, polices)
 favicon.svg                    icône de l'onglet
 css/style.css                  mise en forme (couleurs et polices en variables dans :root)
-fonts/                         police des titres (Bricolage Grotesque, licence OFL)
+fonts/                         polices WOFF2 (Bricolage Grotesque pour les titres, Inter pour le texte, licence OFL)
+404.html, css/404.css           page affichée pour une adresse inconnue
+sitemap.xml, robots.txt        liste des pages pour les moteurs de recherche
 js/contenu.js                  ✏️ TOUT LE CONTENU : textes FR/EN, projets, CV, mentions légales
 js/app.js                      fonctionnement (navigation, langues, affichage) – rien à modifier
 images/                        photos, vignettes et illustrations des projets
-images/apercu-partage-v2.jpg      image affichée quand le lien est partagé (LinkedIn, Discord…)
+images/apercu-partage-v3.jpg      image affichée quand le lien est partagé (LinkedIn, Discord…)
 cv/MERLE_Thibault_CV_PROD_v9.pdf     CV couleur proposé au téléchargement
 cv/MERLE_Thibault_CV_PROD_v9_NB.pdf  CV noir et blanc, pour l'impression
-cv/cv-apercu-v9.jpg                  aperçu du CV affiché sur la page Infos
+cv/cv-apercu-v9.jpg                  aperçu du CV, ouvert en grand au clic
+cv/cv-apercu-v9-vignette.jpg         le même en 600 px, affiché sur la page Infos
 outils/images-mobiles.py             crée les versions légères des images (-m) et js/images-m.js
 outils/verifier.py                   vérifie toutes les pages (voir plus bas)
-outils/pages-partage.py              crée les pages de partage des projets (projets/)
+outils/pages-partage.py              crée les pages de partage des projets (projets/) ; ajoutez la nouvelle page à sitemap.xml
 ```
 
 ## Modifier le site
@@ -27,7 +30,7 @@ outils/pages-partage.py              crée les pages de partage des projets (pro
 - **Un texte** : ouvrez `js/contenu.js`, cherchez la phrase et modifiez-la (en français puis en anglais).
 - **Une image** : déposez le nouveau fichier dans `images/` et indiquez son chemin dans `js/contenu.js`,
   ou remplacez un fichier existant en gardant le même nom.
-- **Le CV** : ajoutez les nouveaux PDF (couleur et noir et blanc) et l'aperçu sous un **nouveau nom** (ex. `_v10`), puis mettez à jour `image`, `pdf` et `pdfNB` dans `CV_VISUAL` (js/contenu.js). Un nouveau nom évite que les navigateurs gardent l'ancienne version en cache. Les fichiers téléchargés gardent les noms définis dans `filename` et `filenameNB`.
+- **Le CV** : ajoutez les nouveaux PDF (couleur et noir et blanc) et l'aperçu sous un **nouveau nom** (ex. `_v10`), ainsi que la vignette de 600 px, puis mettez à jour `image`, `vignette`, `pdf` et `pdfNB` dans `CV_VISUAL` (js/contenu.js). Un nouveau nom évite que les navigateurs gardent l'ancienne version en cache. Les fichiers téléchargés gardent les noms définis dans `filename` et `filenameNB`.
 - **L'accueil** : dans `js/contenu.js`, `VITRINE` décrit le montage vidéo des jeux (`videos/accueil-montage.mp4`) : chaque jeu y dure `seg` secondes, dans l'ordre de `jeux`, et la légende mène à sa page. `FRISE` liste les jalons de la frise (un `go` vide grise le jalon tant que la page n'est pas publiée).
 - **La vignette, le bandeau et les réglages d'un projet** (`img`, `bandeau`, `video`, `large`, `nocover`, `wip`, `etiq`) s'écrivent seulement dans la version française : la version anglaise les reprend. Les deux listes doivent garder les projets dans le même ordre.
 - **Une nouvelle image** : lancez `python3 outils/images-mobiles.py` pour créer sa version légère pour téléphone.

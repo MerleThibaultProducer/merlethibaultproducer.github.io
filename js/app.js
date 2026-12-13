@@ -63,7 +63,7 @@ function preuve(x){
 function home(){
   /* Accueil : titre, présentation et photo, puis le montage des jeux, puis la frise */
   return `<div class="hero"><section class="home-intro">
-    <div class="portrait" role="img" aria-label="${t("portrait")} ${esc(SITE.prenom)} ${esc(SITE.nom)}">${img(SITE.photo,"",SITE.prenom[0]+SITE.nom[0])}</div>
+    <div class="portrait" role="img" aria-label="${t("portrait")} ${esc(SITE.prenom)} ${esc(SITE.nom)}">${SITE.photoM ? `<img src="${esc(SITE.photo)}" srcset="${esc(SITE.photoM)} 600w, ${esc(SITE.photo)} 800w" sizes="(max-width: 700px) 190px, 490px" alt="">` : img(SITE.photo,"",SITE.prenom[0]+SITE.nom[0])}</div>
     <div class="home-txt">
       <div class="intro"><h1 class="home-h1">${esc(SITE.accueilTitre||SITE.titre)}</h1>${SITE.intro.map(p=>`<p>${rich(p)}</p>`).join("")}</div>
       <p class="cta"><a class="btn" data-go="#/pro" role="link" tabindex="0">${t("seeProjects")}</a>${SITE.email?`<a class="cta-mail" href="mailto:${esc(SITE.email)}">${t("contactMe")}</a>`:""}</p>
@@ -405,7 +405,7 @@ function infos(){
   const I = lang==="en" ? INFOS_EN : INFOS_FR;
   const dl = CV_VISUAL.pdf ? `<a class="btn cv-dl" href="${esc(CV_VISUAL.pdf)}" download="${esc(CV_VISUAL.filename||"MERLE_Thibault_CV_PROD.pdf")}">${IC_DL}${t("cvDl")}</a>` : "";
   const dlNb = CV_VISUAL.pdfNB ? `<a class="cv-alt" href="${esc(CV_VISUAL.pdfNB)}" download="${esc(CV_VISUAL.filenameNB||"MERLE_Thibault_CV_PROD_imprimable.pdf")}">${IC_PRINT}<span>${t("cvDlNb")}</span></a>` : "";
-  const view = CV_VISUAL.image ? `<button type="button" class="cv-thumb noprint" data-zoom data-doc><img src="${esc(CV_VISUAL.image)}" alt="${t("cvAlt")} ${esc(SITE.prenom)} ${esc(SITE.nom)}"><span>${IC_EYE}${t("cvView")}</span></button>` : "";
+  const view = CV_VISUAL.image ? `<button type="button" class="cv-thumb noprint" data-zoom data-doc><img src="${esc(CV_VISUAL.vignette||CV_VISUAL.image)}" data-full="${esc(CV_VISUAL.image)}" alt="${t("cvAlt")} ${esc(SITE.prenom)} ${esc(SITE.nom)}"><span>${IC_EYE}${t("cvView")}</span></button>` : "";
   const blocs = list => `<div class="skills">${list.map(b=>`<section class="skill">${b.icone?`<div class="sk-ic">${icone(b.icone)}</div>`:""}<h3>${esc(b.titre)}</h3><ul>${b.items.map(x=>`<li>${preuve(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
   return `<div class="infos-page"><header class="hero infos-top"><h1>${esc(I.titre||t("infos"))}</h1><p class="lead">${esc(I.intro)}</p>
   <p class="cv-actions cta noprint">${dl}${dlNb}</p>${view}</header>
@@ -431,7 +431,7 @@ function reveal(){
 }
 const LB=$("#lb");
 let lbFrom=null;
-function openLB(f){lbFrom=f;const im=f.querySelector("img");LB.querySelector("img").src=im.src;LB.querySelector("p").textContent=im.alt||"";LB.classList.toggle("doc",f.hasAttribute("data-doc"));LB.scrollTop=0;LB.classList.add("on");LB.querySelector("button").focus();}
+function openLB(f){lbFrom=f;const im=f.querySelector("img");LB.querySelector("img").src=im.dataset.full||im.src;LB.querySelector("p").textContent=im.alt||"";LB.classList.toggle("doc",f.hasAttribute("data-doc"));LB.scrollTop=0;LB.classList.add("on");LB.querySelector("button").focus();}
 function closeLB(){LB.classList.remove("on");if(lbFrom){lbFrom.focus({preventScroll:true});lbFrom=null;}}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-zoom]");if(f){openLB(f);return;}if(LB.classList.contains("on"))closeLB();});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-car]");if(!b)return;const tr=b.closest(".car").querySelector(".car-track"),n=tr.children.length,st=n>1?tr.children[1].offsetLeft-tr.children[0].offsetLeft:1;let i=(Math.round(tr.scrollLeft/st)+ +b.dataset.car+n)%n;tr.scrollTo({left:i*st,behavior:"smooth"});});

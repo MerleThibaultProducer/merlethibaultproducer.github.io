@@ -2093,9 +2093,9 @@ html body .band .fiche li {
 }
 @font-face {
   font-family: "Bricolage Grotesque";
-  src: url("../fonts/BricolageGrotesque.woff") format("woff");
-  font-weight: 200 800;
-  font-stretch: 75% 100%;
+  src: url("../fonts/BricolageGrotesque.woff2") format("woff2");   /* allégée : graisses 600-800, largeur 100 %, caractères du site */
+  font-weight: 600 800;
+  font-stretch: 100%;
   font-display: swap;
 }
 :root {
@@ -2148,8 +2148,8 @@ body.page-home main { position: relative; isolation: isolate; overflow: hidden; 
 /* Catégorie des exercices au-dessus du titre de la page */
 .project h1 .h-cat { margin-bottom: .5rem; font: 600 clamp(.85rem,1.1vw,1rem)/1.3 var(--sans); color: var(--acc-d); }
 /* Inter hébergée sur le site (plus de connexion à Google Fonts) · licence : fonts/OFL-Inter.txt */
-@font-face { font-family: "Inter"; src: url("../fonts/Inter.woff") format("woff"); font-weight: 400 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("../fonts/Inter-Italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
 /* ===================================================================
    Refonte d'octobre 2026 : accueil, typographie des pages projet, finitions

@@ -1,0 +1,13 @@
+/* Page 404 (servie par GitHub Pages pour toute adresse inconnue) : mêmes polices et couleurs que le site */
+@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/BricolageGrotesque.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+html { font-size: clamp(16.5px, .25vw + 14.4px, 18px); }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #1A3563; color: #E7ECF4; font: 400 1rem/1.6 Inter, system-ui, sans-serif; }
+main { width: min(40rem, 100% - 2.5rem); padding: 3rem 0; }
+.code { margin: 0; font: 800 clamp(5rem, 16vw, 9rem)/.9 "Bricolage Grotesque", Inter, sans-serif; color: #9FD4F5; letter-spacing: -.04em; }
+h1 { margin: 1.2rem 0 1rem; font: 700 clamp(1.8rem, 4vw, 2.6rem)/1.1 "Bricolage Grotesque", Inter, sans-serif; color: #fff; letter-spacing: -.02em; }
+p { margin: 0 0 .6rem; max-width: 34rem; }
+p[lang] { color: rgba(231,236,244,.8); }
+.btn { display: inline-block; margin-top: 1.6rem; padding: .85rem 1.4rem; background: #9FD4F5; color: #0B1A33; font-weight: 600; text-decoration: none; }
+.btn:hover { background: #C4E6FA; }
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

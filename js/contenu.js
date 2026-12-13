@@ -1550,6 +1550,7 @@ const PREUVES = {
   nigeria:["#/perso/le-marche-africain-du-jeu-video-le-cas-du-nigeria","Nigéria","Nigeria"]
 };
 const INFOS_FR = {
+  titre: "De l'anthropologie à la production de jeux vidéo",   // grand titre de la page Infos
   intro: "Après un master d'anthropologie religieuse à l'École Pratique des Hautes Études, j'ai cherché un métier au contact des gens, où l'on avance en équipe. Je l'ai trouvé dans la production de jeux vidéo, que j'étudie à Game Sup depuis 2023. De la recherche, je garde le goût des sources et de l'écrit.",
   competencesTitre: "Compétences",
   competences: [
@@ -1578,6 +1579,7 @@ const INFOS_FR = {
   ]
 };
 const INFOS_EN = {
+  titre: "From anthropology to video game production",
   intro: "After a master's degree in religious anthropology at the École Pratique des Hautes Études, I looked for a job where I would work with people and move forward as a team. I found it in video game production, which I have been studying at Game Sup since 2023. From research, I have kept a taste for sources and writing.",
   competencesTitre: "Skills",
   competences: [

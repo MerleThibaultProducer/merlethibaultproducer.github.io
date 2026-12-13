@@ -405,10 +405,10 @@ function infos(){
   const I = lang==="en" ? INFOS_EN : INFOS_FR;
   const dl = CV_VISUAL.pdf ? `<a class="btn cv-dl" href="${esc(CV_VISUAL.pdf)}" download="${esc(CV_VISUAL.filename||"MERLE_Thibault_CV_PROD.pdf")}">${IC_DL}${t("cvDl")}</a>` : "";
   const dlNb = CV_VISUAL.pdfNB ? `<a class="cv-alt" href="${esc(CV_VISUAL.pdfNB)}" download="${esc(CV_VISUAL.filenameNB||"MERLE_Thibault_CV_PROD_imprimable.pdf")}">${IC_PRINT}<span>${t("cvDlNb")}</span></a>` : "";
-  const view = CV_VISUAL.image ? `<button type="button" class="cv-alt" data-zoom data-doc><img src="${esc(CV_VISUAL.image)}" alt="${t("cvAlt")} ${esc(SITE.prenom)} ${esc(SITE.nom)}" hidden>${IC_EYE}<span>${t("cvView")}</span></button>` : "";
+  const view = CV_VISUAL.image ? `<button type="button" class="cv-thumb noprint" data-zoom data-doc><img src="${esc(CV_VISUAL.image)}" alt="${t("cvAlt")} ${esc(SITE.prenom)} ${esc(SITE.nom)}"><span>${IC_EYE}${t("cvView")}</span></button>` : "";
   const blocs = list => `<div class="skills">${list.map(b=>`<section class="skill">${b.icone?`<div class="sk-ic">${icone(b.icone)}</div>`:""}<h3>${esc(b.titre)}</h3><ul>${b.items.map(x=>`<li>${preuve(x)}</li>`).join("")}</ul></section>`).join("")}</div>`;
-  return `<div class="infos-page"><h1>${t("infos")}</h1><p class="lead">${esc(I.intro)}</p>
-  <p class="cv-actions noprint">${dl}${view}${dlNb}</p>
+  return `<div class="infos-page"><header class="hero infos-top"><h1>${esc(I.titre||t("infos"))}</h1><p class="lead">${esc(I.intro)}</p>
+  <p class="cv-actions cta noprint">${dl}${dlNb}</p>${view}</header>
   <section class="sk-group"><h2>${esc(I.competencesTitre)}</h2>${blocs(I.competences)}</section>
   ${I.outils?`<section class="sk-group sk-tools"><h2>${esc(I.outilsTitre)}</h2>${I.outilsIntro?`<p class="sk-intro">${esc(I.outilsIntro)}</p>`:""}<div class="tools">${I.outils.map(g=>`<section class="tool-grp"><h3>${g.icone?`<span class="sk-ic">${icone(g.icone)}</span>`:""}${esc(g.titre)}</h3><ul class="chips">${g.items.map(x=>{const [n,l]=x.split("|");return `<li>${l?`<img src="${esc(l)}" alt="" width="18" height="18">`:""}${esc(n)}</li>`}).join("")}</ul></section>`).join("")}</div></section>`:""}
   <section class="sk-group"><h2>${esc(I.autresTitre)}</h2>${blocs(I.autres)}</section>

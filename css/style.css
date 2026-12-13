@@ -95,7 +95,7 @@ h1::after {
 .portrait {
   justify-self: center;
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: 0;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -1581,7 +1581,7 @@ main h1::after {
 .home-intro .portrait,
 .portrait {
   box-shadow: none;
-  border: 3px solid var(--gold);
+  border: 0;
 }
 :root[data-theme="dark"] body .team {
   background: #172A47;
@@ -2346,7 +2346,9 @@ body.page-home .home-intro .cta { margin-top: 1.6rem; }
 
 /* ---------- Esthétique plus marquante ---------- */
 /* 1. Premier écran en bleu marine plein, sur toute la largeur */
-.hero { position: relative; isolation: isolate; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(1.5rem, 3vw, 2.25rem); color: #E7ECF4; }
+.hero { position: relative; isolation: isolate; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(-1px -100vmax); padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(1.5rem, 3vw, 2.25rem); color: #E7ECF4; }
+/* La frise a sa propre bande, sous le montage : moins d'air au-dessus des années */
+.hero.hero-frise { padding-top: .25rem; }   /* le fond déborde d'1px en haut et en bas : il couvre la jointure d'un demi-pixel avec le bloc voisin */
 .hero .home-h1 { color: #fff; letter-spacing: -.025em; }
 .hero .intro p { color: #E7ECF4; }
 html body .hero .cta .btn:not(.ghost) { background: var(--gold); border-color: var(--gold); color: #0B1A33; }
@@ -2513,15 +2515,6 @@ html body.page-home main { padding-bottom: 0; }
 .skill .sk-go { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
 .skill .sk-go:hover { color: var(--gold-text); text-decoration-color: currentColor; }
 .skill .sk-go:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-
-/* ===== Accueil sur téléphone : les boutons juste après le premier paragraphe ===== */
-@media (max-width: 700px) {
-  .home-intro .intro { display: contents; }
-  .home-intro .home-h1 { grid-row: 2; grid-column: 1; }
-  .home-intro .intro p:first-of-type { grid-row: 3; grid-column: 1; }
-  .home-intro .cta { grid-row: 4; margin: 1.5rem 0 .4rem; }
-  .home-intro .intro p:last-of-type { grid-row: 5; grid-column: 1; }
-}
 
 /* Liens internes : ils ont maintenant une vraie adresse ; on garde l'apparence qu'ils avaient sans elle (spécificité nulle) */
 :where(a[data-go]) { text-decoration: none; }

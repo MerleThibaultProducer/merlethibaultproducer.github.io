@@ -61,14 +61,14 @@ function preuve(x){
   return `<a class="sk-go" data-go="${esc(go)}" role="link" tabindex="0" title="${q("Voir sur la page","See on the page")} ${esc(nom)}"><span class="sk-t">${rich(x[0])}</span><span class="sr"> (${q("voir","see")} : </span><span class="sk-p">${esc(nom)}</span><span class="sr">)</span></a>`;
 }
 function home(){
-  /* Accueil : grand titre, présentation et photo */
+  /* Accueil : titre, présentation et photo, puis le montage des jeux, puis la frise */
   return `<div class="hero"><section class="home-intro">
     <div class="portrait" role="img" aria-label="${t("portrait")} ${esc(SITE.prenom)} ${esc(SITE.nom)}">${img(SITE.photo,"",SITE.prenom[0]+SITE.nom[0])}</div>
     <div class="home-txt">
       <div class="intro"><h1 class="home-h1">${esc(SITE.accueilTitre||SITE.titre)}</h1>${SITE.intro.map(p=>`<p>${rich(p)}</p>`).join("")}</div>
       <p class="cta"><a class="btn" data-go="#/pro" role="link" tabindex="0">${t("seeProjects")}</a>${SITE.email?`<a class="cta-mail" href="mailto:${esc(SITE.email)}">${t("contactMe")}</a>`:""}</p>
     </div>
-  </section>${frise()}</div>${vitrine()}${principes()}`;
+  </section></div>${vitrine()}<div class="hero hero-frise">${frise()}</div>${principes()}`;
 }
 /* Frise des productions : une ligne dorée et un jalon par production */
 function frise(){

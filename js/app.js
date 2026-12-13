@@ -4,8 +4,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const NAV = () => [{label:t("home"),route:"#/"},...SECTIONS,{label:t("infos"),route:"#/infos"}];
 /* ---------- Langue (FR / EN) ---------- */
 const UI = {
-  fr:{home:"Accueil",infos:"Infos",seeProjects:"Voir mes projets",contactMe:"Me contacter",prev:"Projet précédent",next:"Projet suivant",others:"Autres projets",legal:"Informations légales",contact:"Contact",mainNav:"Navigation principale",linkedin:"LinkedIn (nouvel onglet)",portrait:"Portrait de",cvDl:"Télécharger le CV couleur",cvDlNb:"Télécharger le CV imprimable",cvView:"Aperçu du CV",nightMode:"Passer en mode nuit",dayMode:"Passer en mode jour",toTop:"Haut de la page",backCat:"Retour :",cvAlt:"CV de",zoom:"Agrandir l'image",close:"Fermer",enlarged:"Image agrandie",imgToAdd:"Image à ajouter",langLabel:"Choisir la langue",group:"Groupe",members:"membres",newTab:"nouvel onglet",cvShort:"Mon CV",legalPage:"Mentions légales et confidentialité",skip:"Aller au contenu",brief:"En bref",decisions:"Mon rôle et mes décisions",updated:"Dernière mise à jour :"},
-  en:{home:"Home",infos:"Info",seeProjects:"See my projects",contactMe:"Contact me",prev:"Previous project",next:"Next project",others:"Other projects",legal:"Legal notice",contact:"Contact",mainNav:"Main navigation",linkedin:"LinkedIn (new tab)",portrait:"Portrait of",cvDl:"Download colour CV",cvDlNb:"Download printable CV",cvView:"Preview CV",nightMode:"Switch to dark mode",dayMode:"Switch to light mode",toTop:"Back to top",backCat:"Back:",cvAlt:"CV of",zoom:"Enlarge image",close:"Close",enlarged:"Enlarged image",imgToAdd:"Image to add",langLabel:"Choose language",group:"Group",members:"members",newTab:"new tab",cvShort:"My CV",legalPage:"Legal notice and privacy",skip:"Skip to content",brief:"At a glance",decisions:"My role and decisions",updated:"Last updated:"}
+  fr:{home:"Accueil",infos:"Infos",seeProjects:"Voir mes projets",contactMe:"Me contacter",prev:"Projet précédent",next:"Projet suivant",others:"Autres projets",legal:"Informations légales",contact:"Contact",mainNav:"Navigation principale",linkedin:"LinkedIn (nouvel onglet)",portrait:"Portrait de",cvDl:"Télécharger le CV couleur",cvDlNb:"Télécharger le CV imprimable",cvView:"Aperçu du CV",nightMode:"Passer en mode nuit",dayMode:"Passer en mode jour",toTop:"Haut de la page",backCat:"Retour :",cvAlt:"CV de",zoom:"Agrandir l'image",close:"Fermer",enlarged:"Image agrandie",imgToAdd:"Image à ajouter",langLabel:"Choisir la langue",group:"Groupe",members:"membres",newTab:"nouvel onglet",cvShort:"Mon CV",legalPage:"Mentions légales et confidentialité",skip:"Aller au contenu",brief:"En bref",ctx:"Contexte",myRole:"Mon rôle",result:"Résultat",decisions:"Mon rôle et mes décisions",updated:"Dernière mise à jour :"},
+  en:{home:"Home",infos:"Info",seeProjects:"See my projects",contactMe:"Contact me",prev:"Previous project",next:"Next project",others:"Other projects",legal:"Legal notice",contact:"Contact",mainNav:"Main navigation",linkedin:"LinkedIn (new tab)",portrait:"Portrait of",cvDl:"Download colour CV",cvDlNb:"Download printable CV",cvView:"Preview CV",nightMode:"Switch to dark mode",dayMode:"Switch to light mode",toTop:"Back to top",backCat:"Back:",cvAlt:"CV of",zoom:"Enlarge image",close:"Close",enlarged:"Enlarged image",imgToAdd:"Image to add",langLabel:"Choose language",group:"Group",members:"members",newTab:"new tab",cvShort:"My CV",legalPage:"Legal notice and privacy",skip:"Skip to content",brief:"At a glance",ctx:"Context",myRole:"My role",result:"Result",decisions:"My role and decisions",updated:"Last updated:"}
 };
 let lang = "fr";
 const t = k => UI[lang][k];
@@ -23,8 +23,13 @@ try{ setLang(localStorage.getItem("lang")); }catch(e){ setLang("fr"); }
 /* Le thème est toujours posé sur <html> : choix enregistré, sinon réglage de l'ordinateur (suivi tant qu'aucun choix n'est fait) */
 const osDark = matchMedia("(prefers-color-scheme: dark)");
 let themeChoisi = null; try{ themeChoisi = localStorage.getItem("theme"); }catch(e){}
-const poseTheme = () => { document.documentElement.dataset.theme = themeChoisi==="dark"||themeChoisi==="light" ? themeChoisi : osDark.matches ? "dark" : "light"; };
-poseTheme(); osDark.addEventListener("change", () => { if(!themeChoisi){ poseTheme(); const y = scrollY; render(1); scrollTo(0, y); } });
+/* Le thème ne change que les couleurs (CSS) : on met à jour le bouton sans redessiner la page, pour garder volets, vidéos et carrousels tels quels */
+const poseTheme = () => {
+  document.documentElement.dataset.theme = themeChoisi==="dark"||themeChoisi==="light" ? themeChoisi : osDark.matches ? "dark" : "light";
+  const b = document.querySelector("[data-theme-toggle]");
+  if(b){ const l = isDark() ? t("dayMode") : t("nightMode"); b.innerHTML = isDark() ? SUN : MOON; b.setAttribute("aria-label", l); b.title = l; }
+};
+poseTheme(); osDark.addEventListener("change", () => { if(!themeChoisi) poseTheme(); });
 const isDark = () => document.documentElement.dataset.theme === "dark";
 const MOON = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`;
 const SUN = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
@@ -142,6 +147,11 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if(e.key==="Escape") document.querySelectorAll(".tip.open").forEach(t => { t.classList.remove("open"); t.querySelector(".tip-btn").setAttribute("aria-expanded","false"); }); });
 const LENS = '<span class="lens" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 8v5M8 10.5h5"/></svg></span>';
 
+/* Pièces communes des workflows Jira : flèches (droite, gauche, bas, haut) et case de statut (todo, prog, done) */
+const flR=(x,y)=>`<polygon points="${x},${y} ${x-6},${y-4} ${x-6},${y+4}" class="m"/>`, flL=(x,y)=>`<polygon points="${x},${y} ${x+6},${y-4} ${x+6},${y+4}" class="m"/>`,
+  flD=(x,y)=>`<polygon points="${x},${y} ${x-4},${y-6} ${x+4},${y-6}" class="m"/>`, flU=(x,y)=>`<polygon points="${x},${y} ${x-4},${y+6} ${x+4},${y+6}" class="m"/>`;
+const statut=(x,y,w,l,c)=>c==="todo"?`<rect x="${x}" y="${y}" width="${w}" height="40" rx="4" class="ob"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" class="t" font-size="13" font-weight="600">${l}</text>`
+  :`<rect x="${x}" y="${y}" width="${w}" height="40" rx="4" class="${c==="prog"?"navy":"gold"}"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" ${c==="prog"?'class="ond"':'fill="#152F5C"'} font-size="13" font-weight="600">${l}</text>`;
 const SCHEMAS = {
 squads(){
   const T=(x,y,s,c="t",w=400,a="start",fs=12.5)=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}" font-size="${fs}" font-weight="${w}">${s}</text>`;
@@ -159,9 +169,7 @@ squads(){
   return o+`</svg>`;
 },
 bugflow(){
-  const B=(x,y,w,l,c)=>c==="todo"?`<rect x="${x}" y="${y}" width="${w}" height="40" rx="4" class="ob"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" class="t" font-size="13" font-weight="600">${l}</text>`
-    :`<rect x="${x}" y="${y}" width="${w}" height="40" rx="4" class="${c==="prog"?"navy":"gold"}"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" ${c==="prog"?'class="ond"':'fill="#152F5C"'} font-size="13" font-weight="600">${l}</text>`;
-  const R=(x,y)=>`<polygon points="${x},${y} ${x-6},${y-4} ${x-6},${y+4}" class="m"/>`, D=(x,y)=>`<polygon points="${x},${y} ${x-4},${y-6} ${x+4},${y-6}" class="m"/>`, U=(x,y)=>`<polygon points="${x},${y} ${x-4},${y+6} ${x+4},${y+6}" class="m"/>`;
+  const B=statut, R=flR, D=flD, U=flU;
   const S=[["Open","todo"],["Triage","todo"],["To Fix","todo"],["In Progress","prog"],["Fixed","prog"],["Closed","done"]], w=100, g=24, x=i=>20+i*(w+g), y=96;
   let o=`<svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg">`;
   o+=`<text x="20" y="22" class="m" font-size="12" letter-spacing="1.2">${q("WORKFLOW DES BUGS","BUG WORKFLOW")}</text>`;
@@ -178,10 +186,9 @@ bugflow(){
   return o;
 },
 riskflow(){
-  const R=(x,y)=>`<polygon points="${x},${y} ${x-6},${y-4} ${x-6},${y+4}" class="m"/>`, Lf=(x,y)=>`<polygon points="${x},${y} ${x+6},${y-4} ${x+6},${y+4}" class="m"/>`, D=(x,y)=>`<polygon points="${x},${y} ${x-4},${y-6} ${x+4},${y-6}" class="m"/>`, U=(x,y)=>`<polygon points="${x},${y} ${x-4},${y+6} ${x+4},${y+6}" class="m"/>`;
+  const R=flR, Lf=flL, D=flD, U=flU;
   const w=140, x=i=>20+i*190, y=84, c=i=>x(i)+w/2;
-  const B=(i,l,k)=>k==="todo"?`<rect x="${x(i)}" y="${y}" width="${w}" height="40" rx="4" class="ob"/><text x="${c(i)}" y="${y+25}" text-anchor="middle" class="t" font-size="13" font-weight="600">${l}</text>`
-    :`<rect x="${x(i)}" y="${y}" width="${w}" height="40" rx="4" class="${k==="prog"?"navy":"gold"}"/><text x="${c(i)}" y="${y+25}" text-anchor="middle" ${k==="prog"?'class="ond"':'fill="#152F5C"'} font-size="13" font-weight="600">${l}</text>`;
+  const B=(i,l,k)=>statut(x(i),y,w,l,k);
   const P=d=>`<path d="${d}" class="axis" fill="none" stroke-width="1.4"/>`;
   let o=`<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">`;
   o+=`<text x="20" y="22" class="m" font-size="12" letter-spacing="1.2">${q("WORKFLOW DES RISQUES","RISK WORKFLOW")}</text>`;
@@ -211,7 +218,7 @@ autoflow(){
   Rw.forEach((r,j)=>{const y=36+j*(h+12);
     r.forEach((t,i)=>{o+=i<2?`<rect x="${X[i]}" y="${y}" width="${w}" height="${h}" rx="4" class="ob"/><text x="${X[i]+14}" y="${y+25}" class="t" font-size="12.5">${t}</text>`
       :`<rect x="${X[i]}" y="${y}" width="${w}" height="${h}" rx="4" class="navy"/><text x="${X[i]+14}" y="${y+25}" class="ond" font-size="12.5" font-weight="600">${t}</text>`;
-      if(i<2) o+=`<path d="M${X[i]+w} ${y+20}H${X[i+1]-2}" class="axis" fill="none" stroke-width="1.4"/><polygon points="${X[i+1]},${y+20} ${X[i+1]-6},${y+16} ${X[i+1]-6},${y+24}" class="m"/>`;});
+      if(i<2) o+=`<path d="M${X[i]+w} ${y+20}H${X[i+1]-2}" class="axis" fill="none" stroke-width="1.4"/>`+flR(X[i+1],y+20);});
   });
   o+=`<text x="20" y="322" class="m" font-size="12">${q("Aucune règle ne fait passer un ticket en Done : la validation reste une décision humaine.","No rule moves a work item to Done: approval remains a human decision.")}</text></svg>`;
   return o;
@@ -353,7 +360,7 @@ function headTitle(p){
 }
 function detail(sec, p, prev, next){
   const infos = Object.entries(p.infos||{}).map(([k,v])=>`<li><span>${esc(k)}</span>${esc(v)}</li>`).join("");
-  const link = (q,cls,lab,arrow) => q ? `<a class="${cls}" data-go="#/${sec.key}/${q.id}" role="link" tabindex="0"><small>${lab}</small><b>${esc(q.title)}</b></a>` : "";
+  const link = (q,cls,lab) => q ? `<a class="${cls}" data-go="#/${sec.key}/${q.id}" role="link" tabindex="0"><small>${lab}</small><b>${esc(q.title)}</b></a>` : "";
   const side = (q,cls,ch,lab) => q ? `<a class="side ${cls}" data-go="#/${sec.key}/${q.id}" role="link" tabindex="0" aria-label="${lab} : ${esc(q.title)}" title="${esc(q.title)}">${ch}</a>` : "";
   return `<article class="project${p.large?" large":""}"><header class="p-top"><a class="back" data-go="${sec.route}" role="link" tabindex="0">‹ ${sec.label}</a><h1>${headTitle(p)}</h1><p class="lead">${esc(p.desc)}</p>
     ${p.apercu ? recap(p) : `${infos?`<ul class="meta">${infos}</ul>`:""}${brief(p)}`}</header>${p.video?videoBanner(p):p.bandeau?`<div class="bandeau n${p.bandeau.length}">${p.bandeau.map(([src,nom])=>`<figure><img src="${esc(src)}"${srcset(src)} alt="${esc(nom)}"><figcaption>${esc(nom)}</figcaption></figure>`).join("")}</div>`:""}
@@ -434,7 +441,7 @@ document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("[data-zoom]")){e.preventDefault();openLB(e.target);}
 },true);
 
-let curNav = null, navDir = 0;
+let curNav = null, navDir = 0, vidIO = [];
 let cur = location.hash || "#/";   /* page courante, gardée en mémoire : marche même dans un aperçu isolé */
 
 function render(still){
@@ -463,8 +470,9 @@ function render(still){
   const v = $("#view"); v.innerHTML = html;
   document.querySelectorAll("a[data-go]").forEach(a=>a.setAttribute("href",a.dataset.go));   /* vraie adresse : Ctrl+clic, clic molette et « copier le lien » marchent */
   v.querySelectorAll("video[autoplay]").forEach(x=>{ x.muted = true; x.play().catch(()=>{}); });   /* lecture automatique fiable une fois insérée */
-  v.querySelectorAll("video[data-lazy]").forEach(x=>new IntersectionObserver(([en])=>{   /* montage de l'accueil : chargé et lu seulement à l'écran */
-    if(en.isIntersecting){ if(!x.dataset.manual){ x.muted = true; x.play().catch(()=>{}); } } else if(!x.paused) x.pause(); }).observe(x));
+  vidIO.forEach(o=>o.disconnect());   /* l'ancienne page est partie : on libère ses observateurs */
+  vidIO = [...v.querySelectorAll("video[data-lazy]")].map(x=>{ const o = new IntersectionObserver(([en])=>{   /* montage de l'accueil : chargé et lu seulement à l'écran */
+    if(en.isIntersecting){ if(!x.dataset.manual){ x.muted = true; x.play().catch(()=>{}); } } else if(!x.paused) x.pause(); }); o.observe(x); return o; });
   if(navDir && !matchMedia("(prefers-reduced-motion:reduce)").matches)
     v.animate([{opacity:0,transform:`translateX(${navDir*48}px)`},{opacity:1,transform:"none"}],{duration:280,easing:"ease-out"});
   navDir = 0;
@@ -522,7 +530,6 @@ document.addEventListener("click", e => {
   e.stopPropagation();
   themeChoisi = isDark() ? "light" : "dark"; poseTheme();
   try{ localStorage.setItem("theme", themeChoisi); }catch(err){}
-  const y = scrollY; render(1); scrollTo(0, y);
 });
 addEventListener("popstate", () => { cur = location.hash || "#/"; render(); scrollTo(0,0); pageFocus(); });
 addEventListener("hashchange", () => { const h = location.hash || "#/"; if(h !== cur){ cur = h; render(); scrollTo(0,0); pageFocus(); } });

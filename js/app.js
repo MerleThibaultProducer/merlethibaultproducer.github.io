@@ -243,11 +243,11 @@ orga(){
   const n = i => E[i] ? ["design","art"].reduce((s,k)=>s+E[i][k].filter(m=>m.role!=="Producer").length,0) : 0;
   const tot = G.reduce((s,_,i)=>s+n(i),0);
   let o=`<svg viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">`;
-  const top=(x,t,s)=>`<rect x="${x}" y="8" width="200" height="58" rx="4" class="ob"/><text x="${x+100}" y="33" text-anchor="middle" class="t" font-size="15" font-weight="700">${t}</text><text x="${x+100}" y="53" text-anchor="middle" class="m" font-size="12.5">${s}</text>`;
+  const top=(x,t,s)=>`<rect x="${x}" y="8" width="200" height="58" rx="4" class="navy"/><text x="${x+100}" y="33" text-anchor="middle" class="ond" font-size="15" font-weight="700">${t}</text><text x="${x+100}" y="53" text-anchor="middle" class="ond" opacity=".8" font-size="12.5">${s}</text>`;
   o+=top(20,q("Intervenants","Instructors"),q("rôle des éditeurs","acting as publishers"));
   o+=top(300,"Producer",q("suivi et communication","tracking and communication"));
   o+=`<path d="M220 37H300M260 37V96" class="ln2"/>`;
-  o+=`<rect x="10" y="96" width="500" height="200" rx="6" class="ln2"/>`;
+  o+=`<rect x="10" y="96" width="500" height="200" rx="6" class="zone"/>`;
   G.forEach((g,i)=>{const x=26+(i%2)*240,y=112+Math.floor(i/2)*92,c=x+114;
     o+=`<rect x="${x}" y="${y}" width="228" height="76" rx="4" class="sb"/>`;
     o+=`<text x="${c}" y="${y+30}" text-anchor="middle" class="t" font-size="14.5" font-weight="700">${g}</text>`;
@@ -317,7 +317,7 @@ function blocks(list){
       case "tbl": return `<table class="tbl${b.plain?" plain":""}"><caption>${esc(b.titre)}</caption><thead><tr>${b.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map(r=>typeof r==="string"?`<tr class="grp"><td colspan="${b.cols.length}">${esc(r)}</td></tr>`:`<tr>${r.map((c,i)=>`<td${(!b.plain&&i===2)?` class="${/^\+/.test(c)?"pos":"neg"}"`:""}>${b.plain&&i===0?`<b>${esc(c)}</b>`:esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
       case "img": return `<figure${b.cls?` class="${b.cls}"`:""}>${b.src?`<div class="zf" data-zoom tabindex="0" role="button" aria-label="${t("zoom")}"><img loading="lazy" decoding="async" src="${esc(b.src)}"${srcset(b.src, /pano/.test(b.cls))} alt="${esc(b.cap)}">${LENS}</div>`:`<div class="ph">${t("imgToAdd")}</div>`}${b.cap?`<figcaption>${esc(b.cap)}</figcaption>`:""}</figure>`;
       case "teams": return teamsCarousel(b.groupes);
-      case "videos": return `<details class="fold"><summary class="btn ghost"><span class="f-show">${q("Voir les vidéos de gameplay","See the gameplay videos")} (${b.items.length})</span><span class="f-hide">${q("Masquer les vidéos","Hide the videos")}</span></summary><div class="vids">${b.items.map(([src,nom,poster])=>`<figure><video src="${esc(src)}" poster="${esc(poster)}" controls preload="none" playsinline></video><figcaption>${esc(nom)}</figcaption></figure>`).join("")}</div></details>`;
+      case "videos": return `<div class="vids">${b.items.map(([src,nom,poster])=>`<figure><video src="${esc(src)}" poster="${esc(poster)}" controls preload="none" playsinline></video><figcaption>${esc(nom)}</figcaption></figure>`).join("")}</div>`;
       case "keyart": return keyart(b.items);
       case "car": return `<figure class="car${b.cls?" "+b.cls:""}"><div class="car-track">${b.items.map(x=>`<div class="car-s"><div class="zf" data-zoom tabindex="0" role="button" aria-label="${t("zoom")}"><img loading="lazy" decoding="async" src="${esc(x[0])}"${srcset(x[0], b.cls==="pano")} alt="${esc(x[1])}">${LENS}</div><figcaption>${esc(x[1])}</figcaption></div>`).join("")}</div><div class="car-nav"><button type="button" data-car="-1" aria-label="${q("Précédent","Previous")}">‹</button><span class="car-cnt">1 / ${b.items.length}</span><button type="button" data-car="1" aria-label="${q("Suivant","Next")}">›</button></div></figure>`;
       case "q": return `<blockquote>${esc(b.text)}${b.by?`<cite>${esc(b.by)}</cite>`:""}</blockquote>`;
@@ -366,11 +366,11 @@ function detail(sec, p, prev, next){
     ${p.apercu ? recap(p) : `${infos?`<ul class="meta">${infos}</ul>`:""}${brief(p)}`}</header>${p.video?videoBanner(p):p.bandeau?`<div class="bandeau n${p.bandeau.length}">${p.bandeau.map(([src,nom])=>`<figure><img src="${esc(src)}"${srcset(src)} alt="${esc(nom)}"><figcaption>${esc(nom)}</figcaption></figure>`).join("")}</div>`:""}
     ${p.large&&(!p.img||p.nocover)?"":`<div class="cover">${img(p.img,p.title,p.title[0])}</div>`}
     <div class="prose">${blocks(p.contenu)}</div></article>
-  <nav class="pn" aria-label="${t("others")}">${link(prev,"prev","‹ "+t("prev"))}${link(next,"next",t("next")+" ›")}</nav>
+  <div class="p-end"><nav class="pn" aria-label="${t("others")}">${link(prev,"prev","‹ "+t("prev"))}${link(next,"next",t("next")+" ›")}</nav>
   <div class="foot-actions noprint">
     <a class="btn ghost" data-go="${sec.route}" role="link" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>${t("backCat")} ${sec.label}</a>
     <button type="button" class="btn" data-top="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>${t("toTop")}</button>
-  </div>
+  </div></div>
   ${side(prev,"prev","‹",t("prev"))}${side(next,"next","›",t("next"))}`;
 }
 
